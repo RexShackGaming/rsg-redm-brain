@@ -714,7 +714,7 @@ Returns veg modifier handle
 `0xC5CB91D65852ED7E` | `void _ANIMPOSTFX_CLEAR_EFFECT(const char* effectName)` | build 1207
 
 ## _ANIMPOSTFX_GET_STACKHASH
-`0x842CCC9491FFCD9B` | `Hash _ANIMPOSTFX_GET_STACKHASH(const char* effectName)` | build 1207
+`0x842CCC9491FFCD9B` | `Hash _ANIMPOSTFX_GET_STACKHASH(char* effectName)` | build 1207
 Known effects: MP_Trans_SceneToPhoto
 MP_Trans_WinLose
 SpectateFilter
@@ -729,13 +729,13 @@ Return true if the event have just been triggered. Literaly the same system of A
 CreateThread(function()
     AnimpostfxPlay("ChapterTitle_IntroCh01")
     while true do
-        local hasEventTriggered1, isRegistered1 = AnimpostfxHasEventTriggered("ChapterTitle_IntroCh01", 1, false)
-        local hasEventTriggered2, isRegistered2 = AnimpostfxHasEventTriggered("ChapterTitle_IntroCh01", 2, false)
+        local hasEventTriggered1, isRegistered1 = AnimpostfxHasEventTriggered("ChapterTitle_IntroCh01", 1, false,Citizen.PointerValueInt())
+        local hasEventTriggered2, isRegistered2 = AnimpostfxHasEventTriggered("ChapterTitle_IntroCh01", 2, false,Citizen.PointerValueInt())
         if (hasEventTriggered1) then
-            print("AnimpostfxHasEventTriggered('ChapterTitle_IntroCh01', 1, false)", hasEventTriggered1)
+            print("hello)", hasEventTriggered1)
         end
         if (hasEventTriggered2) then
-            print("AnimpostfxHasEventTriggered('ChapterTitle_IntroCh01', 2, false)", hasEventTriggered2)
+            print("hello)", hasEventTriggered2)
         end
         Wait(0)
     end

@@ -64,7 +64,7 @@ When an export's parameters are not listed, open the source repo and read the fu
 | [rsg-mdt](rsg-mdt.md) | Mobile Data Terminal for RSG Framework | 39 | 32 |
 | [rsg-medic](rsg-medic.md) | Death system and medic job for RSG Framework | 1 | 23 |
 | [rsg-mining](rsg-mining.md) | rsg-mining - mine lease & NPC worker management | 0 | 0 |
-| [rsg-moonshine](rsg-moonshine.md) | Version 3.7.1 Placeable moonshine stills for RedM on the RSG Framework. Players set up a still in the  | 6 | 9 |
+| [rsg-moonshine](rsg-moonshine.md) | Version 3.0.0. Player-placed copper moonshine stills for the RSG Framework: pick a recipe, load the hopper, fe | 0 | 6 |
 | [rsg-noticeboard](rsg-noticeboard.md) | rsg-noticeboard - player notice boards with NUI, fees, expiry/renewal and admin management | 0 | 3 |
 | [rsg-npcdialog](rsg-npcdialog.md) | NPC dialog system for the RSG Framework | 21 | 10 |
 | [rsg-npcs](rsg-npcs.md) | Lightweight, distance-based ambient NPC spawner with optional blips, scenarios and proximity audio for RedM. | 0 | 0 |

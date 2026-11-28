@@ -12,27 +12,43 @@
 <div id="app" class="hidden">
     <div class="panel">
         <header class="panel-header">
-            <button class="circle-btn" id="btn-back" data-t-title="ui_change_recipe" title="Change recipe">&#8249;</button>
+            <span class="header-space"></span>
             <div class="titles">
-                <h1 id="title-h" data-t="ui_title">Moonshine Still</h1>
-                <div class="subtitle" id="title-sub" data-t="ui_subtitle">Copper Pot Distillery</div>
+                <h1 data-t="ui_title">Moonshine Still</h1>
+                <div class="subtitle" data-t="ui_subtitle">Copper Pot Distillery</div>
             </div>
             <button class="circle-btn" id="btn-close" data-t-title="ui_close" title="Close">&#10005;</button>
         </header>
 
-        <div class="xp-bar">
-            <span class="xp-label"><span data-t="ui_level">Moonshiner Level</span> <b id="xp-level">1</b></span>
-            <div class="track"><div class="fill stat-warn" id="xp-fill" style="width:0%"></div></div>
-            <span class="xp-text" id="xp-text">0 / 100</span>
+        <!-- always visible status -->
+        <div class="status-card">
+            <div class="status-top">
+                <div class="still-art" id="still-art">
+                    <div class="flame"></div><div class="flame f2"></div><div class="flame f3"></div>
+                </div>
+                <div class="pill" id="status-pill">—</div>
+                <div class="kv"><span data-t="ui_queued">Batches queued</span><b id="queued">0</b></div>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-head"><span data-t="ui_current_batch">Current batch</span><span id="batch-time">--:--</span></div>
+                    <div class="track"><div class="fill stat-warn" id="batch-fill" style="width:0%"></div></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-head"><span data-t="ui_fuel_left">Fuel remaining</span><span id="fuel-time">00:00</span></div>
+                    <div class="track"><div class="fill stat-good" id="fuel-fill" style="width:0%"></div></div>
+                </div>
+            </div>
         </div>
 
-        <div class="locked hidden" id="locked" data-t="ui_locked">Only the owner can work this still</div>
+        <nav class="tabs">
+            <button class="tab active" data-tab="recipe" data-t="ui_recipe">Recipe</button>
+            <button class="tab" data-tab="fire" data-t="ui_firebox">Firebox</button>
+            <button class="tab" data-tab="tank" data-t="ui_tank">Output Tank</button>
+        </nav>
 
-        <div class="columns">
-            <!-- LEFT: recipe + hopper -->
-            <section class="col col-left">
-                <div class="divider"><span data-t="ui_recipe">Recipe</span></div>
-
+        <div class="tab-body" id="tab-body">
+            <div class="tab-pane" data-pane="recipe">
                 <div id="recipe-picker">
                     <div class="hint" data-t="ui_choose_recipe">Choose a mash recipe</div>
                     <div id="recipe-list" class="list"></div>
@@ -44,124 +60,37 @@
                         <div class="row-main">
                             <div class="row-title" id="ra-label"></div>
                             <div class="row-desc" id="ra-desc"></div>
-                            <div class="row-desc" id="ra-iq"></div>
                         </div>
                         <button class="wood-btn muted small" id="btn-change" data-t="ui_change_recipe">Change Recipe</button>
                     </div>
-
                     <div class="divider"><span data-t="ui_hopper">Ingredient Hopper</span></div>
                     <div id="hopper" class="list"></div>
                 </div>
-            </section>
+            </div>
 
-            <!-- RIGHT: status + output -->
-            <section class="col col-right">
-                <div class="divider"><span data-t="ui_status">Still Status</span></div>
+            <div class="tab-pane hidden" data-pane="fire">
+                <div id="fuel-list" class="list"></div>
+            </div>
 
-                <div class="status-card">
-                    <div class="still-art still-only" id="still-art">
-                        <div class="flame"></div><div class="flame f2"></div><div class="flame f3"></div>
-                    </div>
-                    <div class="pill" id="status-pill">—</div>
-
-                    <div class="stat still-only">
-                        <div class="stat-head"><span id="batch-label" data-t="ui_current_batch">Current batch</span><span id="batch-time">--:--</span></div>
-                        <div class="track"><div class="fill stat-warn" id="batch-fill" style="width:0%"></div></div>
-                    </div>
-                    <div class="stat hidden" id="ferment-stat">
-                        <div class="stat-head"><span data-t="ui_fermenting">Fermenting</span><span id="ferment-time">--:--</span></div>
-                        <div class="track"><div class="fill stat-good" id="ferment-fill" style="width:0%"></div></div>
-                    </div>
-                    <div class="kv"><span data-t="ui_wash">Wash ready</span><b id="wash">0</b></div>
-                    <div class="hint small" id="env-hint"></div>
-                    <div class="kv"><span data-t="ui_queued">Batches queued</span><b id="queued">0</b></div>
-                </div>
-
-                <div class="divider still-only"><span data-t="ui_firebox">Firebox</span></div>
-
-                <div class="status-card fire-card still-only">
-                    <div class="stat">
-                        <div class="stat-head"><span data-t="ui_heat">Fire heat</span></div>
-                        <div class="seg" id="heat-seg"></div>
-                        <div class="hint small" data-t="ui_heat_hint">Hotter is faster but burns more fuel, spoils the batch and risks an explosion</div>
-                    </div>
-                    <div class="stat" id="water-stat">
-                        <div class="stat-head"><span data-t="ui_water">Cooling water</span><span id="water-time">00:00</span></div>
-                        <div class="track"><div class="fill stat-good" id="water-fill" style="width:0%"></div></div>
-                        <div class="care-row"><button class="wood-btn small" id="btn-water" data-t="ui_add_water">Add water</button></div>
-                        <div class="hint small hidden" id="dry-warn" data-t="ui_dry">No cooling water</div>
-                    </div>
-                    <div class="stat" id="wear-stat">
-                        <div class="stat-head"><span data-t="ui_wear">Grime</span><span id="wear-val">0%</span></div>
-                        <div class="track"><div class="fill stat-good" id="wear-fill" style="width:0%"></div></div>
-                        <div class="care-row"><button class="wood-btn small" id="btn-clean" data-t="ui_clean">Scrub still</button></div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-head"><span data-t="ui_fuel_left">Fuel remaining</span><span id="fuel-time">00:00</span></div>
-                        <div class="track big"><div class="fill stat-good" id="fuel-fill" style="width:0%"></div></div>
-                    </div>
-                    <div id="fuel-list" class="list fuel-list"></div>
-                </div>
-
-                <div class="divider still-only"><span data-t="ui_tank">Output Tank</span></div>
-
-                <div class="row tank-row still-only">
+            <div class="tab-pane hidden" data-pane="tank">
+                <div class="row">
                     <div class="badge-icon"><img id="out-img" alt=""></div>
                     <div class="row-main">
                         <div class="row-title" id="out-label">—</div>
                         <div class="track big"><div class="fill stat-good" id="tank-fill" style="width:0%"></div></div>
                         <div class="meta tank-meta">
                             <span id="tank-text">0 / 0</span>
-                            <span id="proof-wrap" class="hidden"><span data-t="ui_proof">Proof</span> <b id="proof">0</b></span>
-                            <span id="quality-wrap" class="hidden"><span data-t="ui_quality">Quality</span> <b id="quality">0</b></span>
                             <span><span data-t="ui_jugs">Empty jugs</span> <b id="jug-count">0</b></span>
                         </div>
                     </div>
                 </div>
-
-                <div id="wash-box" class="hidden">
-                    <button class="wood-btn small" id="btn-wash" data-t="ui_wash_take">Draw off wash</button>
-                    <div class="hint small" id="wash-hint"></div>
-                </div>
-
-                <div id="rerun-box" class="hidden">
-                    <button class="wood-btn small" id="btn-rerun" data-t="ui_rerun">Run it again</button>
-                    <div class="hint small" id="rerun-hint" data-t="ui_rerun_hint">Distil the tank a second time for a stronger spirit, at the cost of some volume</div>
-                </div>
-
-                <div id="cask-box" class="hidden">
-                    <div class="divider"><span data-t="ui_cask">Oak cask</span></div>
-                    <div class="status-card cask-card" id="cask-body"></div>
-                </div>
-
-                <div id="label-box" class="hidden">
-                    <div class="divider"><span data-t="ui_label">Bottle label</span></div>
-                    <div class="label-row">
-                        <input type="text" id="label-input" autocomplete="off" spellcheck="false" data-t-placeholder="ui_label_hint" placeholder="Name your moonshine">
-                        <button class="wood-btn small" id="btn-label" data-t="ui_label_save">Save</button>
-                    </div>
-                </div>
-
-                <div id="access" class="hidden">
-                    <div class="divider"><span data-t="ui_access">Access</span></div>
-                    <div id="access-list" class="list"></div>
-                    <button class="wood-btn small" id="btn-trust" data-t="ui_trust_nearest">Trust nearest person</button>
-                </div>
-
-                <div id="cut-box" class="still-only">
-                    <div class="divider"><span data-t="ui_cut">Cut</span></div>
-                    <div class="seg" id="cut-seg"></div>
-                    <div class="hint small" id="cut-info"></div>
-                    <button class="wood-btn small" id="btn-sample" data-t="ui_sample">Test a sample</button>
-                    <div class="hint small" id="sample-info"></div>
-                </div>
-
-                <div class="actions">
-                    <button class="wood-btn still-only" id="btn-collect" data-t="ui_collect">Bottle &amp; Collect</button>
-                    <button class="wood-btn muted" id="btn-pickup" data-t="ui_pickup">Pack Up Still</button>
-                </div>
-            </section>
+                <button class="wood-btn" id="btn-collect" data-t="ui_collect">Bottle &amp; Collect</button>
+            </div>
         </div>
+
+        <footer class="actions">
+            <button class="wood-btn muted" id="btn-pickup" data-t="ui_pickup">Pack Up Still</button>
+        </footer>
     </div>
 </div>
 <script src="script.js"></script>
