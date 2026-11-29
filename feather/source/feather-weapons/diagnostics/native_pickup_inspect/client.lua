@@ -7,7 +7,7 @@ RegisterCommand('weaponPickupInspect',function()
   build=GetGameBuildNumber,hash=joaat,
   current=function() return PlayerPedId()==ped and yes(DoesEntityExist(ped)) and not yes(IsEntityDead(ped)) end,
   quantity=function() return GetPedAmmoByType(ped,joaat('AMMO_TOMAHAWK')) end,
-  present=function() return HasPedGotWeapon(ped,joaat('WEAPON_THROWN_TOMAHAWK'),false) end,
+  present=function() return HasPedGotWeapon(ped,joaat('WEAPON_THROWN_TOMAHAWK'),0,false) end,
   resolve=function(parent,item,slot)
    local raw=string.rep('\0',104)
    local found=Citizen.InvokeNative(0x886DFD3E185C8A89,1,parent,item,slot,raw)

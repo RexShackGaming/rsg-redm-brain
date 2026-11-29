@@ -1,8 +1,8 @@
 # rsg-moonshine
 
-Version 3.0.0. rsg-moonshine
+Version 3.0.1. rsg-moonshine
 
-Version 3.0.0. Player-placed copper moonshine stills for the RSG Framework: pick a recipe, load the hopper, feed the firebox, then bottle the result. Requires `rsg-core`, `rsg-inventory`, `rsg-target`, `rsg-gizmo` and `oxmysql`. See [DOCS.md](DOCS.md) for technical details. - Place a still anywhere on dry ground with rsg-gizmo (limit per character, minimum spacing between stills)
+RSG Framework Copyright (C) 2026 RexShack This program is free software: you can redistribute it and/or modify
 
 Source: https://github.com/Rexshack-RedM/rsg-moonshine
 

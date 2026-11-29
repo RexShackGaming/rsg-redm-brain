@@ -1,8 +1,8 @@
 # rsg-core
 
-Version 3.7.0. rsg-core
+Version 3.8.0. rsg-core
 
-> Version **3.7.0** The core framework for RSG RedM servers: players, characters, money, jobs (with built-in multi-job), gangs, permissions, commands, callbacks, notifications and shared data. Documentation: https://rsgcore.com/docs
+> Version **3.8.0** The core framework for RSG RedM servers: players, characters, money, jobs (with built-in multi-job), gangs, permissions, commands, callbacks, notifications and shared data. Documentation: https://rsgcore.com/docs
 
 Source: https://github.com/Rexshack-RedM/rsg-core
 
@@ -55,6 +55,8 @@ Has NUI (`ui_page`).
 **client/points.lua:** `Point:remove()`, `points.new(data, distance, extra)`, `points.getAllPoints()`, `points.getNearbyPoints()`, `points.getClosestPoint()`
 
 **client/progress.lua:** `RSGCore.Functions.ProgressBar(data)`, `RSGCore.Functions.ProgressCircle(data)`, `RSGCore.Functions.IsProgressActive()`, `RSGCore.Functions.CancelProgress()`
+
+**client/ragdoll.lua:** `RSGCore.Functions.IsRagdolling()`, `RSGCore.Functions.StopRagdoll()`, `RSGCore.Functions.SetRagdollBlocked(state)`
 
 **client/zones.lua:** `Zone:remove()`, `zones.sphere(data)`, `zones.box(data)`, `zones.poly(data)`, `zones.getAllZones()`, `zones.getCurrentZones()`, `zones.getNearbyZones()`
 

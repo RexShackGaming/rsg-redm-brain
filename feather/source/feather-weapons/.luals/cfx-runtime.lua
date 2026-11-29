@@ -1,5 +1,58 @@
 ---@meta
 
+-- Host APIs are supplied by CFX, not by this resource's Lua files.
+---@param name string
+---@param default integer
+---@return integer
+function GetConvarInt(name, default) end
+---@param name string
+---@param default string
+---@return string
+function GetConvar(name, default) end
+---@param name string
+---@param value string
+function SetConvar(name, value) end
+---@param name string
+---@param value string
+function SetConvarReplicated(name, value) end
+---@param delay number
+---@param callback function
+function SetTimeout(delay, callback) end
+---@return integer
+function GetGameBuildNumber() end
+---@param pool string
+---@return integer[]
+function GetGamePool(pool) end
+---@param resource string
+---@param file string
+---@return string?
+function LoadResourceFile(resource, file) end
+---@param resource string
+---@param file string
+---@param data string
+---@param length integer
+---@return boolean
+function SaveResourceFile(resource, file, data, length) end
+---@param player integer
+---@return integer
+function GetPlayerRoutingBucket(player) end
+---@param entity integer
+---@return integer
+function GetEntityRoutingBucket(entity) end
+---@param entity integer
+---@return integer
+function GetNetTypeFromEntity(entity) end
+---@param entity integer
+---@return integer
+function NetworkGetEntityOwner(entity) end
+---@param player integer
+---@param reason string
+function DropPlayer(player, reason) end
+---@param flags integer
+---@param ... any
+---@return string
+function CreateVarString(flags, ...) end
+
 -- CFX (RedM/FiveM) Lua scripting-runtime globals -- not RDR3 game natives
 -- (those are in redm-natives.lua alongside this file), but the scheduler/
 -- event/resource primitives every CFX resource is built on. Verified
@@ -52,10 +105,10 @@ function CancelEvent() end
 ---@param restricted? boolean
 function RegisterCommand(commandName, cb, restricted) end
 
----@param name string Resource name when reading exports, or export name when registering one.
----@param cb? function Export callback when registering an export.
----@return table?
-function exports(name, cb) end
+---@class CfxExports
+---@field [string] table<string, function>
+---@overload fun(name: string, cb: function)
+exports = {}
 
 ---@return number
 function GetGameTimer() end

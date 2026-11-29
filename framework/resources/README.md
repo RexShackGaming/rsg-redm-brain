@@ -6,7 +6,7 @@ When an export's parameters are not listed, open the source repo and read the fu
 
 | Resource | Description | Exports | Net events |
 |---|---|---|---|
-| [rsg-adminmenu](rsg-adminmenu.md) | A full staff admin panel for RSG Framework (RedM): a React NUI with tiered staff roles, player management, | 0 | 32 |
+| [rsg-adminmenu](rsg-adminmenu.md) | RSG Framework Copyright (C) 2026 RexShack This program is free software: you can redistribute it and/or modify | 0 | 32 |
 | [rsg-ambush](rsg-ambush.md) | rsg-ambush - random gang ambushes on the trail | 0 | 5 |
 | [rsg-ammo](rsg-ammo.md) | Persistent ammunition system for RedM using the RSG Framework. Players refill their weapons by using ammo  | 1 | 7 |
 | [rsg-animations](rsg-animations.md) | Emote & animation menu for RedM (RSG Core). · v3.2.1 · [Full docs](DOCS.md) > A Vue.js animation menu that | 2 | 8 |
@@ -27,7 +27,7 @@ When an export's parameters are not listed, open the source repo and read the fu
 | [rsg-consume](rsg-consume.md) | Universal consumption system for RedM using RSG Core. > Immersive eating and drinking system for RedM serv | 1 | 11 |
 | [rsg-contracts](rsg-contracts.md) | rsg-contracts - player written contracts with held payment | 0 | 2 |
 | [rsg-cooking](rsg-cooking.md) | A cooking system for RSG-Core (RedM) that works the same way as [rsg-moonshine](https://github.com/Rexshac | 10 | 8 |
-| [rsg-core](rsg-core.md) | > Version 3.7.0 The core framework for RSG RedM servers: players, characters, money, jobs (with built-in m | 45 | 36 |
+| [rsg-core](rsg-core.md) | > Version 3.8.0 The core framework for RSG RedM servers: players, characters, money, jobs (with built-in m | 45 | 36 |
 | [rsg-crafting](rsg-crafting.md) | An XP-based crafting book for RSG-Core (RedM). Players use a crafting book item to open a NUI menu. From t | 9 | 11 |
 | [rsg-deliveries](rsg-deliveries.md) | Wagon delivery system RSG Framework | 1 | 6 |
 | [rsg-doorlock](rsg-doorlock.md) | A database-driven door lock system for RedM using the RSG Framework. Doors are created, edited and del | 9 | 8 |
@@ -64,7 +64,7 @@ When an export's parameters are not listed, open the source repo and read the fu
 | [rsg-mdt](rsg-mdt.md) | Mobile Data Terminal for RSG Framework | 39 | 32 |
 | [rsg-medic](rsg-medic.md) | Death system and medic job for RSG Framework | 1 | 23 |
 | [rsg-mining](rsg-mining.md) | rsg-mining - mine lease & NPC worker management | 0 | 0 |
-| [rsg-moonshine](rsg-moonshine.md) | Version 3.0.0. Player-placed copper moonshine stills for the RSG Framework: pick a recipe, load the hopper, fe | 0 | 6 |
+| [rsg-moonshine](rsg-moonshine.md) | RSG Framework Copyright (C) 2026 RexShack This program is free software: you can redistribute it and/or modify | 0 | 6 |
 | [rsg-noticeboard](rsg-noticeboard.md) | rsg-noticeboard - player notice boards with NUI, fees, expiry/renewal and admin management | 0 | 3 |
 | [rsg-npcdialog](rsg-npcdialog.md) | NPC dialog system for the RSG Framework | 21 | 10 |
 | [rsg-npcs](rsg-npcs.md) | Lightweight, distance-based ambient NPC spawner with optional blips, scenarios and proximity audio for RedM. | 0 | 0 |

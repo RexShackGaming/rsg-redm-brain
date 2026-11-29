@@ -9,17 +9,17 @@ ammunition metadata. The separately gated native alpha uses character-owned shar
 ammunition pools instead, without per-weapon ammunition quantities.
 
 The shared-pool native path is **disabled by default and development-scoped**, not
-a general production cutover. See [native alpha integration](docs/native-alpha-integration.md)
+a general production cutover. See [native alpha integration](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/history/acceptance/native-alpha-integration.md)
 for prerequisites, accepted tests and remaining limitations. When enabled it
 quarantines legacy gameplay instead of running both ownership models together.
 
 The 0.17.0 alpha checkpoint covers maintenance, attachment transactions, lifecycle
-recovery and scoped evidence integration. See [checkpoint PR/deployment notes](docs/PR_PREPARATION_0.17.0.md).
+recovery and scoped evidence integration. See [checkpoint PR/deployment notes](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/history/planning/PR_PREPARATION_0.17.0.md).
 It requires companion Inventory0.6.0 support and does not enable the native host
 or claim production readiness.
 
 Server operation, recovery, integration, and trust boundaries are documented in
-[`docs/operations.md`](docs/operations.md).
+[`https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/guides/operations.md`](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/guides/operations.md).
 
 > **[ WARNING ]**
 > This alpha release supports four persistent weapon positions: primary and

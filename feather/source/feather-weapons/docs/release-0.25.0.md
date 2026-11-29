@@ -1,5 +1,7 @@
 # Weapons0.25.0 release notes
 
+> Release-time record. Dated preparation status, opt-in instructions and test counts below preserve that release checkpoint. See [current installation](equipment-installation.md) and the [current framework status](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/README.md) for today's defaults and acceptance.
+
 Regular arrows now use the current native GUID-owned Bow and character ammunition
 ledger. Enable with `setr feather_regular_arrows 1` before resource startup, paired
 with Inventory0.17.0 and Shops0.5.0. The option defaults off. Preserve this startup

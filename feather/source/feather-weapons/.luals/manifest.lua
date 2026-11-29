@@ -1,0 +1,31 @@
+---@meta
+-- CFX manifest DSL, evaluated by the resource loader rather than Lua scripts.
+---@param value string
+function fx_version(value) end
+---@param value string
+function game(value) end
+---@param value string
+function rdr3_warning(value) end
+---@param value string
+function lua54(value) end
+---@param value string
+function description(value) end
+---@param value string
+function author(value) end
+---@param value string
+function name(value) end
+---@param value string
+function version(value) end
+---@param value string[]
+function shared_scripts(value) end
+---@param value string[]
+function server_scripts(value) end
+---@param value string[]
+function client_scripts(value) end
+---@param value string[]
+function files(value) end
+---@param value string[]
+function dependencies(value) end
+---@param kind string
+---@return fun(path: string)
+function data_file(kind) end

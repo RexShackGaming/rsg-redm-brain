@@ -1,8 +1,8 @@
 # feather-weapons
 
-Version 0.26.0. The official weapon system for Feather framework.
+Version 0.27.0. The official weapon system for Feather framework.
 
-Current version: **0.26.0**. See [release notes](docs/release-0.26.0.md). Regular throwing knives and validated specialty ammunition use the character ledger, paired with Inventory **0.18.0**. Regular/Poison knives share one native
+For clean alpha databases, import `sql/install_items.sql` after the Inventory base schema. The recipe imports it automatically. Inventory supplies its own ammunition schema. See [SQL installation](sql/README.md). Historical upgrade and
 
 Source: https://github.com/FeatherFramework/feather-weapons
 
@@ -38,99 +38,61 @@ Source: https://github.com/FeatherFramework/feather-weapons
 
 **.luals/cfx-runtime.lua:** `Citizen.InvokeNative(hash, ...)`, `Citizen.CreateThread(cb)`, `Citizen.CreateThreadNow(cb)`, `Citizen.Wait(ms)`, `Citizen.Trace(msg)`, `Citizen.Await(value)`, `promise.new()`, `json.encode(value)`, `json.decode(str)`
 
-**client/character_ammunition_actions.lua:** `WeaponCharacterAmmoActions.New(api)`, `T.Options(itemName)`, `T.Transfer(id,quantity,direction,scope)`
+**client/ammunition/character_ammunition_actions.lua:** `WeaponCharacterAmmoActions.New(api)`, `T.Options(itemName)`, `T.Transfer(id,quantity,direction,scope)`
 
-**client/character_ammunition_checkpoint.lua:** `WeaponCharacterAmmoCheckpoint.Lifecycle(api)`, `T.Reply(id,scope,result,serverOrigin)`, `T.Run(context)`, `WeaponCharacterAmmoCheckpoint.New(receiver,api)`, `T.Run(context)`
+**client/ammunition/character_ammunition_checkpoint.lua:** `WeaponCharacterAmmoCheckpoint.Lifecycle(api)`, `T.Reply(id,scope,result,serverOrigin)`, `T.Run(context)`, `WeaponCharacterAmmoCheckpoint.New(receiver,api)`, `T.Run(context)`
 
-**client/character_ammunition_client_runtime.lua:** `WeaponCharacterAmmoNativeAdapters.New(creation,owned,send)`, `WeaponCharacterAmmoClientRuntime.New(api)`, `T.Receive(bundle,origin)`, `T.Step()`, `T.Transfer(...)`, `T.Checkpoint(context)`, `T.ReleaseEquipment(identity,ticket,collectWear)`, `T.BeginNativeCollectionHold(ticket,identity)`, `T.EndNativeCollectionHold(ticket)`, `T.Suspend(reason)`, `T.ReadDeathObservation()`, `T.Status()`, `WeaponCharacterAmmoClientBootstrap.New(adapters,bindings)`, `T.Frame()`, `T.Start()`, `T.Status()`, `T.Transfer(...)`
+**client/ammunition/character_ammunition_client_runtime.lua:** `WeaponCharacterAmmoNativeAdapters.New(creation,owned,send)`, `WeaponCharacterAmmoClientRuntime.New(api)`, `T.Receive(bundle,origin)`, `T.Step()`, `T.Transfer(...)`, `T.Checkpoint(context)`, `T.ReleaseEquipment(identity,ticket,collectWear)`, `T.BeginNativeCollectionHold(ticket,identity)`, `T.EndNativeCollectionHold(ticket)`, `T.Suspend(reason)`, `T.ReadDeathObservation()`, `T.Status()`, `WeaponCharacterAmmoClientBootstrap.New(adapters,bindings)`, `T.Frame()`, `T.Start()`, `T.Status()`, `T.Transfer(...)`
 
-**client/character_ammunition_context.lua:** `WeaponCharacterAmmoContext.New(api)`, `T.Identity()`, `T.Read()`, `T.ReadDeath()`, `T.Ready()`
+**client/ammunition/character_ammunition_context.lua:** `WeaponCharacterAmmoContext.New(api)`, `T.Identity()`, `T.Read()`, `T.ReadDeath()`, `T.Ready()`
 
-**client/character_ammunition_controller.lua:** `WeaponCharacterAmmoController.New(api,pickupAck,prepareQuantityRestore)`, `T.Begin(value,names,limits)`, `T.Tick()`, `T.Finalize()`, `T.Transfer(ammunitionId,amount,operationId)`, `T.FinalizeDeath()`, `T.Close()`, `T.AllowDeathCleanup()`, `T.ConfirmCleanup()`, `T.Status()`
+**client/ammunition/character_ammunition_controller.lua:** `WeaponCharacterAmmoController.New(api,pickupAck,prepareQuantityRestore)`, `T.Begin(value,names,limits)`, `T.Tick()`, `T.Finalize()`, `T.Transfer(ammunitionId,amount,operationId)`, `T.FinalizeDeath()`, `T.Close()`, `T.AllowDeathCleanup()`, `T.ConfirmCleanup()`, `T.Status()`
 
-**client/character_ammunition_creation_native.lua:** `WeaponCharacterAmmoCreationNative.SelectEquippedChild(stock,wide)`, `WeaponCharacterAmmoCreationNative.DecodeEquippedChild(raw,result)`, `WeaponCharacterAmmoCreationNative.DecodeChildEquippedFlag(raw,result)`, `WeaponCharacterAmmoCreationNative.DecodeDiagnosticGuid(raw)`, `WeaponCharacterAmmoCreationNative.GuidKey(raw)`, `WeaponCharacterAmmoCreationNative.GuidOptions(guid,hash,point,reason)`, `WeaponCharacterAmmoCreationNative.PairOptions(guid,hash,point,reason)`, `WeaponCharacterAmmoCreationNative.PairRecord(raw,guid,hash,permanent)`, `WeaponCharacterAmmoCreationNative.New(ped,current,prepareDual,applyMaintenance,guidIdentity,inventory)`, `WeaponCharacterAmmoCreationNative.Scoped(ped,identity,prepareDual,cleanupDual,validationGuard)`
+**client/ammunition/character_ammunition_creation_native.lua:** `WeaponCharacterAmmoCreationNative.SelectEquippedChild(stock,wide)`, `WeaponCharacterAmmoCreationNative.DecodeEquippedChild(raw,result)`, `WeaponCharacterAmmoCreationNative.DecodeChildEquippedFlag(raw,result)`, `WeaponCharacterAmmoCreationNative.DecodeDiagnosticGuid(raw)`, `WeaponCharacterAmmoCreationNative.GuidKey(raw)`, `WeaponCharacterAmmoCreationNative.GuidOptions(guid,hash,point,reason)`, `WeaponCharacterAmmoCreationNative.PairOptions(guid,hash,point,reason)`, `WeaponCharacterAmmoCreationNative.PairRecord(raw,guid,hash,permanent)`, `WeaponCharacterAmmoCreationNative.New(ped,current,prepareDual,applyMaintenance,guidIdentity,inventory)`, `WeaponCharacterAmmoCreationNative.Scoped(ped,identity,prepareDual,cleanupDual,validationGuard)`
 
-**client/character_ammunition_driver.lua:** `WeaponCharacterAmmoDriver.New(host,api)`, `T.Receive(bundle,origin)`, `T.Step()`, `T.Status()`
+**client/ammunition/character_ammunition_driver.lua:** `WeaponCharacterAmmoDriver.New(host,api)`, `T.Receive(bundle,origin)`, `T.Step()`, `T.Status()`
 
-**client/character_ammunition_dual_native.lua:** `WeaponCharacterAmmoDualNative.New(ped,current)`, `T.Cleanup()`, `T.Ensure()`, `T.Status()`
+**client/ammunition/character_ammunition_dual_native.lua:** `WeaponCharacterAmmoDualNative.New(ped,current)`, `T.Cleanup()`, `T.Ensure()`, `T.Status()`
 
-**client/character_ammunition_host.lua:** `WeaponCharacterAmmoHost.New(adapters)`, `T.ReadDeathObservation()`, `T.Receive(bundle,serverOrigin)`, `T.Tick()`, `T.Checkpoint(value)`, `T.Finalize()`, `T.Transfer(id,amount,operationId)`, `T.FinalizeDeath()`, `T.Cleanup()`, `T.RecoverDeath()`, `T.Quiesce()`, `T.PrepareEquipmentRelease(...)`, `T.Suspend(reason)`, `T.Status()`
+**client/ammunition/character_ammunition_host.lua:** `WeaponCharacterAmmoHost.New(adapters)`, `T.ReadDeathObservation()`, `T.Receive(bundle,serverOrigin)`, `T.Tick()`, `T.Checkpoint(value)`, `T.Finalize()`, `T.Transfer(id,amount,operationId)`, `T.FinalizeDeath()`, `T.Cleanup()`, `T.RecoverDeath()`, `T.Quiesce()`, `T.PrepareEquipmentRelease(...)`, `T.Suspend(reason)`, `T.Status()`
 
-**client/character_ammunition_lifecycle.lua:** `WeaponCharacterAmmoLifecycle.New(host,api)`, `T.Step()`, `T.Status()`
+**client/ammunition/character_ammunition_lifecycle.lua:** `WeaponCharacterAmmoLifecycle.New(host,api)`, `T.Step()`, `T.Status()`
 
-**client/character_ammunition_loadout.lua:** `WeaponCharacterAmmoLoadout.New(api)`
+**client/ammunition/character_ammunition_loadout.lua:** `WeaponCharacterAmmoLoadout.New(api)`
 
-**client/character_ammunition_native.lua:** `WeaponCharacterAmmoNative.New(names,limits,api)`, `N.Read(ped,ready)`, `N.Restore(value,ped,ready)`
+**client/ammunition/character_ammunition_native.lua:** `WeaponCharacterAmmoNative.New(names,limits,api)`, `N.Read(ped,ready)`, `N.Restore(value,ped,ready)`
 
-**client/character_ammunition_native_owner.lua:** `WeaponCharacterAmmoNativeOwner.New(dependencies)`, `T.ProbeGuidComponent(action)`, `T.InspectTrackedEntities()`, `T.MaintenanceStatus(allowReserved)`, `T.FinalWear(identity)`, `T.DeathWear(context)`, `T.StopZeroAmmo()`, `T.Start()`, `T.Status()`, `T.Readiness()`, `T.BindReadiness()`, `T.Transfer(id,amount,operationId,scope)`, `T.Recovery()`
+**client/ammunition/character_ammunition_native_owner.lua:** `WeaponCharacterAmmoNativeOwner.New(dependencies)`, `T.ProbeGuidComponent(action)`, `T.InspectTrackedEntities()`, `T.MaintenanceStatus(allowReserved)`, `T.FinalWear(identity)`, `T.DeathWear(context)`, `T.StopZeroAmmo()`, `T.Start()`, `T.Status()`, `T.Readiness()`, `T.BindReadiness()`, `T.Transfer(id,amount,operationId,scope)`, `T.Recovery()`
 
-**client/character_ammunition_owner.lua:** `WeaponCharacterAmmoOwner.New(api,registry)`, `T.Receive(bundle)`, `T.Tick()`, `T.Finalize()`, `T.Transfer(id,amount,operationId)`, `T.FinalizeDeath()`, `T.Cleanup()`, `T.RecoverDeath()`, `T.Status()`
+**client/ammunition/character_ammunition_owner.lua:** `WeaponCharacterAmmoOwner.New(api,registry)`, `T.Receive(bundle)`, `T.Tick()`, `T.Finalize()`, `T.Transfer(id,amount,operationId)`, `T.FinalizeDeath()`, `T.Cleanup()`, `T.RecoverDeath()`, `T.Status()`
 
-**client/character_ammunition_receiver.lua:** `WeaponCharacterAmmoReceiver.New(api,registry)`, `T.Quiesce()`, `T.Suspend(reason)`, `T.Receive(bundle,serverOrigin)`, `T.Tick()`, `T.Finalize()`, `T.Transfer(id,amount,operationId)`, `T.PrepareEquipmentRelease(identity,ticket)`, `T.FinalizeDeath()`, `T.Cleanup()`, `T.RecoverDeath()`, `T.Status()`
+**client/ammunition/character_ammunition_receiver.lua:** `WeaponCharacterAmmoReceiver.New(api,registry)`, `T.Quiesce()`, `T.Suspend(reason)`, `T.Receive(bundle,serverOrigin)`, `T.Tick()`, `T.Finalize()`, `T.Transfer(id,amount,operationId)`, `T.PrepareEquipmentRelease(identity,ticket)`, `T.FinalizeDeath()`, `T.Cleanup()`, `T.RecoverDeath()`, `T.Status()`
 
-**client/character_ammunition_release.lua:** `WeaponCharacterAmmoRelease.New(receiver,api)`, `T.Request(timeoutMs)`, `T.Step()`, `T.Status()`
+**client/ammunition/character_ammunition_release.lua:** `WeaponCharacterAmmoRelease.New(receiver,api)`, `T.Request(timeoutMs)`, `T.Step()`, `T.Status()`
 
-**client/character_ammunition_routes.lua:** `WeaponCharacterAmmoClientIngress.Install(runtime)`, `WeaponCharacterAmmoClientBindings.NativeAdapters(creation,owned)`, `WeaponCharacterAmmoClientBindings.New(enforceInput)`, `WeaponCharacterAmmoClientBindings.Bootstrap(creation,owned,knife,melee,throwable,utility)`, `WeaponCharacterAmmoClientBindings.Readiness(owner)`
+**client/ammunition/character_ammunition_routes.lua:** `WeaponCharacterAmmoClientIngress.Install(runtime)`, `WeaponCharacterAmmoClientBindings.NativeAdapters(creation,owned)`, `WeaponCharacterAmmoClientBindings.New(enforceInput)`, `WeaponCharacterAmmoClientBindings.Bootstrap(creation,owned,knife,melee,throwable,utility)`, `WeaponCharacterAmmoClientBindings.Readiness(owner)`
 
-**client/character_ammunition_session.lua:** `WeaponCharacterAmmoSession.New(api,registry)`, `T.Begin(bundle)`, `T.Tick()`, `T.Finalize()`, `T.Transfer(id,amount,operationId)`, `T.FinalizeDeath()`, `T.Cleanup()`, `T.RecoverDeath()`, `T.Status()`
+**client/ammunition/character_ammunition_session.lua:** `WeaponCharacterAmmoSession.New(api,registry)`, `T.Begin(bundle)`, `T.Tick()`, `T.Finalize()`, `T.Transfer(id,amount,operationId)`, `T.FinalizeDeath()`, `T.Cleanup()`, `T.RecoverDeath()`, `T.Status()`
 
-**client/character_maintenance_native.lua:** `WeaponNativeAttachmentReconstruction.New(api)`, `T.Apply(record,plan)`, `T.Cleanup(record)`, `T.Pending(record)`, `T.AnyPending()`, `WeaponNativeAttachmentReconstruction.Bind(base,project,manager)`, `WeaponNativeAttachmentChild.New(api)`, `WeaponNativeAttachmentSlots.Catalog(catalog,read)`, `WeaponNativeAttachmentSlots.Read(api)`, `WeaponNativeGuidIdentity.New(api,observationPoints)`, `T.Capture(record,identity)`, `T.Resolve(record,identity,exclusive)`, `T.Has(record)`, `T.MatchesCaptured(record,identity,guid)`, `WeaponCharacterMaintenanceNative.New(api)`, `T.Read(record,identity)`, `T.Apply(record,identity,maintenance)`, `WeaponCharacterMaintenanceNative.Scoped(ped,current,resolveOwned)`, `WeaponCharacterMaintenanceNative.DeathReadOnly(ped,identity,readContext)`
+**client/diagnostics/native_guid_acceptance.lua:** `C.AllowTemporaryFiring()`
 
-**client/native_guid_acceptance.lua:** `C.AllowTemporaryFiring()`
+**client/equipment/maintenance/character_maintenance_native.lua:** `WeaponNativeAttachmentReconstruction.New(api)`, `T.Apply(record,plan)`, `T.Cleanup(record)`, `T.Pending(record)`, `T.AnyPending()`, `WeaponNativeAttachmentReconstruction.Bind(base,project,manager)`, `WeaponNativeAttachmentChild.New(api)`, `WeaponNativeAttachmentSlots.Catalog(catalog,read)`, `WeaponNativeAttachmentSlots.Read(api)`, `WeaponNativeGuidIdentity.New(api,observationPoints)`, `T.Capture(record,identity)`, `T.Resolve(record,identity,exclusive)`, `T.Has(record)`, `T.MatchesCaptured(record,identity,guid)`, `WeaponCharacterMaintenanceNative.New(api)`, `T.Read(record,identity)`, `T.Apply(record,identity,maintenance)`, `WeaponCharacterMaintenanceNative.Scoped(ped,current,resolveOwned)`, `WeaponCharacterMaintenanceNative.DeathReadOnly(ped,identity,readContext)`
 
-**client/native_knife_owner.lua:** `WeaponNativeKnifeOwner.New(api,definition,identity)`, `T.Status()`, `T.Create(row)`, `T.Release(deathRecovery)`, `WeaponNativeKnifeOwner.Scoped(ped,identity,current,definition)`
+**client/equipment/native_knife_owner.lua:** `WeaponNativeKnifeOwner.New(api,definition,identity)`, `T.Status()`, `T.Create(row)`, `T.Release(deathRecovery)`, `WeaponNativeKnifeOwner.Scoped(ped,identity,current,definition)`
 
-**client/native_melee_owner.lua:** `WeaponNativeMeleeOwner.New(approval,catalog,identity,factory,current)`, `T.Status()`, `T.Create()`, `T.Release(deathRecovery)`
+**client/equipment/native_melee_owner.lua:** `WeaponNativeMeleeOwner.New(approval,catalog,identity,factory,current)`, `T.Status()`, `T.Create()`, `T.Release(deathRecovery)`
 
-**client/native_throwable_adapter.lua:** `WeaponNativeThrowableAdapter.Scoped(ped,identity,current,sealed,catalog,registry,collection,profileId)`, `WeaponNativeThrowableAdapter.ScopedCollection(ped,identity,current,world,catalog,registry)`
+**client/equipment/throwables/native_throwable_adapter.lua:** `WeaponNativeThrowableAdapter.Scoped(ped,identity,current,sealed,catalog,registry,collection,profileId)`, `WeaponNativeThrowableAdapter.ScopedCollection(ped,identity,current,world,catalog,registry)`
 
-**client/native_throwable_collection_client.lua:** `WeaponNativeThrowableCollectionClient.New(api)`, `C.Arm(packet,origin)`, `C.Event(event)`, `C.BeforeStep(runtime)`, `C.Escrow(packet,origin)`, `C.ReadEscrow(ticket)`, `C.Result(packet,origin)`, `C.Status()`
+**client/equipment/throwables/native_throwable_pickup_permissions.lua:** `WeaponNativeThrowablePickupPermissions.New(setPermission,prior,modelList)`, `P.Restore()`, `P.Suppress()`, `P.Allow()`, `P.Status()`
 
-**client/native_throwable_collection_escrow.lua:** `WeaponNativeThrowableCollectionEscrow.New(api)`, `E.Begin(ticket,identity,baseline)`, `E.Step()`, `E.Status()`
+**client/equipment/throwables/throwable_quantity_owner.lua:** `WeaponThrowableQuantityOwner.New(api,catalog,identity,limits,definitionId)`, `Q.Create(snapshot)`, `Q.PrepareRestore(value)`, `Q.AcceptNativePickup(value)`, `Q.Observe(value)`, `Q.Release()`, `Q.Status()`
 
-**client/native_throwable_collection_host.lua:** `H.Enabled()`, `H.Ready()`, `H.ReadEscrow(ticket)`, `H.BeforeStep(runtime)`
+**client/equipment/utility/native_utility_adapter.lua:** `WeaponNativeUtilityAdapter.Scoped(ped,identity,current,sealed,def)`
 
-**client/native_throwable_collector_loan_test.lua:** `WeaponNativeThrowableCollectorLoanTest.Run(api,identity,origin,registry)`
+**client/equipment/utility/native_utility_collection.lua:** `WeaponNativeUtilityCollection.New(factory,ped,bound,sealed)`, `T.Create(approval)`, `T.Release()`, `T.Status()`
 
-**client/native_throwable_event_probe.lua:** `P.Start(bound,completed)`, `P.Stop()`, `P.StartReleased(bound,current,completed,observed,durationMs)`, `P.Records()`, `P.LoanStage(stage)`
-
-**client/native_throwable_landing_adapter.lua:** `WeaponNativeThrowableLandingAdapter.New(world,authorize,freshCandidate)`, `WeaponNativeThrowableLandingAdapter.Survey(prior,current,wait,now,observed)`
-
-**client/native_throwable_landing_capture.lua:** `WeaponNativeThrowableLandingCapture.New(api)`, `C.BeginObservation()`, `C.BindChallenge(challenge)`, `C.Start(challenge)`, `C.Tick()`, `C.AcceptTransition(approval)`, `C.Cleanup()`, `C.Status()`
-
-**client/native_throwable_landing_loan_test.lua:** `WeaponNativeThrowableLandingLoanTest.Run(api,identity,registry)`
-
-**client/native_throwable_loan_test.lua:** `WeaponNativeThrowableLoanTest.Run(api,identity,registry)`
-
-**client/native_throwable_owner.lua:** `WeaponNativeThrowableOwner.New(api,catalog,identity,limits)`, `T.Status()`, `T.Create(snapshot,preserveExistingPool)`, `T.Observe(baseline)`, `T.AcceptNativePickup(baseline)`, `T.AcceptPhysicalPickup(before,after,receipt)`, `T.Release()`
-
-**client/native_throwable_pickup_client.lua:** `S.BeginNativeLoan()`, `S.EndNativeLoan()`, `S.Ready()`, `S.Status()`
-
-**client/native_throwable_pickup_lifecycle.lua:** `WeaponNativeThrowablePickupLifecycle.New(api)`, `P.Start()`, `P.Snapshot(scope,sequence,offers)`, `P.Tick()`, `P.LanguageChanged()`, `P.Stop()`, `P.Status()`
-
-**client/native_throwable_pickup_permissions.lua:** `WeaponNativeThrowablePickupPermissions.New(setPermission,prior,modelList)`, `P.Restore()`, `P.Suppress()`, `P.Allow()`, `P.Status()`
-
-**client/native_throwable_pickup_prompt.lua:** `WeaponNativeThrowablePickupPrompt.New(api)`, `P.Replace(rows)`, `P.Tick()`, `P.ReadPending()`, `P.LanguageChanged()`, `P.Stop()`, `P.Status()`
-
-**client/native_throwable_pickup_prompt_adapter.lua:** `WeaponNativeThrowablePickupPromptAdapter.New(ports)`
-
-**client/native_throwable_pickup_transport.lua:** `WeaponNativeThrowablePickupClientTransport.New(api)`, `P.Call(kind,data,prior)`, `P.Stop()`, `WeaponNativeThrowablePickupClientTransport.Install(world)`
-
-**client/native_throwable_pickup_visual_adapter.lua:** `WeaponNativeThrowablePickupVisualAdapter.New(world)`
-
-**client/native_throwable_pickup_visuals.lua:** `WeaponNativeThrowablePickupVisuals.New(api)`, `P.Replace(identity,serial,offers)`, `P.Tick()`, `P.Entity(id)`, `P.Stop()`
-
-**client/native_throwable_placement_client.lua:** `WeaponNativeThrowablePlacementClient.New(api)`, `P.Challenge(packet)`, `P.Result(action,id,result)`, `P.Tick()`, `P.Ready()`, `P.AcknowledgeCompletion(id)`, `P.Status()`
-
-**client/native_throwable_throw_freshness.lua:** `WeaponNativeThrowableThrowFreshness.New(api)`, `F.Tick()`, `F.Candidate(identity)`, `F.Status()`, `F.Matches(operationId)`
-
-**client/native_utility_adapter.lua:** `WeaponNativeUtilityAdapter.Scoped(ped,identity,current,sealed,def)`
-
-**client/native_utility_collection.lua:** `WeaponNativeUtilityCollection.New(factory,ped,bound,sealed)`, `T.Create(approval)`, `T.Release()`, `T.Status()`
-
-**client/native_utility_owner.lua:** `WeaponNativeUtilityOwner.New(api,def,identity)`, `T.Status()`, `T.Create(candidate)`, `T.Release()`
-
-**client/throwable_quantity_owner.lua:** `WeaponThrowableQuantityOwner.New(api,catalog,identity,limits,definitionId)`, `Q.Create(snapshot)`, `Q.PrepareRestore(value)`, `Q.AcceptNativePickup(value)`, `Q.Observe(value)`, `Q.Release()`, `Q.Status()`
+**client/equipment/utility/native_utility_owner.lua:** `WeaponNativeUtilityOwner.New(api,def,identity)`, `T.Status()`, `T.Create(candidate)`, `T.Release()`
 
 **diagnostics/native_pickup_inspect/inspection.lua:** `WeaponPickupReadOnlyInspection.Read(api)`
 
@@ -138,161 +100,137 @@ Source: https://github.com/FeatherFramework/feather-weapons
 
 **server/adapters/core.lua:** `CoreAdapter.NormalizeCharacterId(value)`, `CoreAdapter.CheckCapabilities()`, `CoreAdapter.CheckCharacterCapabilities()`, `CoreAdapter.ResolveSession(source)`, `CoreAdapter.IsSessionCurrent(source, sessionId, characterId)`
 
+**server/services/ammunition/character_ammunition_dispatch.lua:** `WeaponCharacterAmmoDispatcher.Start(source)`
+
+**server/services/ammunition/character_ammunition_repository.lua:** `R.Lock(query, characterId)`, `R.Create(query, characterId, pools)`, `R.Write(query, record, expectedRevision)`, `R.Receipt(query, characterId, operationId)`, `R.RecordReceipt(query, characterId, operationId, result)`
+
+**server/services/ammunition/character_ammunition_runtime.lua:** `S.Open(source,limits)`, `S.ConfirmRestore(source,report)`, `S.OpenLoadout(source,catalog,policy)`, `S.ReadRecoveryStatus(source)`, `S.ReconcileSession(source,identity)`, `S.ValidateLoadout(source)`, `S.IsNativeItemBound(itemId)`, `S.IsThrowableSpendMoveAuthorized(itemId,context)`, `S.CanReleaseInventoryGuards()`, `S.ReadBoundMaintenanceItems(source)`, `S.IsDeathWearWriteAuthorized(itemId,context)`, `S.IsDeathEquipmentWriteAuthorized(itemId,context)`, `S.FreezeLoadout(source,identity)`, `S.Observe(source,report)`, `S.NativePickup(source,report)`, `S.Transfer(source,report,id,amount,operationId)`, `S.CheckpointAndSeal(source,report)`, `S.ConfirmCleanup(source,report)`, `S.Revoke(source,sessionId,reason)`
+
 **server/services/api.lua:** `WeaponAPI.GetCapabilities()`, `WeaponAPI.GetDefinition(kind, id)`, `WeaponAPI.ListDefinitions(kind)`, `WeaponAPI.ListCompatibleAttachments(weaponId)`, `WeaponAPI.IssueWeapon(request, context, invokingResource)`, `WeaponAPI.DestroyWeapon(request, context, invokingResource)`, `WeaponAPI.InspectWeaponHistory(request, context, invokingResource)`, `WeaponAPI.HoldEvidence(request, context, resource)`, `WeaponAPI.ReleaseEvidence(request, context, resource)`
 
-**server/services/attachments.lua:** `AttachmentService.AuthorizeNativeModification(source,context,operation,weapon,attachment)`
-
-**server/services/character_ammunition_dispatch.lua:** `WeaponCharacterAmmoDispatcher.Start(source)`
-
-**server/services/character_ammunition_repository.lua:** `R.Lock(query, characterId)`, `R.Create(query, characterId, pools)`, `R.Write(query, record, expectedRevision)`, `R.Receipt(query, characterId, operationId)`, `R.RecordReceipt(query, characterId, operationId, result)`
-
-**server/services/character_ammunition_runtime.lua:** `S.Open(source,limits)`, `S.ConfirmRestore(source,report)`, `S.OpenLoadout(source,catalog,policy)`, `S.ReadRecoveryStatus(source)`, `S.ReconcileSession(source,identity)`, `S.ValidateLoadout(source)`, `S.IsNativeItemBound(itemId)`, `S.IsThrowableSpendMoveAuthorized(itemId,context)`, `S.CanReleaseInventoryGuards()`, `S.ReadBoundMaintenanceItems(source)`, `S.IsDeathWearWriteAuthorized(itemId,context)`, `S.IsDeathEquipmentWriteAuthorized(itemId,context)`, `S.FreezeLoadout(source,identity)`, `S.Observe(source,report)`, `S.NativePickup(source,report)`, `S.Transfer(source,report,id,amount,operationId)`, `S.CheckpointAndSeal(source,report)`, `S.ConfirmCleanup(source,report)`, `S.Revoke(source,sessionId,reason)`
+**server/services/commerce/gun_store_catalog.lua:** `WeaponGunStore.Build(config,definitions)`
 
 **server/services/definition_registry.lua:** `DefinitionRegistry.Start()`, `DefinitionRegistry.ValidateAttachmentSet(weaponId, installed)`, `DefinitionRegistry.IsAttachmentCompatible(weaponId, attachmentId)`, `DefinitionRegistry.ListCompatibleAttachments(weaponId)`, `DefinitionRegistry.IsReady()`, `DefinitionRegistry.Get(kind, id)`, `DefinitionRegistry.List(kind)`, `DefinitionRegistry.Counts()`
 
-**server/services/evidence.lua:** `WeaponEvidenceService.SetHold(context, request, invokingResource, held)`, `WeaponEvidenceService.NativeAvailable()`, `WeaponEvidenceService.ValidateNativeCommit(context,spec)`, `WeaponEvidenceService.NativeChange(context,request,resource,held)`, `WeaponEvidenceService.NativeStatus(target,itemId)`, `WeaponEvidenceService.Hold(context, request, resource)`, `WeaponEvidenceService.Release(context, request, resource)`, `WeaponEvidenceService.CheckContract()`
+**server/services/diagnostics/native_acceptance_suite.lua:** `S.New(api)`, `T.Status()`, `T.Run(again)`, `T.Visual(value)`
 
-**server/services/gun_store_catalog.lua:** `WeaponGunStore.Build(config,definitions)`
+**server/services/diagnostics/native_guid_acceptance.lua:** `S.Reserved(target)`, `S.Timeout(target)`, `S.BeforeRebuild(target)`
 
-**server/services/issuance.lua:** `IssuanceService.NativeAvailable()`, `IssuanceService.PurchaseAvailable()`, `IssuanceService.PurchaseDefinition(itemName)`, `IssuanceService.PreparePurchase(context,request)`, `IssuanceService.Issue(context, request, invokingResource)`, `IssuanceService.CheckContract()`
+**server/services/equipment/attachments/attachments.lua:** `AttachmentService.AuthorizeNativeModification(source,context,operation,weapon,attachment)`
+
+**server/services/equipment/transitions/adapters.lua:** `WeaponNativeEquipmentAdapters.New(equipmentContext)`
+
+**server/services/equipment/transitions/coordinator.lua:** `WeaponNativeEquipmentTransition.ProbeOverlap(coordinator,target,bound)`, `WeaponNativeEquipmentTransition.New(api)`, `T.Begin(source,intent)`, `T.Released(source,ticket,hint,wear)`, `T.CanCommit(context,spec)`, `T.Restored(source,ticket,hint)`, `T.Cancel(source,sessionId)`, `T.Status(source)`, `T.Retire(source,sessionId)`
+
+**server/services/equipment/transitions/diagnostics.lua:** `WeaponNativeEquipmentDiagnostics.InstallAcceptance(equipmentContext)`, `WeaponNativeEquipmentBindings.AcceptanceTransition(target,overlap)`, `WeaponNativeEquipmentBindings.GuidValidationTransition(target)`, `WeaponNativeEquipmentBindings.AcceptanceStatus(target)`, `WeaponNativeEquipmentBindings.PickupTransition(target,binding,bound,current)`, `WeaponNativeEquipmentBindings.NativePickupTransition(target,binding,bound,current)`, `WeaponNativeEquipmentBindings.PickupTransitionStatus(target,pickupId)`, `WeaponNativeEquipmentBindings.NativePickupTransitionStatus(target,pickupId)`, `WeaponNativeEquipmentDiagnostics.InstallAudits(equipmentContext)`, `WeaponNativeEquipmentDiagnostics.InstallEquipmentCommands(equipmentContext)`, `WeaponNativeEquipmentDiagnostics.InstallCustomizationCommands(equipmentContext)`
+
+**server/services/equipment/transitions/lifecycle.lua:** `WeaponNativeEquipmentLifecycle.Install(equipmentContext)`, `WeaponNativeEquipmentBindings.Attach(source,bundle)`, `WeaponNativeEquipmentBindings.IsStopping(source)`, `WeaponNativeEquipmentLifecycle.InstallRetirement(equipmentContext)`, `WeaponNativeEquipmentBindings.RetireSession(target,sessionId)`, `WeaponNativeEquipmentBindings.ReconcileSession(target,context)`
+
+**server/services/equipment/transitions/maintenance.lua:** `WeaponNativeEquipmentMaintenance.Install(equipmentContext)`
+
+**server/services/equipment/transitions/periodic_wear.lua:** `WeaponNativePeriodicWear.New(api)`, `T.Step(target)`, `T.Complete(target,scope,outcome)`, `T.Forget(target,sessionId)`, `T.Status(target)`
+
+**server/services/equipment/transitions/preparation.lua:** `WeaponNativeEquipmentPreparation.New(equipmentContext)`
+
+**server/services/equipment/transitions/shutdown.lua:** `WeaponNativeShutdownDrain.RuntimeAvailable(config,proofState)`, `WeaponNativeShutdownDrain.New(api)`, `T.IsLatched()`, `T.Status()`, `T.Begin()`, `WeaponNativeShutdownDrain.Install(equipmentContext)`
+
+**server/services/equipment/transitions/support.lua:** `S.Copy(value)`, `S.Denied(code)`, `S.Identity(value)`, `S.Same(a,b)`
+
+**server/services/equipment/transitions/ui.lua:** `WeaponNativeEquipmentUI.Install(equipmentContext)`
 
 **server/services/metadata.lua:** `WeaponMetadata.Build(definition, options)`, `WeaponMetadata.Validate(metadata,definition,correlationId)`
-
-**server/services/move_delivery.lua:** `D.Facts(id,raw)`, `D.Apply(id,raw)`, `D.Start()`, `D.Audit(id,raw)`
-
-**server/services/native_acceptance_suite.lua:** `S.New(api)`, `T.Status()`, `T.Run(again)`, `T.Visual(value)`
-
-**server/services/native_equipment_transition.lua:** `WeaponNativeShutdownDrain.RuntimeAvailable(config,proofState)`, `WeaponNativeShutdownDrain.New(api)`, `T.IsLatched()`, `T.Status()`, `T.Begin()`, `WeaponNativePeriodicWear.New(api)`, `T.Step(target)`, `T.Complete(target,scope,outcome)`, `T.Forget(target,sessionId)`, `T.Status(target)`, `WeaponNativeEquipmentTransition.ProbeOverlap(coordinator,target,bound)`, `WeaponNativeEquipmentBindings.AcceptanceTransition(target,overlap)`, `WeaponNativeEquipmentBindings.GuidValidationTransition(target)`, `WeaponNativeEquipmentBindings.AcceptanceStatus(target)`, `WeaponNativeEquipmentBindings.PickupTransition(target,binding,bound,current)`, `WeaponNativeEquipmentBindings.NativePickupTransition(target,binding,bound,current)`, `WeaponNativeEquipmentBindings.PickupTransitionStatus(target,pickupId)`, `WeaponNativeEquipmentBindings.NativePickupTransitionStatus(target,pickupId)`, `WeaponNativeEquipmentBindings.Attach(source,bundle)`, `WeaponNativeEquipmentBindings.IsStopping(source)`, `WeaponNativeEquipmentBindings.RetireSession(target,sessionId)`, `WeaponNativeEquipmentBindings.ReconcileSession(target,context)`, `WeaponNativeEquipmentTransition.New(api)`, `T.Begin(source,intent)`, `T.Released(source,ticket,hint,wear)`, `T.CanCommit(context,spec)`, `T.Restored(source,ticket,hint)`, `T.Cancel(source,sessionId)`, `T.Status(source)`, `T.Retire(source,sessionId)`
-
-**server/services/native_guid_acceptance.lua:** `S.Reserved(target)`, `S.Timeout(target)`, `S.BeforeRebuild(target)`
 
 **server/services/native_projectile_collection_observation.lua:** `WeaponNativeProjectileCollectionObservation.New(api)`, `P.Watch(id,proof,position,bucket)`, `P.Observe(source,id,event)`, `P.Read(source,id)`
 
 **server/services/native_projectile_collection_probe.lua:** `WeaponNativeProjectileCollectionProbe.New(api)`, `P.Hint(kind,value,source)`, `P.Report()`
 
-**server/services/native_throwable_collection_handoff.lua:** `WeaponNativeThrowableCollectionHandoff.New(api)`, `H.Begin(source,observationId)`, `H.Read(source,ticket)`
+**server/services/ownership/evidence.lua:** `WeaponEvidenceService.SetHold(context, request, invokingResource, held)`, `WeaponEvidenceService.NativeAvailable()`, `WeaponEvidenceService.ValidateNativeCommit(context,spec)`, `WeaponEvidenceService.NativeChange(context,request,resource,held)`, `WeaponEvidenceService.NativeStatus(target,itemId)`, `WeaponEvidenceService.Hold(context, request, resource)`, `WeaponEvidenceService.Release(context, request, resource)`, `WeaponEvidenceService.CheckContract()`
 
-**server/services/native_throwable_collection_host.lua:** `H.Start(api)`
+**server/services/ownership/issuance.lua:** `IssuanceService.NativeAvailable()`, `IssuanceService.PurchaseAvailable()`, `IssuanceService.PurchaseDefinition(itemName)`, `IssuanceService.PreparePurchase(context,request)`, `IssuanceService.Issue(context, request, invokingResource)`, `IssuanceService.CheckContract()`
 
-**server/services/native_throwable_collection_inventory.lua:** `WeaponNativeThrowableCollectionInventory.New()`
+**server/services/ownership/move_delivery.lua:** `D.Facts(id,raw)`, `D.Apply(id,raw)`, `D.Start()`, `D.Audit(id,raw)`
 
-**server/services/native_throwable_collection_service.lua:** `WeaponNativeThrowableCollectionService.New(api)`, `S.Prepare(source,id)`, `S.Watch(source,challengeId,projectileId,pickupId,position)`, `S.ValidateBinding(originSource,record)`, `S.Observe(source,eventId,event)`
+**server/services/ownership/ownership.lua:** `WeaponOwnershipService.EvaluateAdministrativeHold(metadata)`, `WeaponOwnershipService.HandleCommittedMove(payload)`, `WeaponOwnershipService.GetDiagnostics()`, `WeaponOwnershipService.Destroy(context, request, invokingResource)`, `WeaponOwnershipService.CheckDestructionContract()`
 
-**server/services/native_throwable_collection_transport.lua:** `WeaponNativeThrowableCollectionTransport.New(api)`, `T.Arm(source,watchId)`, `T.Ticket(authorization)`, `T.BeginEscrow(source,ticket,identity)`, `T.ReadEscrow(source,ticket,identity)`, `T.Handle(source,action,packet)`, `T.Diagnostics(source)`
+**server/services/ownership/provenance.lua:** `WeaponProvenanceService.Start()`, `WeaponProvenanceService.Record(fact)`, `WeaponProvenanceService.StagePurchase(query, order, spec, inventoryId, itemId)`, `WeaponProvenanceService.Inspect(request, context, invokingResource)`, `WeaponProvenanceService.IsReady()`, `WeaponProvenanceService.FindIssuanceEvent(itemInstanceId, correlationId)`, `WeaponProvenanceService.CheckContract()`
 
-**server/services/native_throwable_lifetime_capture.lua:** `WeaponNativeThrowableLifetimeCapture.New(api,target,ticket)`, `T.Created(handle,lookup)`, `T.Removed(handle)`, `T.Projectile(actor,data)`, `T.Hint(networkId,model)`, `T.Report(cases)`
+**shared/ammunition/ammunition_pools.lua:** `WeaponAmmunitionPools.Allocate(previous, observed, owners, shots)`
 
-**server/services/native_throwable_pickup_backend.lua:** `WeaponNativeThrowablePickupBackend.New(api)`, `P.ValidateBinding(source,record)`, `P.Claim(source,request)`, `P.Read(source,request)`, `P.Offers(source)`, `P.Place(source,request)`, `P.ReadPlacement(source,request)`, `P.Step()`, `P.Forget(source)`, `P.InstallTransport()`
+**shared/ammunition/character_ammunition.lua:** `A.Validate(pools, limits)`, `A.Observe(record, report, limits)`, `A.Transfer(record, id, amount, limits)`
 
-**server/services/native_throwable_pickup_challenges.lua:** `WeaponNativeThrowablePickupChallenges.New(api)`, `C.Confirmed(source,identity,operationId,itemIds)`, `C.Read(source,id)`
+**shared/ammunition/character_ammunition_activation.lua:** `WeaponCharacterAmmoActivation.New(api)`, `T.Ready(source,hint)`, `T.Cancel(source,sessionId)`
 
-**server/services/native_throwable_pickup_claims.lua:** `WeaponNativeThrowablePickupClaims.New(api)`, `P.Claim(source,request)`, `P.Read(source,request)`, `P.Available(id)`
+**shared/ammunition/character_ammunition_catalog.lua:** `WeaponSpecialAmmunitionPolicy.Profile(catalog,id)`, `WeaponSpecialAmmunitionPolicy.Profiles(catalog)`, `WeaponRegularArrowPolicy.Enabled()`, `WeaponSpecialAmmunitionPolicy.Enabled(family)`, `WeaponCharacterAmmoCatalog.Build(catalog,policy)`
 
-**server/services/native_throwable_pickup_offer_feed.lua:** `WeaponNativeThrowablePickupOfferFeed.New(api)`, `P.Step()`, `P.Send(source)`, `P.Forget(source)`
+**shared/ammunition/character_ammunition_client.lua:** `WeaponCharacterAmmoClient.New()`, `C.Begin(value,caps,currentPed)`, `C.Prepare(currentPed,pools,worldReady)`, `C.PrepareFinal(currentPed,pools,worldReady)`, `C.PrepareNativePickup(currentPed,pools,worldReady,quantityMode)`, `C.PrepareTransfer(currentPed,pools,worldReady,ammunitionId,amount,operationId)`, `C.PrepareCleanup(currentPed)`, `C.Accept(id,result,currentPed)`, `C.Close()`, `C.Status()`
 
-**server/services/native_throwable_pickup_placement.lua:** `WeaponNativeThrowablePickupPlacement.New(api)`, `P.Place(source,spec)`, `P.Read(source,spec)`
+**shared/ammunition/character_ammunition_dispatch.lua:** `WeaponCharacterAmmoDispatch.New(api)`, `T.Start(source,catalog,policy)`, `T.ConfirmRestore(source,report)`, `T.Observe(source,report)`, `T.NativePickup(source,report)`, `T.Transfer(source,report)`, `T.CheckpointAndSeal(source,report)`, `T.ConfirmCleanup(source,report)`, `T.Forget(source,sessionId)`, `T.Status(source)`
 
-**server/services/native_throwable_pickup_server.lua:** `S.Ready()`, `S.AttachNativeCollection(service)`, `S.ConfirmedSpend(source,bound,operationId,itemIds)`, `S.Start()`
+**shared/ammunition/character_ammunition_item.lua:** `WeaponCharacterAmmoItem.AttachPoint(definition,slot)`, `WeaponCharacterAmmoItem.Validate(metadata,definition)`, `WeaponCharacterAmmoItem.Loadout(rows,catalog,registry)`
 
-**server/services/native_throwable_pickup_transport.lua:** `WeaponNativeThrowablePickupTransport.New(api)`, `T.Handle(source,id,scope,kind,data)`, `T.Forget(source)`, `WeaponNativeThrowablePickupTransport.Install(api)`
+**shared/ammunition/character_ammunition_loadout_lease.lua:** `WeaponCharacterAmmoLoadoutLease.Guard(isBound)`, `WeaponCharacterAmmoLoadoutLease.New(plan,knifeApproval,meleeApproval,throwableSnapshot,limits,utilitySnapshot)`
 
-**server/services/native_throwable_placement_handshake.lua:** `WeaponNativeThrowablePlacementHandshake.New(api)`, `H.Handle(source,action,request)`, `WeaponNativeThrowablePlacementHandshake.Install(api)`
+**shared/ammunition/character_ammunition_materialization.lua:** `WeaponNativeAttachmentProjection.Build(item,catalog,identity)`, `WeaponNativeAttachmentProjection.BuildCatalog(item,catalog,identity)`, `WeaponCharacterAmmoMaterialization.Validate(plan,registry,baseline)`, `WeaponCharacterAmmoMaterialization.Build(rows,catalog,registry,identity)`
 
-**server/services/native_throwable_projectile_observer.lua:** `WeaponNativeThrowableProjectileObserver.New(api)`, `O.ProjectileHint(source,data)`, `O.Created(handle)`, `O.Removed(handle)`, `O.Read(handle)`
+**shared/ammunition/character_ammunition_policy.lua:** `WeaponCharacterAmmoPolicy.Limits()`, `WeaponCharacterAmmoPolicy.Build(catalog)`
 
-**server/services/native_throwable_recovery_coordinator.lua:** `WeaponNativeThrowableRecoveryCoordinator.New(api)`, `O.Begin(context,plan)`, `O.Status(spendId)`
+**shared/ammunition/character_ammunition_readiness.lua:** `WeaponCharacterAmmoReadiness.Server(api)`, `T.Receive(source,id,hint)`, `T.Cancel(source,sessionId)`, `WeaponCharacterAmmoReadiness.Client(api)`, `T.Step()`, `T.Reply(id,hint,ok,reason,serverOrigin)`
 
-**server/services/native_throwable_transition_binding.lua:** `WeaponNativeThrowableTransitionBinding.New(api)`, `T.Created(handle)`, `T.Removed(handle)`, `T.Link(source,challengeId,projectileId,pickupId)`, `T.Current(proof)`, `T.Absent(proof)`, `T.GuardAbsent(proof)`, `T.CollectionPresent(proof,collectorSource)`, `T.CollectionPending(proof,collectorSource)`, `T.Diagnostics(projectileId,pickupId)`, `T.SyntheticBatchAbsent(source,expected,projectileHints,pickupHints)`
+**shared/ammunition/character_ammunition_runtime.lua:** `WeaponCharacterAmmoRuntime.New(isCurrent)`, `R.Open(context,baseline,limits,epoch)`, `R.ConfirmRestore(source,report)`, `R.PrepareObservation(source,report)`, `R.PrepareFinalObservation(source,report,finalWear)`, `R.AttachQuantitySpend(request,location)`, `R.PrepareQuantityPickup(source,report,location)`, `R.PrepareNativePickup(source,report,plan)`, `R.PrepareTransfer(source,report,id,amount,operationId)`, `R.IsOperationCurrent(context,operation,spec)`, `R.Complete(context,result)`, `R.Seal(source,sessionId,epoch)`, `R.Revoke(source,sessionId)`, `R.ConfirmCleanup(source,report)`, `R.Get(source)`
 
-**server/services/native_throwable_transition_protocol.lua:** `WeaponNativeThrowableTransitionProtocol.New(api)`, `P.Handle(source,action,r)`, `P.Diagnostics()`
-
-**server/services/ownership.lua:** `WeaponOwnershipService.EvaluateAdministrativeHold(metadata)`, `WeaponOwnershipService.HandleCommittedMove(payload)`, `WeaponOwnershipService.GetDiagnostics()`, `WeaponOwnershipService.Destroy(context, request, invokingResource)`, `WeaponOwnershipService.CheckDestructionContract()`
-
-**server/services/provenance.lua:** `WeaponProvenanceService.Start()`, `WeaponProvenanceService.Record(fact)`, `WeaponProvenanceService.StagePurchase(query, order, spec, inventoryId, itemId)`, `WeaponProvenanceService.Inspect(request, context, invokingResource)`, `WeaponProvenanceService.IsReady()`, `WeaponProvenanceService.FindIssuanceEvent(itemInstanceId, correlationId)`, `WeaponProvenanceService.CheckContract()`
-
-**shared/ammunition_migration_preview.lua:** `WeaponAmmoMigrationPreview.Build(items, catalog, limits)`
-
-**shared/ammunition_pools.lua:** `WeaponAmmunitionPools.Allocate(previous, observed, owners, shots)`
-
-**shared/character_ammunition.lua:** `A.Validate(pools, limits)`, `A.Observe(record, report, limits)`, `A.Transfer(record, id, amount, limits)`
-
-**shared/character_ammunition_activation.lua:** `WeaponCharacterAmmoActivation.New(api)`, `T.Ready(source,hint)`, `T.Cancel(source,sessionId)`
-
-**shared/character_ammunition_catalog.lua:** `WeaponSpecialAmmunitionPolicy.Profile(catalog,id)`, `WeaponSpecialAmmunitionPolicy.Profiles(catalog)`, `WeaponRegularArrowPolicy.Enabled()`, `WeaponSpecialAmmunitionPolicy.Enabled(family)`, `WeaponCharacterAmmoCatalog.Build(catalog,policy)`
-
-**shared/character_ammunition_client.lua:** `WeaponCharacterAmmoClient.New()`, `C.Begin(value,caps,currentPed)`, `C.Prepare(currentPed,pools,worldReady)`, `C.PrepareFinal(currentPed,pools,worldReady)`, `C.PrepareNativePickup(currentPed,pools,worldReady,quantityMode)`, `C.PrepareTransfer(currentPed,pools,worldReady,ammunitionId,amount,operationId)`, `C.PrepareCleanup(currentPed)`, `C.Accept(id,result,currentPed)`, `C.Close()`, `C.Status()`
-
-**shared/character_ammunition_dispatch.lua:** `WeaponCharacterAmmoDispatch.New(api)`, `T.Start(source,catalog,policy)`, `T.ConfirmRestore(source,report)`, `T.Observe(source,report)`, `T.NativePickup(source,report)`, `T.Transfer(source,report)`, `T.CheckpointAndSeal(source,report)`, `T.ConfirmCleanup(source,report)`, `T.Forget(source,sessionId)`, `T.Status(source)`
-
-**shared/character_ammunition_item.lua:** `WeaponCharacterAmmoItem.AttachPoint(definition,slot)`, `WeaponCharacterAmmoItem.Validate(metadata,definition)`, `WeaponCharacterAmmoItem.Loadout(rows,catalog,registry)`
-
-**shared/character_ammunition_loadout_lease.lua:** `WeaponCharacterAmmoLoadoutLease.Guard(isBound)`, `WeaponCharacterAmmoLoadoutLease.New(plan,knifeApproval,meleeApproval,throwableSnapshot,limits,utilitySnapshot)`
-
-**shared/character_ammunition_materialization.lua:** `WeaponNativeAttachmentProjection.Build(item,catalog,identity)`, `WeaponNativeAttachmentProjection.BuildCatalog(item,catalog,identity)`, `WeaponCharacterAmmoMaterialization.Validate(plan,registry,baseline)`, `WeaponCharacterAmmoMaterialization.Build(rows,catalog,registry,identity)`
-
-**shared/character_ammunition_policy.lua:** `WeaponCharacterAmmoPolicy.Limits()`, `WeaponCharacterAmmoPolicy.Build(catalog)`
-
-**shared/character_ammunition_readiness.lua:** `WeaponCharacterAmmoReadiness.Server(api)`, `T.Receive(source,id,hint)`, `T.Cancel(source,sessionId)`, `WeaponCharacterAmmoReadiness.Client(api)`, `T.Step()`, `T.Reply(id,hint,ok,reason,serverOrigin)`
-
-**shared/character_ammunition_runtime.lua:** `WeaponCharacterAmmoRuntime.New(isCurrent)`, `R.Open(context,baseline,limits,epoch)`, `R.ConfirmRestore(source,report)`, `R.PrepareObservation(source,report)`, `R.PrepareFinalObservation(source,report,finalWear)`, `R.AttachQuantitySpend(request,location)`, `R.PrepareQuantityPickup(source,report,location)`, `R.PrepareNativePickup(source,report,plan)`, `R.PrepareTransfer(source,report,id,amount,operationId)`, `R.IsOperationCurrent(context,operation,spec)`, `R.Complete(context,result)`, `R.Seal(source,sessionId,epoch)`, `R.Revoke(source,sessionId)`, `R.ConfirmCleanup(source,report)`, `R.Get(source)`
-
-**shared/character_ammunition_transport.lua:** `WeaponCharacterAmmoTransport.Server(api)`, `WeaponCharacterAmmoTransport.Client(api)`, `T.Send(kind,id,report,callback)`, `T.Close()`
-
-**shared/character_attachments.lua:** `WeaponCharacterAttachments.PlanCatalog(metadata,weapon,attachment,action)`, `WeaponCharacterAttachments.Plan(metadata,weapon,attachment,action)`
-
-**shared/character_lifecycle_wear.lua:** `WeaponCharacterLifecycleWear.DeathReport(value)`, `WeaponCharacterLifecycleWear.BrokenEquipment(rows,catalog)`, `WeaponCharacterLifecycleWear.ProjectBroken(rows,detached)`, `WeaponCharacterLifecycleWear.Plan(rows,readback,catalog,epoch,allowBroken)`
-
-**shared/character_maintenance.lua:** `WeaponCharacterMaintenance.Observe(metadata,definition,report)`, `WeaponCharacterMaintenance.Repair(metadata,definition)`
+**shared/ammunition/character_ammunition_transport.lua:** `WeaponCharacterAmmoTransport.Server(api)`, `WeaponCharacterAmmoTransport.Client(api)`, `T.Send(kind,id,report,callback)`, `T.Close()`
 
 **shared/constants.lua:** `WeaponNativeEnrollment.Validate(config)`, `WeaponNativeEnrollment.Allows(config,characterId)`
 
 **shared/definitions/attachments.lua:** `WeaponNativeAttachmentMappings.CaptureModel(name)`, `WeaponNativeAttachmentMappings.Resolve(weapon,attachment,requireReconstruction)`, `WeaponNativeAttachmentMappings.ValidateSet(weapon,saved,requireReconstruction)`
 
+**shared/diagnostics/native_acceptance_view.lua:** `V.Equal(a,b)`, `V.Normalize(v)`, `V.Read(owner,bound)`, `V.MatchesDurable(view,durable,limits,options)`
+
+**shared/diagnostics/native_guid_acceptance.lua:** `S.Matrix(catalog,registry)`, `S.Plan(case,catalog,registry,identity)`, `S.Run(api,cases)`, `S.Packets(report,encode)`
+
+**shared/diagnostics/native_restart_acceptance.lua:** `R.Conserved(a,b,equal)`, `R.Compare(a,b)`, `R.New(api)`, `T.Status()`, `T.Busy()`, `T.Prepare(mode)`, `T.RetryPreflight()`, `T.Verify()`, `T.Inspect()`, `T.Visual(value)`
+
+**shared/equipment/attachments/character_attachments.lua:** `WeaponCharacterAttachments.PlanCatalog(metadata,weapon,attachment,action)`, `WeaponCharacterAttachments.Plan(metadata,weapon,attachment,action)`
+
+**shared/equipment/maintenance/character_lifecycle_wear.lua:** `WeaponCharacterLifecycleWear.DeathReport(value)`, `WeaponCharacterLifecycleWear.BrokenEquipment(rows,catalog)`, `WeaponCharacterLifecycleWear.ProjectBroken(rows,detached)`, `WeaponCharacterLifecycleWear.Plan(rows,readback,catalog,epoch,allowBroken)`
+
+**shared/equipment/maintenance/character_maintenance.lua:** `WeaponCharacterMaintenance.Observe(metadata,definition,report)`, `WeaponCharacterMaintenance.Repair(metadata,definition)`
+
+**shared/equipment/native_knife.lua:** `WeaponNativeKnife.Enabled()`, `WeaponNativeKnife.Validate(metadata,def)`, `WeaponNativeKnife.Build(def,options)`, `WeaponNativeKnife.Project(row,def,identity)`, `WeaponNativeKnife.Assigned(snapshot,def,identity)`, `WeaponNativeKnife.ValidateApproval(approval,def,identity)`, `WeaponNativeKnife.Prepare(snapshot,def,identity,intent)`
+
+**shared/equipment/native_melee_catalog.lua:** `WeaponNativeMeleeCatalog.Enabled()`, `WeaponNativeMeleeCatalog.Resolve(def)`, `WeaponNativeMeleeCatalog.Slots()`, `WeaponNativeMeleeCatalog.Project(snapshot,catalog,identity)`, `WeaponNativeMeleeCatalog.ValidateApproval(approval,catalog,identity)`, `WeaponNativeMeleeCatalog.Prepare(snapshot,catalog,identity,intent)`
+
+**shared/equipment/throwables/native_throwable_item.lua:** `WeaponNativeThrowableItem.Prepare(snapshot,catalog,identity,intent)`, `WeaponNativeThrowableItem.Validate(metadata,catalog)`, `WeaponNativeThrowableItem.Build(catalog,options)`, `WeaponNativeThrowableItem.Assigned(snapshot,catalog,identity,limits)`, `WeaponNativeThrowableItem.AssignedUnits(snapshot,catalog,identity,limits)`, `WeaponNativeThrowableItem.AssignedQuantity(snapshot,catalog,identity,limits,definitionId)`, `WeaponNativeThrowableItem.PrepareUnits(snapshot,catalog,identity,intent)`, `WeaponNativeThrowableItem.Recovered(before,after,receipt,catalog,identity,limits)`
+
+**shared/equipment/throwables/native_throwable_policy.lua:** `WeaponNativeThrowablePolicy.KnivesEnabled()`, `WeaponNativeThrowablePolicy.QuantityProfile(catalog,id)`, `WeaponNativeThrowablePolicy.QuantityEnabled()`, `WeaponNativeThrowablePolicy.UnitsEnabled()`, `WeaponNativeThrowablePolicy.Enabled()`, `WeaponNativeThrowablePolicy.Resolve(catalog)`, `WeaponNativeThrowablePolicy.Preview(catalog,firearmRegistry)`, `WeaponNativeThrowablePolicy.RegistryFromLimits(catalog,limits)`
+
+**shared/equipment/utility/native_advanced_camera_policy.lua:** `WeaponNativeAdvancedCameraPolicy.Resolve(def)`
+
+**shared/equipment/utility/native_binoculars_policy.lua:** `WeaponNativeBinocularsPolicy.Resolve(def)`
+
+**shared/equipment/utility/native_camera_policy.lua:** `WeaponNativeCameraPolicy.Resolve(def)`
+
+**shared/equipment/utility/native_davy_lantern_policy.lua:** `WeaponNativeDavyLanternPolicy.Resolve(def)`
+
+**shared/equipment/utility/native_fishing_rod_policy.lua:** `WeaponNativeFishingRodPolicy.Resolve(def)`
+
+**shared/equipment/utility/native_improved_binoculars_policy.lua:** `WeaponNativeImprovedBinocularsPolicy.Resolve(def)`
+
+**shared/equipment/utility/native_lasso_policy.lua:** `P.Resolve(def)`, `P.ValidateAssignments(equipment,catalog)`
+
+**shared/equipment/utility/native_metal_detector_policy.lua:** `WeaponNativeMetalDetectorPolicy.Resolve(def)`
+
+**shared/equipment/utility/native_utility_catalog.lua:** `WeaponNativeUtilityCatalog.Enabled()`, `WeaponNativeUtilityCatalog.Resolve(def)`, `WeaponNativeUtilityCatalog.ReinforcedEnabled()`, `WeaponNativeUtilityCatalog.Slots()`, `WeaponNativeUtilityCatalog.ImprovedBinocularsEnabled()`, `WeaponNativeUtilityCatalog.AdvancedCameraEnabled()`, `WeaponNativeUtilityCatalog.CameraEnabled()`, `WeaponNativeUtilityCatalog.BinocularsEnabled()`, `WeaponNativeUtilityCatalog.DavyEnabled()`, `WeaponNativeUtilityCatalog.MetalDetectorEnabled()`, `WeaponNativeUtilityCatalog.FishingRodEnabled()`
+
+**shared/equipment/utility/native_utility_collection.lua:** `U.Entries(approval)`, `U.ValidateCollection(approval,catalog,bound)`, `U.AssignedSnapshot(snapshot,catalog,bound)`, `U.Prepare(snapshot,def,bound,intent)`
+
+**shared/equipment/utility/native_utility_item.lua:** `U.Validate(metadata,def)`, `U.Build(def,options)`, `U.Project(row,def,bound)`, `U.Assigned(snapshot,def,bound)`, `U.ValidateApproval(approval,def,bound)`, `U.LassoAssigned(snapshot,catalog,bound)`, `U.ValidateLassoApproval(approval,catalog,bound)`, `U.AssignedSnapshot(snapshot,catalog,bound)`, `U.Prepare(snapshot,def,bound,intent)`
+
+**shared/equipment/utility/native_utility_policy.lua:** `WeaponNativeUtilityPolicy.ValidateDefinition(def)`
+
 **shared/errors.lua:** `WeaponResult.Ok(value, correlationId)`, `WeaponResult.Error(code, message, details, correlationId)`
 
-**shared/native_acceptance_view.lua:** `V.Equal(a,b)`, `V.Normalize(v)`, `V.Read(owner,bound)`, `V.MatchesDurable(view,durable,limits,options)`
-
-**shared/native_advanced_camera_policy.lua:** `WeaponNativeAdvancedCameraPolicy.Resolve(def)`
-
-**shared/native_binoculars_policy.lua:** `WeaponNativeBinocularsPolicy.Resolve(def)`
-
-**shared/native_camera_policy.lua:** `WeaponNativeCameraPolicy.Resolve(def)`
-
-**shared/native_davy_lantern_policy.lua:** `WeaponNativeDavyLanternPolicy.Resolve(def)`
-
-**shared/native_fishing_rod_policy.lua:** `WeaponNativeFishingRodPolicy.Resolve(def)`
-
-**shared/native_guid_acceptance.lua:** `S.Matrix(catalog,registry)`, `S.Plan(case,catalog,registry,identity)`, `S.Run(api,cases)`, `S.Packets(report,encode)`
-
-**shared/native_improved_binoculars_policy.lua:** `WeaponNativeImprovedBinocularsPolicy.Resolve(def)`
-
-**shared/native_knife.lua:** `WeaponNativeKnife.Enabled()`, `WeaponNativeKnife.Validate(metadata,def)`, `WeaponNativeKnife.Build(def,options)`, `WeaponNativeKnife.Project(row,def,identity)`, `WeaponNativeKnife.Assigned(snapshot,def,identity)`, `WeaponNativeKnife.ValidateApproval(approval,def,identity)`, `WeaponNativeKnife.Prepare(snapshot,def,identity,intent)`
-
-**shared/native_lasso_policy.lua:** `P.Resolve(def)`, `P.ValidateAssignments(equipment,catalog)`
-
-**shared/native_melee_catalog.lua:** `WeaponNativeMeleeCatalog.Enabled()`, `WeaponNativeMeleeCatalog.Resolve(def)`, `WeaponNativeMeleeCatalog.Slots()`, `WeaponNativeMeleeCatalog.Project(snapshot,catalog,identity)`, `WeaponNativeMeleeCatalog.ValidateApproval(approval,catalog,identity)`, `WeaponNativeMeleeCatalog.Prepare(snapshot,catalog,identity,intent)`
-
-**shared/native_metal_detector_policy.lua:** `WeaponNativeMetalDetectorPolicy.Resolve(def)`
-
-**shared/native_restart_acceptance.lua:** `R.Conserved(a,b,equal)`, `R.Compare(a,b)`, `R.New(api)`, `T.Status()`, `T.Busy()`, `T.Prepare(mode)`, `T.RetryPreflight()`, `T.Verify()`, `T.Inspect()`, `T.Visual(value)`
-
-**shared/native_throwable_event_reference.lua:** `R.Profiles(build)`, `R.Decode(build,queue,eventHash,buffer)`
-
-**shared/native_throwable_item.lua:** `WeaponNativeThrowableItem.Prepare(snapshot,catalog,identity,intent)`, `WeaponNativeThrowableItem.Validate(metadata,catalog)`, `WeaponNativeThrowableItem.Build(catalog,options)`, `WeaponNativeThrowableItem.Assigned(snapshot,catalog,identity,limits)`, `WeaponNativeThrowableItem.AssignedUnits(snapshot,catalog,identity,limits)`, `WeaponNativeThrowableItem.AssignedQuantity(snapshot,catalog,identity,limits,definitionId)`, `WeaponNativeThrowableItem.PrepareUnits(snapshot,catalog,identity,intent)`, `WeaponNativeThrowableItem.Recovered(before,after,receipt,catalog,identity,limits)`
-
-**shared/native_throwable_policy.lua:** `WeaponNativeThrowablePolicy.KnivesEnabled()`, `WeaponNativeThrowablePolicy.QuantityProfile(catalog,id)`, `WeaponNativeThrowablePolicy.QuantityEnabled()`, `WeaponNativeThrowablePolicy.UnitsEnabled()`, `WeaponNativeThrowablePolicy.Enabled()`, `WeaponNativeThrowablePolicy.Resolve(catalog)`, `WeaponNativeThrowablePolicy.Preview(catalog,firearmRegistry)`, `WeaponNativeThrowablePolicy.RegistryFromLimits(catalog,limits)`
-
-**shared/native_throwable_recovery.lua:** `WeaponNativeThrowableRecovery.NativePickupPlan(credit,current,snapshot,report,catalog,limits)`, `WeaponNativeThrowableRecovery.BindingPlan(candidate,durable,observed)`, `WeaponNativeThrowableRecovery.SpendCandidate(before,after,snapshot,catalog,limits)`, `WeaponNativeThrowableRecovery.PhysicalSpendCandidates(before,after,snapshot,spent,catalog,limits)`
-
-**shared/native_utility_catalog.lua:** `WeaponNativeUtilityCatalog.Enabled()`, `WeaponNativeUtilityCatalog.Resolve(def)`, `WeaponNativeUtilityCatalog.ReinforcedEnabled()`, `WeaponNativeUtilityCatalog.Slots()`, `WeaponNativeUtilityCatalog.ImprovedBinocularsEnabled()`, `WeaponNativeUtilityCatalog.AdvancedCameraEnabled()`, `WeaponNativeUtilityCatalog.CameraEnabled()`, `WeaponNativeUtilityCatalog.BinocularsEnabled()`, `WeaponNativeUtilityCatalog.DavyEnabled()`, `WeaponNativeUtilityCatalog.MetalDetectorEnabled()`, `WeaponNativeUtilityCatalog.FishingRodEnabled()`
-
-**shared/native_utility_collection.lua:** `U.Entries(approval)`, `U.ValidateCollection(approval,catalog,bound)`, `U.AssignedSnapshot(snapshot,catalog,bound)`, `U.Prepare(snapshot,def,bound,intent)`
-
-**shared/native_utility_item.lua:** `U.Validate(metadata,def)`, `U.Build(def,options)`, `U.Project(row,def,bound)`, `U.Assigned(snapshot,def,bound)`, `U.ValidateApproval(approval,def,bound)`, `U.LassoAssigned(snapshot,catalog,bound)`, `U.ValidateLassoApproval(approval,catalog,bound)`, `U.AssignedSnapshot(snapshot,catalog,bound)`, `U.Prepare(snapshot,def,bound,intent)`
-
 **shared/validation.lua:** `WeaponValidation.AcceptsAmmunition(definition, ammunitionType)`, `WeaponValidation.EscrowMaximum(definition, ammunitionType)`, `WeaponValidation.Definition(definition, expectedKind)`, `WeaponValidation.Metadata(metadata, definition)`
-
-**tests/ammunition.lua:** `TestInventoryAdapter.GetItemForCharacter(_, id)`, `TestInventoryAdapter.MutateWeaponMetadataBatch(_, mutations)`, `TestInventoryAdapter.Transaction(_, callback)`, `tx:GetItemForUpdate(id)`, `tx:GetQuantity(name)`, `tx:RemoveQuantity(name, amount)`, `tx:AddQuantity(name, amount)`, `tx:SetMetadata(id, metadata, revision)`
 
 **tests/archive/client/firearm_pools.lua:** `FeatherFirearmPools.Reset()`, `FeatherFirearmPools.UpdateLonggunWindow(ped, selectedWeapon, catalog)`, `FeatherFirearmPools.Restore(ped, slots, catalog)`, `FeatherFirearmPools.Capture(ped, catalog)`, `FeatherFirearmPools.Accept(capture)`
 
@@ -320,14 +258,92 @@ Source: https://github.com/FeatherFramework/feather-weapons
 
 **tests/archive/server/services/runtime.lua:** `WeaponRuntime.NormalizeSlot(slot)`, `WeaponRuntime.GetSlot(source, slot)`, `WeaponRuntime.Get(source)`, `WeaponRuntime.FindLeaseByItem(itemInstanceId)`, `WeaponRuntime.MatchesLease(source, sessionId, itemInstanceId, generation, slot)`, `WeaponRuntime.Begin(session)`, `WeaponRuntime.Clear(source)`, `WeaponRuntime.RestoreEquipped(source, sessionId, item, definition, correlationId, slot)`, `WeaponRuntime.BeginEquip(source, sessionId, item, definition, correlationId, slot)`, `WeaponRuntime.CompleteEquip(source, sessionId, token, correlationId)`, `WeaponRuntime.SetSlotAmmunitionType(source, sessionId, slot, ammunitionType)`, `WeaponRuntime.SetSlotAmmo(source, sessionId, slot, total, loaded, correlationId)`, `WeaponRuntime.SetSlotCondition(source, sessionId, slot, condition, correlationId)`, `WeaponRuntime.SetSlotMaintenance(source, sessionId, slot, maintenance, condition, correlationId)`, `WeaponRuntime.SetSlotAttachments(source, sessionId, slot, attachments, correlationId)`, `WeaponRuntime.ResetForReconcile(source, sessionId, correlationId)`, `WeaponRuntime.Unequip(source, sessionId, correlationId, slot)`, `WeaponRuntime.PromoteOffhand(source, sessionId, correlationId)`
 
-**tests/firearm_pool_server.lua:** `TestInventoryAdapter.GetItemForCharacter(_, id)`, `TestInventoryAdapter.MutateWeaponMetadataBatch(_, mutations)`, `TestInventoryAdapter.Transaction(_, callback)`, `tx:GetItemForUpdate(id)`, `tx:GetQuantity(name)`, `tx:RemoveQuantity(name, amount)`, `tx:AddQuantity(name, amount)`, `tx:SetMetadata(id, metadata, revision)`
+**tests/archive/throwable-research/client/native_throwable_collection_client.lua:** `WeaponNativeThrowableCollectionClient.New(api)`, `C.Arm(packet,origin)`, `C.Event(event)`, `C.BeforeStep(runtime)`, `C.Escrow(packet,origin)`, `C.ReadEscrow(ticket)`, `C.Result(packet,origin)`, `C.Status()`
+
+**tests/archive/throwable-research/client/native_throwable_collection_escrow.lua:** `WeaponNativeThrowableCollectionEscrow.New(api)`, `E.Begin(ticket,identity,baseline)`, `E.Step()`, `E.Status()`
+
+**tests/archive/throwable-research/client/native_throwable_collection_host.lua:** `H.Enabled()`, `H.Ready()`, `H.ReadEscrow(ticket)`, `H.BeforeStep(runtime)`
+
+**tests/archive/throwable-research/client/native_throwable_collector_loan_test.lua:** `WeaponNativeThrowableCollectorLoanTest.Run(api,identity,origin,registry)`
+
+**tests/archive/throwable-research/client/native_throwable_event_probe.lua:** `P.Start(bound,completed)`, `P.Stop()`, `P.StartReleased(bound,current,completed,observed,durationMs)`, `P.Records()`, `P.LoanStage(stage)`
+
+**tests/archive/throwable-research/client/native_throwable_landing_adapter.lua:** `WeaponNativeThrowableLandingAdapter.New(world,authorize,freshCandidate)`, `WeaponNativeThrowableLandingAdapter.Survey(prior,current,wait,now,observed)`
+
+**tests/archive/throwable-research/client/native_throwable_landing_capture.lua:** `WeaponNativeThrowableLandingCapture.New(api)`, `C.BeginObservation()`, `C.BindChallenge(challenge)`, `C.Start(challenge)`, `C.Tick()`, `C.AcceptTransition(approval)`, `C.Cleanup()`, `C.Status()`
+
+**tests/archive/throwable-research/client/native_throwable_landing_loan_test.lua:** `WeaponNativeThrowableLandingLoanTest.Run(api,identity,registry)`
+
+**tests/archive/throwable-research/client/native_throwable_loan_test.lua:** `WeaponNativeThrowableLoanTest.Run(api,identity,registry)`
+
+**tests/archive/throwable-research/client/native_throwable_owner.lua:** `WeaponNativeThrowableOwner.New(api,catalog,identity,limits)`, `T.Status()`, `T.Create(snapshot,preserveExistingPool)`, `T.Observe(baseline)`, `T.AcceptNativePickup(baseline)`, `T.AcceptPhysicalPickup(before,after,receipt)`, `T.Release()`
+
+**tests/archive/throwable-research/client/native_throwable_pickup_client.lua:** `S.BeginNativeLoan()`, `S.EndNativeLoan()`, `S.Ready()`, `S.Status()`
+
+**tests/archive/throwable-research/client/native_throwable_pickup_lifecycle.lua:** `WeaponNativeThrowablePickupLifecycle.New(api)`, `P.Start()`, `P.Snapshot(scope,sequence,offers)`, `P.Tick()`, `P.LanguageChanged()`, `P.Stop()`, `P.Status()`
+
+**tests/archive/throwable-research/client/native_throwable_pickup_prompt.lua:** `WeaponNativeThrowablePickupPrompt.New(api)`, `P.Replace(rows)`, `P.Tick()`, `P.ReadPending()`, `P.LanguageChanged()`, `P.Stop()`, `P.Status()`
+
+**tests/archive/throwable-research/client/native_throwable_pickup_prompt_adapter.lua:** `WeaponNativeThrowablePickupPromptAdapter.New(ports)`
+
+**tests/archive/throwable-research/client/native_throwable_pickup_transport.lua:** `WeaponNativeThrowablePickupClientTransport.New(api)`, `P.Call(kind,data,prior)`, `P.Stop()`, `WeaponNativeThrowablePickupClientTransport.Install(world)`
+
+**tests/archive/throwable-research/client/native_throwable_pickup_visual_adapter.lua:** `WeaponNativeThrowablePickupVisualAdapter.New(world)`
+
+**tests/archive/throwable-research/client/native_throwable_pickup_visuals.lua:** `WeaponNativeThrowablePickupVisuals.New(api)`, `P.Replace(identity,serial,offers)`, `P.Tick()`, `P.Entity(id)`, `P.Stop()`
+
+**tests/archive/throwable-research/client/native_throwable_placement_client.lua:** `WeaponNativeThrowablePlacementClient.New(api)`, `P.Challenge(packet)`, `P.Result(action,id,result)`, `P.Tick()`, `P.Ready()`, `P.AcknowledgeCompletion(id)`, `P.Status()`
+
+**tests/archive/throwable-research/client/native_throwable_throw_freshness.lua:** `WeaponNativeThrowableThrowFreshness.New(api)`, `F.Tick()`, `F.Candidate(identity)`, `F.Status()`, `F.Matches(operationId)`
+
+**tests/archive/throwable-research/server/native_throwable_collection_handoff.lua:** `WeaponNativeThrowableCollectionHandoff.New(api)`, `H.Begin(source,observationId)`, `H.Read(source,ticket)`
+
+**tests/archive/throwable-research/server/native_throwable_collection_host.lua:** `H.Start(api)`
+
+**tests/archive/throwable-research/server/native_throwable_collection_inventory.lua:** `WeaponNativeThrowableCollectionInventory.New()`
+
+**tests/archive/throwable-research/server/native_throwable_collection_service.lua:** `WeaponNativeThrowableCollectionService.New(api)`, `S.Prepare(source,id)`, `S.Watch(source,challengeId,projectileId,pickupId,position)`, `S.ValidateBinding(originSource,record)`, `S.Observe(source,eventId,event)`
+
+**tests/archive/throwable-research/server/native_throwable_collection_transport.lua:** `WeaponNativeThrowableCollectionTransport.New(api)`, `T.Arm(source,watchId)`, `T.Ticket(authorization)`, `T.BeginEscrow(source,ticket,identity)`, `T.ReadEscrow(source,ticket,identity)`, `T.Handle(source,action,packet)`, `T.Diagnostics(source)`
+
+**tests/archive/throwable-research/server/native_throwable_lifetime_capture.lua:** `WeaponNativeThrowableLifetimeCapture.New(api,target,ticket)`, `T.Created(handle,lookup)`, `T.Removed(handle)`, `T.Projectile(actor,data)`, `T.Hint(networkId,model)`, `T.Report(cases)`
+
+**tests/archive/throwable-research/server/native_throwable_pickup_backend.lua:** `WeaponNativeThrowablePickupBackend.New(api)`, `P.ValidateBinding(source,record)`, `P.Claim(source,request)`, `P.Read(source,request)`, `P.Offers(source)`, `P.Place(source,request)`, `P.ReadPlacement(source,request)`, `P.Step()`, `P.Forget(source)`, `P.InstallTransport()`
+
+**tests/archive/throwable-research/server/native_throwable_pickup_challenges.lua:** `WeaponNativeThrowablePickupChallenges.New(api)`, `C.Confirmed(source,identity,operationId,itemIds)`, `C.Read(source,id)`
+
+**tests/archive/throwable-research/server/native_throwable_pickup_claims.lua:** `WeaponNativeThrowablePickupClaims.New(api)`, `P.Claim(source,request)`, `P.Read(source,request)`, `P.Available(id)`
+
+**tests/archive/throwable-research/server/native_throwable_pickup_offer_feed.lua:** `WeaponNativeThrowablePickupOfferFeed.New(api)`, `P.Step()`, `P.Send(source)`, `P.Forget(source)`
+
+**tests/archive/throwable-research/server/native_throwable_pickup_placement.lua:** `WeaponNativeThrowablePickupPlacement.New(api)`, `P.Place(source,spec)`, `P.Read(source,spec)`
+
+**tests/archive/throwable-research/server/native_throwable_pickup_server.lua:** `S.Ready()`, `S.AttachNativeCollection(service)`, `S.ConfirmedSpend(source,bound,operationId,itemIds)`, `S.Start()`
+
+**tests/archive/throwable-research/server/native_throwable_pickup_transport.lua:** `WeaponNativeThrowablePickupTransport.New(api)`, `T.Handle(source,id,scope,kind,data)`, `T.Forget(source)`, `WeaponNativeThrowablePickupTransport.Install(api)`
+
+**tests/archive/throwable-research/server/native_throwable_placement_handshake.lua:** `WeaponNativeThrowablePlacementHandshake.New(api)`, `H.Handle(source,action,request)`, `WeaponNativeThrowablePlacementHandshake.Install(api)`
+
+**tests/archive/throwable-research/server/native_throwable_projectile_observer.lua:** `WeaponNativeThrowableProjectileObserver.New(api)`, `O.ProjectileHint(source,data)`, `O.Created(handle)`, `O.Removed(handle)`, `O.Read(handle)`
+
+**tests/archive/throwable-research/server/native_throwable_recovery_coordinator.lua:** `WeaponNativeThrowableRecoveryCoordinator.New(api)`, `O.Begin(context,plan)`, `O.Status(spendId)`
+
+**tests/archive/throwable-research/server/native_throwable_transition_binding.lua:** `WeaponNativeThrowableTransitionBinding.New(api)`, `T.Created(handle)`, `T.Removed(handle)`, `T.Link(source,challengeId,projectileId,pickupId)`, `T.Current(proof)`, `T.Absent(proof)`, `T.GuardAbsent(proof)`, `T.CollectionPresent(proof,collectorSource)`, `T.CollectionPending(proof,collectorSource)`, `T.Diagnostics(projectileId,pickupId)`, `T.SyntheticBatchAbsent(source,expected,projectileHints,pickupHints)`
+
+**tests/archive/throwable-research/server/native_throwable_transition_protocol.lua:** `WeaponNativeThrowableTransitionProtocol.New(api)`, `P.Handle(source,action,r)`, `P.Diagnostics()`
+
+**tests/archive/throwable-research/shared/ammunition_migration_preview.lua:** `WeaponAmmoMigrationPreview.Build(items, catalog, limits)`
+
+**tests/archive/throwable-research/shared/native_throwable_event_reference.lua:** `R.Profiles(build)`, `R.Decode(build,queue,eventHash,buffer)`
+
+**tests/archive/throwable-research/shared/native_throwable_recovery.lua:** `WeaponNativeThrowableRecovery.NativePickupPlan(credit,current,snapshot,report,catalog,limits)`, `WeaponNativeThrowableRecovery.BindingPlan(candidate,durable,observed)`, `WeaponNativeThrowableRecovery.SpendCandidate(before,after,snapshot,catalog,limits)`, `WeaponNativeThrowableRecovery.PhysicalSpendCandidates(before,after,snapshot,spent,catalog,limits)`
 
 **tests/models/throwable_units.lua:** `M.New(capacity)`, `M.Apply(state,request)`
 
-**tests/native_throwable_pickup_server_spec.lua:** `inventory:GetCharacterFirearmRuntimeSnapshot(context,limits)`, `inventory:ObserveCharacterAmmunition(context,spec)`, `inventory:ReconcileNativeThrowablePickup(context,spec)`, `inventory:ReconcileNativeThrowablePickup(context,spec)`
+**tests/research/native_throwable_pickup_server_spec.lua:** `inventory:GetCharacterFirearmRuntimeSnapshot(context,limits)`, `inventory:ObserveCharacterAmmunition(context,spec)`, `inventory:ReconcileNativeThrowablePickup(context,spec)`, `inventory:ReconcileNativeThrowablePickup(context,spec)`
+
+**tests/support/legacy/ammunition.lua:** `TestInventoryAdapter.GetItemForCharacter(_, id)`, `TestInventoryAdapter.MutateWeaponMetadataBatch(_, mutations)`, `TestInventoryAdapter.Transaction(_, callback)`, `tx:GetItemForUpdate(id)`, `tx:GetQuantity(name)`, `tx:RemoveQuantity(name, amount)`, `tx:AddQuantity(name, amount)`, `tx:SetMetadata(id, metadata, revision)`
+
+**tests/support/legacy/firearm_pool_server.lua:** `TestInventoryAdapter.GetItemForCharacter(_, id)`, `TestInventoryAdapter.MutateWeaponMetadataBatch(_, mutations)`, `TestInventoryAdapter.Transaction(_, callback)`, `tx:GetItemForUpdate(id)`, `tx:GetQuantity(name)`, `tx:RemoveQuantity(name, amount)`, `tx:AddQuantity(name, amount)`, `tx:SetMetadata(id, metadata, revision)`
 
 **tests/support/native_pair_options_probe.lua:** `P.GuidKey(raw)`, `P.Pack(guid,hash,point,reason)`, `P.EnableInventoryRecord(raw,guid,hash)`, `P.WearFields(raw,guid,hash)`, `P.SetTemporaryPermanent(raw,guid,hash,target)`, `P.New(api)`, `T.Status()`, `T.Run()`, `T.Cleanup()`
-
-## Database tables
-
-`feather_ammunition_operations`, `feather_character_ammunition`

@@ -1259,8 +1259,8 @@ function GetEntityCollisionDisabled(entity) end
 -- If entity is a ped and it's in a vehicle or on a mount the coords of that entity are returned. Set 'realCoords' to true when you need the true ped coords.
 -- min build: 1207
 ---@param entity number
----@param alive boolean
----@param realCoords boolean
+---@param alive? boolean
+---@param realCoords? boolean
 ---@return vector3
 function GetEntityCoords(entity, alive, realCoords) end
 

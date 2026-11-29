@@ -684,7 +684,8 @@ function CreatePortablePickup(pickupHash, x, y, z, placeOnGround, modelHash) end
 -- Deletes the specified object, then sets the handle pointed to by the pointer to NULL.
 -- min build: 1207
 ---@return number
-function DeleteObject() end
+---@param object number
+function DeleteObject(object) end
 
 -- DETACH_PORTABLE_PICKUP_FROM_PED  (0xCF463D1E9A0AECB1)
 -- min build: 1207

@@ -1,34 +1,45 @@
 # Feather Weapons
 
-Current version: **0.26.0**. See [release notes](docs/release-0.26.0.md).
+For clean alpha databases, import `sql/install_items.sql` after the Inventory
+base schema. The recipe imports it automatically. Inventory supplies its own
+ammunition schema. See [SQL installation](sql/README.md). Historical upgrade and
+per-item SQL scripts have been removed from the current distribution.
+
+Current version: **0.27.0**. See [release notes](docs/release-0.27.0.md).
+
+Framework documentation: [contracts, operations and acceptance records](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/README.md). This repository keeps installation, release notes and source navigation only.
 
 Regular throwing knives and validated specialty ammunition use the character
-ledger, paired with Inventory **0.18.0**. Regular/Poison knives share one native
+ledger, paired with Inventory **0.19.0**. Regular/Poison knives share one native
 carrier with independent eight-unit pools; Poison recovery becomes Regular.
 Small Game, Poison, Fire and Dynamite arrows keep independent quantities.
-These additions are opt-in; see the release notes for startup settings and
-recovery limits. Specialty-arrow recovery and Improved variants remain disabled.
+These supported features default on; startup enable lines are unnecessary.
+Optional replicated `setr feather_throwable_quantities 0`,
+`setr feather_regular_arrows 0`, `setr feather_throwing_knife_quantities 0`,
+`setr feather_special_arrows 0` and `setr feather_poison_knives 0` disable features.
+Apply overrides before startup and keep them consistent across client/server.
+Specialty-arrow recovery and Improved variants remain disabled.
 
 ## Regular arrows
 
-`setr feather_regular_arrows 1` opts the current native runtime into owned bows
-and the 40-unit Regular-arrow character pool. Bows use their native Shoulder8 /
+The native runtime enables owned bows and the 40-unit Regular-arrow character
+pool by default. Bows use their native Shoulder8 /
 Back7 carry points. The default Bow offer is $5; Regular arrows retain their
 $0.50 five-arrow pack. Native recovery consumes a separate, once-only funded
 arrow allowance within180seconds/50metres in the same routing bucket; it never
 issues a bow or an extra native ammunition grant. Deploy with the matching
-Inventory recovery and Shops Bow-category changes. Persist the flag before
+Inventory recovery and Shops Bow-category changes. Keep the feature enabled before
 startup while using this pool; disabling it is not a saved-data migration.
 
 Own/batched/cross-player recovery, recovered-arrow reselection, loaded death/
 revive/restart, both carry positions and 40-unit capacity controls are live
-accepted. Specialty arrows remain outside this admission; simultaneous increases
+accepted. Specialty-arrow recovery remains outside this admission; simultaneous increases
 of arrow and Tomahawk pools fail closed. Live competing collectors remain untested.
-See [the integration record](docs/regular-arrow-integration.md) for evidence.
+See [the integration record](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/integrations/regular-arrow-integration.md) for evidence.
 
 ## Gun-store configuration
 
-`shop_config.lua` owns gun-store locations and all firearm, ammunition, attachment
+`configs/shop_config.lua` owns gun-store locations and all firearm, ammunition, attachment
 and gun-oil prices. Shops imports this server-only catalog; checkout/payment and
 recovery still use the existing Inventory-owned atomic transaction. Requires the
 matching Shops package-order and Inventory package-delivery changes together.
@@ -45,7 +56,7 @@ The initial Valentine store has 24 firearms, 43 ammunition offers, 38 components
 and gun oil. The other 25 weapon entries stay explicitly disabled until their
 canonical shop issuance is supported. Adding a price cannot bypass that boundary.
 One order delivers at most 100 items; the box selector is capped automatically.
-Store position is configurable and still needs a live access check.
+Store position is configurable.
 
 Use the existing framework safe-stop/deployment flow before changing running
 resources. Restart Shops after a changed Weapons catalog is loaded; stopping the
@@ -54,22 +65,20 @@ replay or catalog change rewrites historical orders. Each player's language is
 resolved through feather-settings/Core, with English fallback. Store/item label
 translation keys are `ui_shops_store_<store UUID>` and `ui_shops_item_<item name>`.
 
-Current version: **0.24.0**. Adds melee commerce and opt-in quantity Tomahawk recovery; pair with Inventory **0.16.0** and Shops **0.4.1**.
-
 Feather's native-only, Inventory-backed firearm system. Weapons are unique
 item instances; equipped assignments and maintenance persist per character.
 Ammunition belongs to the character's shared pools, not individual weapons.
 
 There is no legacy gameplay fallback, old-item conversion or alternate test
-manifest deployment. Disabling native flags refuses startup instead of selecting
-a different host. Preserve existing native test data until cutover verification;
+manifest deployment. Required native-host settings fail closed; feature opt-outs
+do not select a different host. Preserve existing character data and receipts;
 no old-item conversion or database wipe is performed. Owned schema tables and
 compatible columns initialize automatically at startup.
 
 ## Current supported scope
 
 Weapons access is available to all current player characters, with no character
-allowlist. [All-player access and startup boundaries](docs/native-rollout-admission.md)
+allowlist. [All-player access and startup boundaries](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/guides/native-rollout-admission.md)
 describes the current rollout stage. Normal startup/equipment/wear no longer
 require DevMode; native runtime/feature switches and canonical Inventory
 requirements still apply. The paired Inventory update initializes eligible fresh
@@ -154,37 +163,38 @@ The temporary pair-options diagnostic is retained only in `tests/support`.
 It is not loaded by the resource; do not deploy test support. After updating the
 manifest, an old server copy of `client/native_pair_options_probe.lua` is unused.
 
-See [native-only cutover](docs/native-only-runtime-cutover.md) for the runtime
+See [native-only cutover](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/integrations/native-only-runtime-cutover.md) for the runtime
 file list, required manifest refresh, and accepted loadout/history gate.
 Before stopping an active Weapons host, run `WeaponNativePrepareStopAll` and
 wait for aggregate PASS/ready. Failure is not permission to stop or retry.
 
 Native issuance remains separately default-off:
 `set feather_native_issuance 0`. See the
-[issuance contract](docs/native-issuance-alpha.md) for stable request IDs,
+[issuance contract](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/guides/native-issuance-alpha.md) for stable request IDs,
 historical receipt semantics and no-replacement behavior after uncertainty.
 
 ## Current guides
 
-- [Controlled enrollment](docs/native-controlled-enrollment.md)
-- [Aggregate shutdown preparation](docs/native-shutdown-drain-alpha.md)
-- [Native issuance](docs/native-issuance-alpha.md)
-- [Native-only cutover](docs/native-only-runtime-cutover.md)
-- [Lifecycle acceptance automation](docs/native-acceptance-automation.md)
-- [Ownership recovery evidence](docs/native-recovery-batch-alpha-gate.md)
-- [Prepared restart acceptance](docs/native-restart-acceptance.md)
+- [Controlled enrollment](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/history/acceptance/native-controlled-enrollment.md)
+- [Aggregate shutdown preparation](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/guides/native-shutdown-drain-alpha.md)
+- [Native issuance](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/guides/native-issuance-alpha.md)
+- [Native-only cutover](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/integrations/native-only-runtime-cutover.md)
+- [Lifecycle acceptance automation](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/guides/native-acceptance-automation.md)
+- [Ownership recovery evidence](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/history/acceptance/native-recovery-batch-alpha-gate.md)
+- [Prepared restart acceptance](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/guides/native-restart-acceptance.md)
 
 The authoritative implementation status and acceptance record live in the
 companion feather-framework-docs repository, under feather-weapons/
 FEATHER_WEAPONS_MASTER_PLAN_NEXT.md and NATIVE_CUTOVER_REMAINING_WORK.md.
 Older dated guides are evidence history, not alternate supported runtime modes.
 
-## Historical tests
+## Tests and historical fixtures
 
 Current pull requests and pushes to main run `python tests/run_lua.py` with
-Lupa 2.8 (Lua 5.4), followed by `node --test tests/*.test.mjs` on Node 22.
-The runner checks runtime syntax and discovers current `tests/*spec.lua` files,
-running each in a fresh VM. It excludes the historical archive. This workflow
+Lupa 2.8 (Lua 5.4), followed by `node tests/run_js.mjs` on Node 22.
+The runners discover current subsystem suites recursively, excluding archive,
+support and model fixtures. The Lua runner checks runtime/research syntax and
+runs each current Lua suite in a fresh VM. Archive files are never test roots. This workflow
 does not publish, connect to a live database or certify native engine behavior;
 the recorded live acceptance gates remain separate.
 
@@ -196,17 +206,17 @@ they do not establish current native parity or backward compatibility.
 The former README is retained there as historical documentation only.
 
 
-Firearm creation uses the same GUID inventory insertion/activation and exact-copy cleanup for singles, mixed loadouts and matching pairs, including independently worn/customized copies. The opt-in [GUID acceptance suite](docs/guid-creation-validation.md) exercises this production implementation with a temporary native-only matrix; it does not issue Inventory weapons or repair saved data.
+Firearm creation uses the same GUID inventory insertion/activation and exact-copy cleanup for singles, mixed loadouts and matching pairs, including independently worn/customized copies. The opt-in [GUID acceptance suite](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/history/acceptance/guid-creation-validation.md) exercises this production implementation with a temporary native-only matrix; it does not issue Inventory weapons or repair saved data.
 
 Fresh recipe installs do not require the retired feather-weapons-native-proof resource. Normal equipment, maintenance and voluntary logout accept that resource being missing or stopped; an active or uncertain proof state remains blocked.
 
-Normal melee commerce supports Knife, Machete, Hammer, Cleaver and Hatchet with unique serials and purchase provenance. Prices live in shop_config.lua. The five-model native path defaults on (feather_native_melee may explicitly disable it); throwing/pickup and same-model equipped duplicates remain unsupported. Equipment offers one Equip or Unequip action and chooses an empty compatible slot without replacing another model. No ammunition is created by melee purchases.
+Normal melee commerce supports Knife, Machete, Hammer, Cleaver and Hatchet with unique serials and purchase provenance. Prices live in configs/shop_config.lua. The five-model native path defaults on (feather_native_melee may explicitly disable it); throwing/pickup and same-model equipped duplicates remain unsupported. Equipment offers one Equip or Unequip action and chooses an empty compatible slot without replacing another model. No ammunition is created by melee purchases.
 
-## Opt-in Tomahawk quantities
+## Tomahawk quantities
 
-Set replicated `feather_throwable_quantities=1` before Inventory, Weapons and
-Shops start to use regular Tomahawk ammunition instead of serialized thrown
-units. Capacity is three; Inventory's Ammunition panel loads/unloads the existing
+Regular Tomahawk ammunition is enabled by default instead of serialized thrown
+units. Deploy the paired Inventory default-on update with Weapons.
+Capacity is three; Inventory's Ammunition panel loads/unloads the existing
 `ammo_tomahawk_regular` stack item. Native walk-over collection consumes shared
 server allowances created atomically with confirmed paid throws. Allowances
 expire after 180 seconds and require the same routing bucket within 50 metres
@@ -217,21 +227,23 @@ recover more saved quantity than funded throws supplied. Serial, condition and
 provenance do not follow thrown quantities. Historical serialized items are not
 converted, refunded or deleted. Store legacy carried units before opting in.
 
-Disable the old paid-throwable, paid-collection and GUID-suite test switches for
-this mode. Do not revert to physical-unit mode while quantities remain loaded.
-This mode remains default-off. Own/shared/repeated recovery, three outstanding
+Retired paid-throwable and paid-collection paths stay disabled in code; diagnostic
+switches default off. Explicit zero lines are unnecessary. Do not disable a
+quantity pool while quantities remain loaded. Own/shared/repeated recovery, three outstanding
 throws, load/unload persistence, loaded reconnect, death/admin revive, prepared
 resource stop/start and full server restart were confirmed live. Capacity pickup
 suppression/re-enable, multi-unit pickup, and controlled expiry/distance/bucket
 rejection also passed. A settled unprepared resource stop correctly refused
 cleanup, then full client exit/rejoin restored the acknowledged balance. Actual
 process crashes and interrupted-write durability remain untested. See the
-[quantity acceptance summary](docs/quantity-recovery-acceptance.md) for scope.
+[quantity acceptance summary](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/history/acceptance/quantity-recovery-acceptance.md) for scope.
 The normal manifest excludes the retired prompt, exact-item handoff, capture and
 loan hosts. Their source and historical regressions remain offline evidence;
 see [the research boundary](tests/archive/throwable-research/README.md). Old
 throwable gameplay switches are refused at startup. Quantity mode uses
-`shared/throwable_mode.lua`, with regular ammunition price/pack size configured
-in `shop_config.lua`; temporary paid-test overlays are no longer loaded. The
+`shared/ammunition/throwable_mode.lua`, with regular ammunition price/pack size configured
+in `configs/shop_config.lua`; temporary paid-test overlays are no longer loaded. The
 firearm GUID matrix remains available, while its retired throwable loan actions
 refuse without dispatch. No archive/test files are needed for deployment.
+
+See [repository guide](docs/repository-guide.md) for implementation locations, current documentation and structure review findings.

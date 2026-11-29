@@ -6,13 +6,13 @@ ShopService={Ok=ok,Err=err,Copy=copy,RegisterDevCommand=function() end}
 exports=setmetatable({},{__call=function() end})
 local now=0;GetGameTimer=function() return now end;Wait=function(ms) now=now+ms end
 local events={};AddEventHandler=function(name,fn) events[#events+1]=fn end
-dofile(weaponsRoot..'/shop_config.lua')
+dofile(weaponsRoot..'/configs/shop_config.lua')
 vector3=function(x,y,z) return {x=x,y=y,z=z} end
-dofile(weaponsRoot..'/config.lua')
+dofile(weaponsRoot..'/configs/config.lua')
 for _,name in ipairs({'weapons','ammunition','attachments'}) do dofile(weaponsRoot..'/shared/definitions/'..name..'.lua') end
 GetConvarInt=function(_,default) return default end
-dofile(weaponsRoot..'/shared/native_melee_catalog.lua')
-dofile(weaponsRoot..'/server/services/gun_store_catalog.lua')
+dofile(weaponsRoot..'/shared/equipment/native_melee_catalog.lua')
+dofile(weaponsRoot..'/server/services/commerce/gun_store_catalog.lua')
 local generated=WeaponGunStore.Build(WeaponStoreConfig,WeaponDefinitionCatalog);assert(generated.ok,generated.message)
 local weaponsConfig=Config
 exports['feather-weapons']={GetGunStoreCatalog=function() local current=Config;Config=weaponsConfig;local result=WeaponGunStore.Build(WeaponStoreConfig,WeaponDefinitionCatalog);Config=current;return result end}

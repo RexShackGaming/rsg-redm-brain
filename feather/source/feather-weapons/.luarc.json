@@ -1,6 +1,9 @@
 {
   "runtime.version": "Lua 5.4",
   "workspace.checkThirdParty": false,
+  "workspace.ignoreDir": [
+    "tests"
+  ],
   "workspace.library": [
     "./.luals"
   ]

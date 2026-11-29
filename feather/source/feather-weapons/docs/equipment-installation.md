@@ -1,100 +1,60 @@
-# Equipment startup and update scope
+# Equipment installation and updates
 
-The current native host admits every authenticated character. Shipped Weapons
-runtime, character ammunition and transport settings are enabled; Inventory's
-character ammunition setting must also be enabled. Keep development mode off.
-Updating an existing server must preserve its configuration and saved reports.
-No item conversion, database wipe, manual SQL or automatic grants are required.
+## Current defaults
 
-Normal wear persistence requires `NativeAlphaLifecycleWearEnabled=true` in the
-Weapons config (now the shipped default). Older preserved configs may still have
-`false`: native shot wear then appears until a rebuild restores the older saved
-metadata. Update that single setting for lifecycle persistence. Periodic wear
-sampling remains optional. This does not recover wear already lost
-during a prior rebuild or rewrite item metadata to repair the test fixture.
+The native host admits authenticated current characters through canonical
+ownership, session and readiness gates. Keep development mode off for gameplay.
+Weapons awaits Core and Inventory readiness; configuration start order alone
+does not prove that dependencies are ready.
 
-The 0.21.1 patch enables this default. Existing installations that preserve their
-config must set this field to `true` explicitly. The live Cattleman pair passed
-individual and dual-wield firing, independent wear saving across swaps,
-reconnect preservation, and ammunition load/unload conservation with the setting
-enabled. No Inventory update or schema migration is required for this patch.
+Supported Tomahawk quantities, Regular arrows, Regular knives, specialty arrows
+and Poison knives default on in paired Weapons/Inventory code. No
+`throwable-quantities.cfg` or enable convars are required. Optional replicated
+zero overrides must be present before startup and match server/client policy:
 
-## GUID ownership
+```cfg
+# Only include an override when deliberately disabling that feature.
+# setr feather_throwable_quantities 0
+# setr feather_regular_arrows 0
+# setr feather_throwing_knife_quantities 0
+# setr feather_special_arrows 0
+# setr feather_poison_knives 0
+```
 
-Exact GUID ownership now defaults to enabled on both server and client. A normal
-installation needs no `feather_native_guid_ownership` console command or startup
-entry. All firearms use GUID inventory insertion and point activation. An explicit
-replicated `0` refuses firearm creation; remove the old override for normal operation. A configured
-`1` remains compatible. Do not set `0` to test the default: remove the startup
-entry and start a fresh server process with clients disconnected.
+Do not disable pools while saved quantities remain loaded. Retired exact-item
+throwable modes stay disabled; diagnostics default off. Specialty-arrow recovery
+remains uncredited until its native return type is confirmed.
 
-## Attachment and cleaning defaults
+## Files and database
 
-Saved attachment reconstruction and attachment transactions now default on with
-missing convars. The recorded sight/barrel mappings are admitted without representative/catalog
-startup flags or development mode. LeMat mode switching, separate pool spending
-and independent wear passed focused live tests; unified production creation acceptance passed all 1,800 cases with confirmed cleanup, full report delivery, original-loadout restoration and final visual pass. Unknown or
-changed model/component/slot/item combinations are refused.
+- Preserve operator values in `configs/config.lua` and `configs/shop_config.lua`.
+  Shared config loads first; shop config is server-only. Normal lifecycle wear
+  uses the shipped `NativeAlphaLifecycleWearEnabled=true` setting.
+- Install compatible Weapons, Inventory, Core, Character, Medical and Menu v2
+  resources. Deploy paired contract changes together and follow the specific
+  reviewed handoff for exact files and commands.
+- For a clean alpha database, use [SQL installation](../sql/README.md). The recipe
+  imports the current catalog after Inventory's schema. On startup, Weapons uses
+  Inventory's `SynchronizeWeaponCatalog` to apply its 130 definitions atomically.
+  Existing item IDs and owned instances are preserved; startup failures do not
+  automatically retry economic mutations.
+- Do not copy `.git`, `.luals`, tests, documentation or development dependencies
+  to the running server. Legacy serialized items are not automatically converted.
 
-No manual `setr feather_native_saved_attachments 1` or
-`setr feather_native_attachment_transactions 1` startup command is needed.
-Explicit replicated `0` values remain server-owner disables and override the
-defaults; remove old overrides for normal operation. A transaction-only disable
-preserves saved-component reconstruction. Disabling saved reconstruction refuses
-customized loadouts rather than stripping components. An existing repair setting
-of `false` is also preserved: change it to `true` only to enable cleaning.
-Development mode, fixture grants and fault injection remain off.
+## Updates and verification
 
-Current live evidence includes the complete 1,800-case production GUID run,
-confirmed reconstruction/cleanup/restoration and final visual pass. Earlier
-attachment, death/recovery, storage and cleaning acceptance is retained. See
-`guid-creation-validation.md` for the exact scope and historical transport failure.
+Prepare active owners with server-console `WeaponNativePrepareStopAll`. Wait for
+aggregate PASS and `WeaponNativeShutdownStatus` phase `ready` before stopping or
+replacing the resource. Preserve configurations, receipts, provenance and reports.
 
-## Accepted equipment behavior
+Run server-console `refresh` before the required resource starts only when the
+manifest, script list, dependencies or runtime files were added/moved. Existing
+script edits do not require refresh. Removing startup convars needs a fresh
+server process to verify their absence; removing lines does not clear live values.
 
-- The compact panel shows actions relevant to the selected item, with a busy
-  spinner and automatic close after success.
-- Swap hands atomically exchanges two equipped sidearms.
-- Primary — Unequip removes that gun and promotes the existing Offhand to
-  Primary. The panel explains the move. Offhand can be unequipped independently.
-- Identity, session, full equipment snapshot and item revisions are revalidated;
-  no automatic mutation retries occur on uncertain outcomes.
-- Player-selected locale text uses the existing Inventory/Core settings bundle
-  with English fallback. There is no resource-specific locale selector.
+After startup, `ShopReleaseContractSmokeTest` should pass 9/9. Check player F8
+`weaponNativeStatus`, `weaponQuantityStatus`, `weaponKnifeQuantityStatus` and
+`weaponArrowStatus`, then perform the focused live checks in the current handoff.
 
-Jane's unequal-wear Cattleman pair passed equip/draw, both carry roles,
-reconnect, distinct attachments and independent removal/returns, Swap hands,
-and Primary removal/Offhand promotion. The fresh-start default change has passed
-local policy/native-adapter tests and the live fresh-server restart check. The
-user confirmed both Cattlemans draw without a GUID console command or startup
-entry, with preserved item revisions/wear and ammunition ledger.
-Other customized models, customized-pair death and concurrency are separate
-acceptance boundaries.
-
-## Diagnostic cleanup
-
-The temporary pair-options probe now lives only under `tests/support`, where
-regressions can load it explicitly. It is absent from the runtime manifest and
-client source folder. Do not deploy test support. An old server copy of
-`client/native_pair_options_probe.lua` is harmless once the new manifest loads;
-it is no longer downloaded or registered. Historical probe guides are evidence,
-not current installation instructions.
-
-## Combined update
-
-Deploy matching Weapons creation/loadout/maintenance adapters, server equipment
-transition, materialization and attachment definitions with its root manifest.
-Deploy matching Inventory conditional equipment/commit services, Inventory
-controller, English dictionary and built `ui` folder in the same stopped-server
-window. Do not copy repository metadata, tests or development dependencies.
-
-Prepare the active host with `WeaponNativePrepareStopAll`, wait for aggregate
-PASS and `WeaponNativeShutdownStatus` phase ready, disconnect clients and stop
-the server before copying. Preserve configs, receipts, provenance and reports.
-The manifest changed to remove a client script: run server-console `refresh`
-before `ensure feather-weapons`, with clients still disconnected. One fresh
-server process verifies the missing-convar default; this is not a full crash
-acceptance test. Reconnect and inspect native/maintenance status and drawing.
-
-
-See [GUID creation validation](guid-creation-validation.md) for the production factory consolidation and its automated engine acceptance gate. Singles, mixed firearms and matching pairs share the same mechanism; a pair only requires an extra native inventory-slot separation.
+See [operations and current acceptance](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/README.md)
+for authoritative scope, contracts and historical evidence.

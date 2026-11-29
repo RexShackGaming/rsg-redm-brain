@@ -27,6 +27,18 @@ CreateThread(function()
         FailStartup('native_only_configuration_required: no legacy fallback is available')
         return
     end
+    local inventoryReady=exports['feather-inventory']:AwaitReady(30000)
+    if type(inventoryReady)~='table' or inventoryReady.ok~=true then
+        FailStartup('Inventory is not ready for Weapons catalog synchronization')
+        return
+    end
+    local synchronized=exports['feather-inventory']:SynchronizeWeaponCatalog()
+    if type(synchronized)~='table' or synchronized.ok~=true then
+        if type(synchronized)=='table' then print('[feather-weapons] catalog sync refused '..json.encode(synchronized)) end
+        FailStartup('Weapons item catalog synchronization failed',synchronized)
+        return
+    end
+    print(('[feather-weapons] item catalog synchronized definitions=%s'):format(tostring(synchronized.value and synchronized.value.definitions)))
     local definitions=DefinitionRegistry.Start()
     if not definitions.ok then FailStartup(definitions.error.message,definitions.error.details); return end
     local readerReady,readerReason=WeaponNativeOwnershipReader.Install()

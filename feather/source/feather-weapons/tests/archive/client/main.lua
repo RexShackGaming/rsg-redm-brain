@@ -893,7 +893,7 @@ local function FlushFirearmPools(callback, deathBoundary)
     end
     if not FirearmPoolModuleReady() then
         callback({ ok = false, error = { code = 'firearm_pool_module_missing',
-            message = 'Deploy client/firearm_pools.lua, shared/ammunition_pools.lua and the updated fxmanifest.lua.' } })
+            message = 'Deploy client/firearm_pools.lua, shared/ammunition/ammunition_pools.lua and the updated fxmanifest.lua.' } })
         return
     end
     -- Pool batches and periodic maintenance can touch the same equipped item
@@ -1960,7 +1960,7 @@ function FeatherWeaponsClient.Reconcile(callback, options)
                 local failure = { ok = false, error = { code = 'firearm_pool_module_missing',
                     message = 'Firearm pool module missing. Deploy the complete Weapons resource and updated manifest.' } }
                 Notify(failure.error.message)
-                print('[feather-weapons] firearm pool module missing: client/firearm_pools.lua, shared/ammunition_pools.lua or updated fxmanifest.lua not loaded')
+                print('[feather-weapons] firearm pool module missing: client/firearm_pools.lua, shared/ammunition/ammunition_pools.lua or updated fxmanifest.lua not loaded')
                 if callback then callback(failure) end
                 return
             end

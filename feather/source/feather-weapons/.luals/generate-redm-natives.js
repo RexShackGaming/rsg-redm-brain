@@ -142,8 +142,13 @@ function generateEntry(namespace, hash, entry, usedNamesInFile) {
   for (const p of entry.params || []) {
     if (isOutParam(p.type)) {
       outTypes.push(baseLuaType(p.type));
+      // DELETE_OBJECT consumes an existing handle through an in/out pointer.
+      if (entry.name === 'DELETE_OBJECT') {
+        inParams.push({ name: safeParamName(p.name, usedParamNames), type: baseLuaType(p.type) });
+      }
     } else {
-      inParams.push({ name: safeParamName(p.name, usedParamNames), type: baseLuaType(p.type) });
+      inParams.push({ name: safeParamName(p.name, usedParamNames), type: baseLuaType(p.type),
+        optional: entry.name === 'GET_ENTITY_COORDS' && (p.name === 'alive' || p.name === 'realCoords') });
     }
   }
 
@@ -157,7 +162,7 @@ function generateEntry(namespace, hash, entry, usedNamesInFile) {
   lines.push(`-- ${entry.name}  (${hash})`);
   if (entry.comment) lines.push(...commentBlock(entry.comment, ''));
   if (entry.build) lines.push(`-- min build: ${entry.build}`);
-  for (const p of inParams) lines.push(`---@param ${p.name} ${p.type}`);
+  for (const p of inParams) lines.push(`---@param ${p.name}${p.optional ? '?' : ''} ${p.type}`);
   for (const r of returns) lines.push(`---@return ${r}`);
   const paramList = inParams.map((p) => p.name).join(', ');
   lines.push(`function ${luaName}(${paramList}) end`);

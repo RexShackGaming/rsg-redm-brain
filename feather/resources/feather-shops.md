@@ -1,6 +1,6 @@
 # feather-shops
 
-Version 0.5.0. Authoritative commerce workflows for the Feather Framework
+Version 0.5.1. Authoritative commerce workflows for the Feather Framework
 
 Current version: **0.5.0**. Adds a Bows category to the Weapons-owned gun-store catalog. Its label follows each player's feather-settings/Core language with English fallback. Pair with Weapons0.25.0 and Inventory0.17.0 for the opt-in
 

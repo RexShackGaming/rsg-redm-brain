@@ -1,5 +1,7 @@
 # Weapons 0.26.0
 
+> Release-time record. Dated preparation status, opt-in instructions and test counts below preserve that release checkpoint. See [current installation](equipment-installation.md) and the [current framework status](https://github.com/FeatherFramework/feather-framework-docs/blob/main/feather-weapons/README.md) for today's defaults and acceptance.
+
 Release preparation; not yet published. Pair with Inventory0.18.0. Shops0.5.0
 remains compatible and unchanged. User handles commits, pushes, cross-linked
 Weapons/Inventory PRs, merges, tags and publication after review and green CI.

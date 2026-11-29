@@ -210,7 +210,7 @@ return function(h)
             local w=Env('feather-weapons');w.Config={DevMode=false,NativeAlphaRuntime=true,CharacterAmmunitionEnabled=true,
                 CharacterAmmoTransportEnabled=true,NativeAlphaLifecycleWearEnabled=true,AmmunitionPools={enabled=false},Escrow={maxTotal=200}}
             for _,path in ipairs({'shared/constants.lua','shared/definitions/ammunition.lua','shared/definitions/weapons.lua',
-                'shared/validation.lua','shared/character_ammunition_item.lua'}) do Load(w,weaponsRoot,path) end
+                'shared/validation.lua','shared/ammunition/character_ammunition_item.lua'}) do Load(w,weaponsRoot,path) end
             w.WeaponResult={Ok=function(v) return {ok=true,value=v} end,Error=function(c,m) return {ok=false,error={code=c,message=m}} end}
             w.WeaponErrors={AUTHORIZATION_INVALID='denied',ITEM_INVALID='invalid',OPERATION_CONFLICT='conflict'}
             w.CoreAdapter={NormalizeCharacterId=function(v) return type(v)=='string' and v end,
@@ -224,14 +224,14 @@ return function(h)
             w.DefinitionRegistry={ValidateAttachmentSet=function() return w.WeaponResult.Ok(true) end}
             w.GetResourceState=function() return 'stopped' end
             w.GetConvarInt=function(_,default) return default end
-            Load(w,weaponsRoot,'shared/native_melee_catalog.lua');Load(w,weaponsRoot,'shared/native_knife.lua')
+            Load(w,weaponsRoot,'shared/equipment/native_melee_catalog.lua');Load(w,weaponsRoot,'shared/equipment/native_knife.lua')
             if weapon=='tomahawk' then
                 w.Config.NativeThrowableUnitsEnabled=true
-                Load(w,weaponsRoot,'shared/native_throwable_policy.lua');Load(w,weaponsRoot,'shared/native_throwable_item.lua')
+                Load(w,weaponsRoot,'shared/equipment/throwables/native_throwable_policy.lua');Load(w,weaponsRoot,'shared/equipment/throwables/native_throwable_item.lua')
             end
-            Load(w,weaponsRoot,'server/services/metadata.lua');Load(w,weaponsRoot,'server/services/provenance.lua')
+            Load(w,weaponsRoot,'server/services/metadata.lua');Load(w,weaponsRoot,'server/services/ownership/provenance.lua')
             w.WeaponProvenanceService.Start()
-            Load(w,weaponsRoot,'server/services/issuance.lua');Load(w,weaponsRoot,'server/services/shop_purchases.lua')
+            Load(w,weaponsRoot,'server/services/ownership/issuance.lua');Load(w,weaponsRoot,'server/services/commerce/shop_purchases.lua')
             h.definitions()[1].name=weapon=='tomahawk' and 'weapon_thrown_tomahawk'
                 or (type(weapon)=='string' and ('weapon_melee_'..weapon) or 'weapon_revolver_cattleman')
         end

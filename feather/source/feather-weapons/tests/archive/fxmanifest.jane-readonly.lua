@@ -7,11 +7,11 @@ rdr3_warning 'I acknowledge that this is a prerelease build of RedM, and I am aw
 lua54 'yes'
 description 'Dedicated Jane Doe ammo snapshot authorization test; no weapon runtime.'
 shared_scripts {
-    'config.lua',
+    'configs/config.lua',
     'shared/definitions/ammunition.lua',
     'shared/definitions/weapons.lua',
-    'shared/character_ammunition_catalog.lua',
-    'shared/character_ammunition_policy.lua'
+    'shared/ammunition/character_ammunition_catalog.lua',
+    'shared/ammunition/character_ammunition_policy.lua'
 }
 server_script 'tests/archive/server/jane_ammunition_readonly.lua'
 dependencies { 'feather-core', 'feather-inventory' }
