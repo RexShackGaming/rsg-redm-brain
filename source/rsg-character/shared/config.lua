@@ -72,6 +72,10 @@ RSG.AdminCommands = {
     ChangeName = 'changename', -- /changename [id] [first] [last]
 }
 
+-- Wardrobe furniture, cloakrooms and OpenWardrobe open the rsg-wardrobe menu when that resource is running.
+-- false = always use the built-in saved outfits menu.
+RSG.UseRsgWardrobe = true
+
 -- Wardrobe: share a saved outfit with the nearest player (they must accept)
 RSG.OutfitSharing = {
     Enabled = true,

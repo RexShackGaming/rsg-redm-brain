@@ -4,7 +4,7 @@ game 'rdr3'
 lua54 'yes'
 
 description 'rsg-character'
-version '3.4.2'
+version '3.5.0'
 
 shared_scripts {
     '@rsg-core/shared/require.lua',

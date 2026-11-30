@@ -1,6 +1,6 @@
 # rsg-character
 
-**Version 3.4.2**
+**Version 3.5.0**
 
 Character selection, character creation, clothing stores, wardrobe and spawn selection for **RSG-Core** (RedM).
 
@@ -32,7 +32,7 @@ Character selection, character creation, clothing stores, wardrobe and spawn sel
 - Every category has its own cash price; you only pay for items you changed.
 - Fitting room runs in a private routing bucket so other players don't see you changing.
 - Every purchase is saved as a named outfit (up to **30** per character).
-- Wear or delete outfits at a cloakroom or any wardrobe / dresser / armoire prop (via rsg-target).
+- Wear or delete outfits at a cloakroom or any wardrobe / dresser / armoire prop (via rsg-target). With rsg-wardrobe running, these open its wardrobe menu on the Outfits tab.
 - New characters get a protected **Default** outfit that can't be deleted.
 - Clothing layers are applied in a fixed order to stop clipping (see [Clothing Order](#clothing-order)).
 
@@ -121,6 +121,7 @@ Everything is in `shared/config.lua`.
 | `RSG.SetDoorState` | Store door hashes and state (`0` = open, `1` = locked). |
 | `RSG.Zones1` | Clothing stores: `blipcoords`, `fittingcoords`, `quitcoords`, `promtcoords`, `showblip`. |
 | `RSG.Cloakroom` | Cloakroom (wardrobe) locations, vector3. |
+| `RSG.UseRsgWardrobe` | `true`: open the rsg-wardrobe menu when it is running; `false`: always use the built-in outfits menu. |
 | `RSG.WardrobeTarget` | rsg-target wardrobe props: `enabled`, `distance`, `icon`, `label`, `models`. |
 | `RSG.MenuElements` | Which clothing categories appear in each store menu section. |
 | `RSG.Price` | Cash price per clothing category. |

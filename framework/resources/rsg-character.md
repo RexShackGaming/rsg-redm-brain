@@ -1,8 +1,8 @@
 # rsg-character
 
-Version 3.4.2. rsg-character
+Version 3.5.0. rsg-character
 
-**Version 3.4.2** Character selection, character creation, clothing stores, wardrobe and spawn selection for **RSG-Core** (RedM). > Server owners and developers: see **[DOCS.md](DOCS.md)** for the full flow, database layout, security model, exports and how to extend the script.
+**Version 3.5.0** Character selection, character creation, clothing stores, wardrobe and spawn selection for **RSG-Core** (RedM). > Server owners and developers: see **[DOCS.md](DOCS.md)** for the full flow, database layout, security model, exports and how to extend the script.
 
 Source: https://github.com/Rexshack-RedM/rsg-character
 
@@ -14,7 +14,7 @@ Has NUI (`ui_page`).
 
 **server:** `AddExtraSlots(license, amount)`, `AddOutfit(citizenid, name, clothes)`, `ChangeCharacterName(citizenid, firstname, lastname)`, `GetAppearance(citizenid)`, `GetDeletedCharacters(license)`, `GetExtraSlots(license)`, `GetMaxSlots(src)`, `GetOutfits(citizenid)`, `IsInCreator(src)`, `IsNameAvailable(firstname, lastname)`, `LogoutToCharacterSelect(src)`, `PurgeDeletedCharacters()`, `ResetAppearance(citizenid)`, `RestoreCharacter(citizenid)`, `SetClothes(src, clothes, save)`, `SetExtraSlots(license, extra)`
 
-**client:** `ApplySkin()`, `ApplySkinMultiChar(SkinData, Target, ClothesData)`, `GetBodyComponents()`, `GetBodyCurrentComponentHash(name)`, `GetClothesCache(name)`, `GetClothesComponentId(name)`, `GetClothesCurrentComponentHash(name)`, `GetComponentId(name)`, `GetComponentsMax(name)`, `GetMaxTexturesForModel(category, model, isClothing)`, `IsCothingActive()`, `IsInCharacterSelect()`, `IsInCreator()`, `OpenWardrobe()`, `SetBeard(target, data)`, `SetFaceOverlays(target, data)`, `SetHair(target, data)`
+**client:** `ApplySkin()`, `ApplySkinMultiChar(SkinData, Target, ClothesData)`, `GetBodyComponents()`, `GetBodyCurrentComponentHash(name)`, `GetClothesCache(name)`, `GetClothesComponentId(name)`, `GetClothesCurrentComponentHash(name)`, `GetComponentId(name)`, `GetComponentsMax(name)`, `GetMaxTexturesForModel(category, model, isClothing)`, `GetOutfitSharing()`, `GetWardrobeLocations()`, `IsCothingActive()`, `IsInCharacterSelect()`, `IsInCreator()`, `OpenWardrobe()`, `SetBeard(target, data)`, `SetFaceOverlays(target, data)`, `SetHair(target, data)`
 
 ## Net events registered
 

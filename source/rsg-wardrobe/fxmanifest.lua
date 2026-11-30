@@ -4,7 +4,7 @@ game 'rdr3'
 lua54 'yes'
 
 description 'rsg-wardrobe'
-version '3.1.0'
+version '3.2.0'
 
 shared_scripts {
     '@rsg-core/shared/locale.lua',
@@ -34,5 +34,6 @@ files {
 dependencies {
     'rsg-core',
     'rsg-character',
+    'rsg-inventory',
     'oxmysql',
 }

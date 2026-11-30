@@ -26,11 +26,18 @@ local function uiText()
         'wardrobe_title', 'ui_subtitle', 'ui_tab_clothing', 'ui_tab_outfits', 'ui_tab_care', 'ui_undress', 'ui_dress',
         'ui_worn', 'ui_off', 'ui_none', 'ui_save_outfit', 'ui_outfit_name', 'ui_save', 'ui_cancel', 'ui_wear', 'ui_delete',
         'ui_default', 'ui_no_outfits', 'ui_dirt', 'ui_brush', 'ui_brush_desc', 'ui_dry', 'ui_dry_desc', 'ui_hattip',
-        'ui_hattip_desc', 'ui_delete_confirm', 'ui_confirm',
+        'ui_hattip_desc', 'ui_delete_confirm', 'ui_confirm', 'ui_pack', 'ui_pack_confirm', 'ui_return',
+        'ui_in_inventory', 'ui_not_yours', 'ui_share', 'ui_rename', 'ui_rename_title',
     }
     local t = {}
     for _, k in ipairs(keys) do t[k] = locale(k) end
     return t
+end
+
+-- outfit sharing is handled and configured by rsg-character
+local function sharingConfig()
+    local ok, cfg = pcall(function() return exports['rsg-character']:GetOutfitSharing() end)
+    return ok and cfg and cfg.Enabled and cfg or nil
 end
 
 local function state()
@@ -39,6 +46,8 @@ local function state()
         dirt = getDirt(),
         care = Config.Care.Enabled,
         outfits = Config.Outfits.Enabled,
+        outfitItems = Config.Outfits.Enabled and Config.OutfitItem.Enabled,
+        share = Config.Outfits.Enabled and sharingConfig() ~= nil,
     }
 end
 
@@ -49,11 +58,38 @@ local function closeMenu()
     SendNUIMessage({ action = 'close' })
 end
 
-RegisterNetEvent('rsg-wardrobe:client:openMenu', function()
+RegisterNetEvent('rsg-wardrobe:client:openMenu', function(tab)
     if menuOpen or IsEntityDead(PlayerPedId()) then return end
     menuOpen = true
     SetNuiFocus(true, true)
-    SendNUIMessage({ action = 'open', text = uiText(), labels = labels(), state = state() })
+    SendNUIMessage({ action = 'open', text = uiText(), labels = labels(), state = state(), tab = tab })
+end)
+
+-- wardrobe furniture is part of the map, so only the client can check for it
+local function isNearWardrobe()
+    local ok, locations = pcall(function() return exports['rsg-character']:GetWardrobeLocations() end)
+    if not ok or not locations then
+        print('^1[rsg-wardrobe] rsg-character 3.5.0+ is needed for Config.Menu.RequireWardrobe^7')
+        return false
+    end
+    local coords = GetEntityCoords(PlayerPedId())
+    local range = Config.Menu.RequireDistance + 0.0
+    for _, spot in pairs(locations.cloakrooms) do
+        if #(coords - spot) <= range then return true end
+    end
+    for _, model in pairs(locations.models) do
+        local obj = GetClosestObjectOfType(coords.x, coords.y, coords.z, range, joaat(model), false, false, false)
+        if obj ~= 0 then return true end
+    end
+    return false
+end
+
+-- sent by the /wardrobe command; furniture, cloakrooms and the OpenWardrobe export use openMenu directly
+RegisterNetEvent('rsg-wardrobe:client:openFromCommand', function()
+    if Config.Menu.RequireWardrobe and not isNearWardrobe() then
+        return notify('need_wardrobe', 'error')
+    end
+    TriggerEvent('rsg-wardrobe:client:openMenu')
 end)
 
 local function refresh() SendNUIMessage({ action = 'state', state = state() }) end
@@ -95,10 +131,38 @@ RegisterNUICallback('deleteOutfit', function(data, cb)
     cb(RSGCore.Functions.AwaitCallback('rsg-wardrobe:server:deleteOutfit', 5000, tonumber(data.id)) or false)
 end)
 
+RegisterNUICallback('renameOutfit', function(data, cb)
+    cb(RSGCore.Functions.AwaitCallback('rsg-wardrobe:server:renameOutfit', 5000, tonumber(data.id), tostring(data.name or '')) or false)
+end)
+
 RegisterNUICallback('wearOutfit', function(data, cb)
     local ok = RSGCore.Functions.AwaitCallback('rsg-wardrobe:server:wearOutfit', 5000, tonumber(data.id))
     cb(ok and true or false)
     if ok then SetTimeout(1500, refresh) end
+end)
+
+-- offer a copy of a saved outfit to the closest player; rsg-character re-checks everything on the server
+RegisterNUICallback('shareOutfit', function(data, cb)
+    cb('ok')
+    local id, cfg = tonumber(data.id), sharingConfig()
+    if not id or not cfg then return end
+    local player, distance = RSGCore.Functions.GetClosestPlayer()
+    if player == -1 or not distance or distance > (cfg.MaxDistance or 4.0) then
+        return notify('share_no_player', 'error')
+    end
+    TriggerServerEvent('rsg-character:server:ShareOutfit', id, GetPlayerServerId(player))
+end)
+
+RegisterNUICallback('getPackedOutfits', function(_, cb)
+    cb(RSGCore.Functions.AwaitCallback('rsg-wardrobe:server:getPackedOutfits', 5000) or {})
+end)
+
+RegisterNUICallback('packOutfit', function(data, cb)
+    cb(RSGCore.Functions.AwaitCallback('rsg-wardrobe:server:packOutfit', 10000, tonumber(data.id)) or false)
+end)
+
+RegisterNUICallback('returnOutfit', function(data, cb)
+    cb(RSGCore.Functions.AwaitCallback('rsg-wardrobe:server:returnOutfit', 10000, tonumber(data.slot), tostring(data.uid or '')) or false)
 end)
 
 ----------------------------------------------------------------

@@ -21,7 +21,7 @@ When an export's parameters are not listed, open the source repo and read the fu
 | [rsg-bountyhunter](rsg-bountyhunter.md) | rsg-bountyhunter - hunt wanted outlaws and bring them in dead or alive | 3 | 7 |
 | [rsg-canteen](rsg-canteen.md) | Fill a canteen at water pumps with rsg-target, or straight from rivers and lakes, and drink from it to res | 1 | 8 |
 | [rsg-cards](rsg-cards.md) | Collectable cigarette cards for the RSG Framework | 0 | 27 |
-| [rsg-character](rsg-character.md) | Version 3.4.2 Character selection, character creation, clothing stores, wardrobe and spawn selection for * | 33 | 21 |
+| [rsg-character](rsg-character.md) | Version 3.5.0 Character selection, character creation, clothing stores, wardrobe and spawn selection for * | 35 | 21 |
 | [rsg-chat](rsg-chat.md) | Version 3.4.0 A chat resource for RedM servers running RSG-Core. It replaces the default chat with | 2 | 19 |
 | [rsg-cinema](rsg-cinema.md) | rsg-cinema - moving picture shows rebuilt from RDR2 show_movie_magic_lantern | 0 | 8 |
 | [rsg-consume](rsg-consume.md) | Universal consumption system for RedM using RSG Core. > Immersive eating and drinking system for RedM serv | 1 | 11 |
@@ -100,7 +100,7 @@ When an export's parameters are not listed, open the source repo and read the fu
 | [rsg-treasure](rsg-treasure.md) | Treasure map hunting for RSG Framework | 1 | 5 |
 | [rsg-voice](rsg-voice.md) | rsg-voice - proximity voice for RSG Framework | 29 | 16 |
 | [rsg-wagons](rsg-wagons.md) | rsg-wagons - wagon store with full NUI catalogue, 3D preview and wagon ownership | 2 | 8 |
-| [rsg-wardrobe](rsg-wardrobe.md) | Version 3.2.0 · RSG Framework (RedM) Take individual clothing items off and put them back on from a wardro | 9 | 9 |
+| [rsg-wardrobe](rsg-wardrobe.md) | Version 3.2.0 · RSG Framework (RedM) Take individual clothing items off and put them back on from a wardro | 9 | 10 |
 | [rsg-weaponcomp](rsg-weaponcomp.md) | Weapon customisation for RSG Framework (RedM). Players place a portable gunsmith workbench, then use it to | 1 | 18 |
 | [rsg-weapons](rsg-weapons.md) | Weapon handling for RSG Framework: dual wield, serial-based equipping, weapon wear, repairs, saved loadouts  | 6 | 14 |
 | [rsg-weather](rsg-weather.md) | rsg-weather - time, weather and wind sync for RSG Framework (weathersync compatible) | 16 | 15 |

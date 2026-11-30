@@ -32,18 +32,34 @@ function renderDirt() {
 }
 
 async function loadOutfits() {
-    const list = (await post('getOutfits')) || [];
+    const [saved, carried] = await Promise.all([post('getOutfits'), STATE.outfitItems ? post('getPackedOutfits') : []]);
+    const list = Array.isArray(saved) ? saved : [];
+    const packed = Array.isArray(carried) ? carried : [];
     const box = $('outfits');
-    if (!list.length) { box.innerHTML = `<div class="empty">${esc(T.ui_no_outfits)}</div>`; return; }
-    box.innerHTML = list.map((o) => `
-        <div class="row" style="cursor:default">
+    let html = list.length ? list.map((o) => `
+        <div class="row outfit" style="cursor:default">
             <div class="badge"><i class="fa-solid ${o.is_default ? 'fa-star' : 'fa-shirt'}"></i></div>
             <div class="row-text"><div class="row-title">${esc(o.name)}</div>${o.is_default ? `<div class="row-desc">${esc(T.ui_default)}</div>` : ''}</div>
             <div class="row-btns">
                 <button class="wood-btn small" data-wear="${o.id}">${esc(T.ui_wear)}</button>
+                ${STATE.share ? `<button class="wood-btn small" data-share="${o.id}">${esc(T.ui_share)}</button>` : ''}
+                ${o.is_default || !STATE.outfitItems ? '' : `<button class="wood-btn small" data-pack="${o.id}" data-name="${esc(o.name)}">${esc(T.ui_pack)}</button>`}
+                ${o.is_default ? '' : `<button class="wood-btn small" data-rename="${o.id}" data-name="${esc(o.name)}">${esc(T.ui_rename)}</button>`}
                 ${o.is_default ? '' : `<button class="wood-btn small muted" data-del="${o.id}" data-name="${esc(o.name)}">${esc(T.ui_delete)}</button>`}
             </div>
+        </div>`).join('') : `<div class="empty">${esc(T.ui_no_outfits)}</div>`;
+
+    if (packed.length) {
+        html += `<div class="section-title">${esc(T.ui_in_inventory)}</div>` + packed.map((p) => `
+        <div class="row" style="cursor:default">
+            <div class="badge"><i class="fa-solid fa-box"></i></div>
+            <div class="row-text"><div class="row-title">${esc(p.name || '')}</div>${p.mine ? '' : `<div class="row-desc">${esc(T.ui_not_yours)}</div>`}</div>
+            <div class="row-btns">
+                ${p.mine ? `<button class="wood-btn small" data-return="${Number(p.slot)}" data-uid="${esc(p.uid)}">${esc(T.ui_return)}</button>` : ''}
+            </div>
         </div>`).join('');
+    }
+    box.innerHTML = html;
 }
 
 function showTab(tab) {
@@ -73,7 +89,7 @@ window.addEventListener('message', (e) => {
         applyText();
         $('tab-outfits').classList.toggle('hidden', !STATE.outfits);
         $('tab-care').classList.toggle('hidden', !STATE.care);
-        renderSlots(); renderDirt(); showTab('clothing');
+        renderSlots(); renderDirt(); showTab(d.tab === 'outfits' && STATE.outfits ? 'outfits' : 'clothing');
         $('app').classList.remove('hidden');
     } else if (d.action === 'state') {
         STATE = d.state || STATE; renderSlots(); renderDirt();
@@ -83,12 +99,28 @@ window.addEventListener('message', (e) => {
 });
 
 document.addEventListener('click', async (e) => {
-    const t = e.target.closest('[data-slot],[data-tab],[data-care],[data-wear],[data-del],button');
+    const t = e.target.closest('[data-slot],[data-tab],[data-care],[data-wear],[data-del],[data-pack],[data-return],[data-share],[data-rename],button');
     if (!t) return;
     if (t.dataset.tab) return showTab(t.dataset.tab);
     if (t.dataset.slot) { if (!t.classList.contains('disabled')) post('toggle', { name: t.dataset.slot }); return; }
     if (t.dataset.care) { $('app').classList.add('hidden'); return post('care', { action: t.dataset.care }); }
     if (t.dataset.wear) { await post('wearOutfit', { id: Number(t.dataset.wear) }); return; }
+    if (t.dataset.share) return post('shareOutfit', { id: Number(t.dataset.share) });
+    if (t.dataset.rename) {
+        const id = Number(t.dataset.rename);
+        openModal(T.ui_rename_title, T.ui_save, true, async (name) => { await post('renameOutfit', { id, name }); loadOutfits(); });
+        $('modal-input').value = t.dataset.name;
+        $('modal-input').select();
+        return;
+    }
+    if (t.dataset.pack) {
+        const id = Number(t.dataset.pack);
+        return openModal(`${T.ui_pack_confirm} "${t.dataset.name}"?`, T.ui_pack, false, async () => { await post('packOutfit', { id }); loadOutfits(); });
+    }
+    if (t.dataset.return) {
+        await post('returnOutfit', { slot: Number(t.dataset.return), uid: t.dataset.uid });
+        return loadOutfits();
+    }
     if (t.dataset.del) {
         const id = Number(t.dataset.del);
         return openModal(`${T.ui_delete_confirm} "${t.dataset.name}"?`, T.ui_delete, false, async () => { await post('deleteOutfit', { id }); loadOutfits(); });

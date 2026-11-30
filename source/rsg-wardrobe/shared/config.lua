@@ -7,12 +7,23 @@ Config = {
 -- Wardrobe menu (NUI)
 Config.Menu = {
     Command = 'wardrobe',   -- /wardrobe opens the menu
+    RequireWardrobe = true, -- the command only works next to wardrobe furniture or a cloakroom (lists are in rsg-character)
+    RequireDistance = 2.5,  -- metres from the furniture / cloakroom spot
 }
 
 -- Saved outfits (uses rsg-character's playeroutfit table, no extra tables needed)
 Config.Outfits = {
     Enabled    = true,
     MaxOutfits = 30,        -- per character, excluding the protected Default outfit (match rsg-character)
+}
+
+-- Outfit items: move a saved outfit out of the wardrobe into the inventory and change into it anywhere.
+-- Needs the item in rsg-core/shared/items.lua and Config.Outfits.Enabled for packing / returning.
+Config.OutfitItem = {
+    Enabled     = true,
+    Item        = 'outfit_bundle', -- must be unique = true and useable = true
+    OwnerOnly   = true,     -- only the character who packed it can wear / return it (stops free copies being handed out)
+    UseCooldown = 5000,     -- ms between outfit changes from an item
 }
 
 -- Animated hat on/off + hat tip emote

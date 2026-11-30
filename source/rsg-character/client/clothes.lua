@@ -619,14 +619,33 @@ RSGCore.Functions.CreateClientCallback('rsg-character:client:confirmShare', func
     cb(result == 'confirm')
 end)
 
+-- saved outfits: use the rsg-wardrobe menu when it is running, otherwise the built-in menu
+local function OpenOutfits()
+    if RSG.UseRsgWardrobe and GetResourceState('rsg-wardrobe') == 'started' then
+        TriggerEvent('rsg-wardrobe:client:openMenu', 'outfits')
+    else
+        Outfits()
+    end
+end
+
+-- rsg-wardrobe reads this so outfit sharing is configured in one place
+exports('GetOutfitSharing', function()
+    return RSG.OutfitSharing
+end)
+
+-- wardrobe furniture models and cloakroom spots, so other resources share one list
+exports('GetWardrobeLocations', function()
+    return { models = RSG.WardrobeTarget and RSG.WardrobeTarget.models or {}, cloakrooms = RSG.Cloakroom or {} }
+end)
+
 RegisterNetEvent('rsg-character:client:outfits', function()
-    Outfits()
+    OpenOutfits()
 end)
 
 -- open the wardrobe menu (saved outfits) from another resource
 exports('OpenWardrobe', function()
     if LocalPlayer.state.inClothingStore or LocalPlayer.state.inCharacterSelect then return false end
-    Outfits()
+    OpenOutfits()
     return true
 end)
 
@@ -658,7 +677,7 @@ CreateThread(function()
                 local PromptGroup = CreateVarString(10, 'LITERAL_STRING', RSG.Cloakroomtext)
                 PromptSetActiveGroupThisFrame(Cloakroom, PromptGroup)
                 if PromptHasHoldModeCompleted(CloakPrompt) then
-                    Outfits()
+                    OpenOutfits()
                     break
                 end
             end
@@ -681,7 +700,7 @@ CreateThread(function()
                 return not LocalPlayer.state.inClothingStore and not IsPedDeadOrDying(PlayerPedId(), true)
             end,
             onSelect = function()
-                Outfits()
+                OpenOutfits()
             end,
         },
     })

@@ -10,6 +10,7 @@ Full technical documentation: [DOCS.md](DOCS.md)
 
 - [rsg-core](https://github.com/Rexshack-RedM/rsg-core) (locales, notify, callbacks, commands)
 - [rsg-character](https://github.com/Rexshack-RedM/rsg-character) (clothes cache, body components, `playerskins` table)
+- [rsg-inventory](https://github.com/Rexshack-RedM/rsg-inventory) (outfit items)
 - [oxmysql](https://github.com/overextended/oxmysql)
 
 Optional integrations: rsg-medic (keeps removed items off after revive), rsg-bathing (undresses/dresses through this script), rsg-weapons (holster props removed on undress).
@@ -19,7 +20,10 @@ ox_lib is **no longer required**.
 ## Features
 
 - **Wardrobe menu** (`/wardrobe`): leather & gold NUI with Clothing, Outfits and Care tabs; shows which slots are worn, off or empty
-- **Saved outfits**: save what you're wearing, wear or delete outfits anywhere; shares rsg-character's `playeroutfit` table so outfits bought in clothing stores appear too (Default outfit is protected)
+- **Saved outfits**: save what you're wearing, wear, rename or delete outfits anywhere; shares rsg-character's `playeroutfit` table so outfits bought in clothing stores appear too (Default outfit is protected)
+- **Outfit items**: pack a saved outfit into your inventory, use the item anywhere to swap outfits, and return it to your wardrobe from the menu
+- **One wardrobe menu**: with rsg-character 3.5.0+, wardrobe furniture and cloakrooms open this menu on the Outfits tab
+- **Outfit sharing**: offer a copy of a saved outfit to the nearest player, who must accept
 - **Animated hat**: taking the hat off or putting it on plays a hand-to-hat animation; `/hattip` greets with a hat tip
 - **Clothing care**: `/brushoff` removes dirt and blood, `/dryoff` shakes off water, with a dirt meter in the menu
 - **Kept after revive**: items you took off stay off after rsg-medic revives you; removed slots are shared in the `wardrobeRemoved` state bag
@@ -42,7 +46,11 @@ ox_lib is **no longer required**.
    ensure rsg-character
    ensure rsg-wardrobe
    ```
-3. No database setup needed: the script uses the existing `playerskins` and `playeroutfit` tables from rsg-character.
+3. Add the `outfit_bundle` item to `rsg-core/shared/items.lua` and put `outfit_bundle.png` in `rsg-inventory/html/images/`:
+   ```lua
+   outfit_bundle = { name = 'outfit_bundle', label = 'Packed Outfit', weight = 500, type = 'item', image = 'outfit_bundle.png', unique = true, useable = true, shouldClose = true, description = 'A folded set of clothes. Use it to change into this outfit.', category = 'clothing' },
+   ```
+4. No database setup needed: the script uses the existing `playerskins` and `playeroutfit` tables from rsg-character.
 
 ## Configuration (`shared/config.lua`)
 
@@ -52,8 +60,14 @@ ox_lib is **no longer required**.
 | `Config.CommandCooldown` | `750` | Milliseconds between wardrobe commands per player |
 | `Config.KeepRemovedOnRevive` | `true` | Re-remove toggled-off items after an rsg-medic revive |
 | `Config.Menu.Command` | `'wardrobe'` | Command that opens the menu |
+| `Config.Menu.RequireWardrobe` | `true` | `/wardrobe` only works next to wardrobe furniture or a cloakroom (needs rsg-character 3.5.0+) |
+| `Config.Menu.RequireDistance` | `2.5` | How close you must be, in metres |
 | `Config.Outfits.Enabled` | `true` | Outfits tab and outfit callbacks |
 | `Config.Outfits.MaxOutfits` | `30` | Saved outfits per character (excluding Default) |
+| `Config.OutfitItem.Enabled` | `true` | Outfit items (packing also needs `Config.Outfits.Enabled`) |
+| `Config.OutfitItem.Item` | `'outfit_bundle'` | Item name (must be unique and useable) |
+| `Config.OutfitItem.OwnerOnly` | `true` | Only the character who packed it can wear or return it |
+| `Config.OutfitItem.UseCooldown` | `5000` | Milliseconds between outfit changes from an item |
 | `Config.HatAnimation.Enabled` | `true` | Animate hat on/off |
 | `Config.HatAnimation.Anim` / `SwapAt` / `FinishAfter` | see config | Anim dict/clip and timings |
 | `Config.HatAnimation.TipEmote` / `TipCommand` | `KIT_EMOTE_GREET_HAT_TIP_1` / `'hattip'` | Hat tip emote and command (`false` disables) |
@@ -73,7 +87,7 @@ add_ace group.user command.wardrobe allow
 
 | Command | Action |
 |---|---|
-| `/wardrobe` | Open the wardrobe menu |
+| `/wardrobe` | Open the wardrobe menu (next to a wardrobe or cloakroom) |
 | `/hattip` | Tip your hat |
 | `/brushoff` | Brush dirt and blood off your clothes |
 | `/dryoff` | Shake water out of your clothes |
@@ -102,14 +116,15 @@ Clothing toggles:
 
 ## How to use
 
-1. Type `/wardrobe` to open the menu (or use any of the commands below).
+1. Stand next to wardrobe furniture or a cloakroom and type `/wardrobe`, or target the furniture.
 2. **Clothing tab:** click a slot to take it off or put it back on. Pills show *Worn*, *Off* (you took it off) or *None* (not in your outfit, greyed out). **Undress** strips everything, **Dress** puts your saved outfit back on.
-3. **Outfits tab:** **Save current outfit** stores what you're wearing under a name; **Wear** switches to an outfit anywhere; **Delete** removes it (asks to confirm; Default can't be deleted).
-4. **Care tab:** the dirt bar shows how dirty you are; **Brush off**, **Dry off** and **Tip hat** play an animation and close the menu.
-5. **Move the menu:** drag the title bar; the position is remembered. Double-click the title bar to reset it.
+3. **Outfits tab:** **Save current outfit** stores what you're wearing under a name; **Wear** switches to the outfit; **Rename** changes its name (up to 40 characters; not the Default); **Delete** removes it (asks to confirm; Default can't be deleted).
+4. **Outfit items:** press **Pack** next to a saved outfit and confirm. It leaves your wardrobe and becomes a *Packed Outfit* item (the tooltip shows its name). Use the item (inventory or hotbar) anywhere to change into it. The outfit you were wearing is packed into the same item (and leaves your wardrobe, unless it is the Default), so using it again changes you back. If you press **Wear** while your current look isn't stored anywhere, it is first saved to your wardrobe under its name. Names are kept across swaps; *Previous outfit* is only used when no name is known. To put it back, open the Outfits tab and press **Return** under *In your inventory*. The Default outfit can't be packed. Losing the item (dropping it and not recovering it, for example) loses the outfit.
+   **Share** offers a copy to the nearest player; distance, cooldown and on/off are set by `RSG.OutfitSharing` in rsg-character. Wardrobe furniture and cloakrooms open this tab directly.
+5. **Care tab:** the dirt bar shows how dirty you are; **Brush off**, **Dry off** and **Tip hat** play an animation and close the menu.
 6. Press **Esc** or the ✕ button to close.
 
-`/dress`, `/undress`, Dress/Undress and wearing/saving outfits are blocked while in jail.
+`/dress`, `/undress`, Dress/Undress and wearing/saving/packing/returning outfits and using outfit items are blocked while in jail.
 
 ## Developer examples
 

@@ -2,6 +2,15 @@
 
 All notable changes to rsg-character. Newest first. Versions follow `fxmanifest.lua`.
 
+## 3.5.0
+
+### Changed
+- Wardrobe furniture, cloakrooms, `rsg-character:client:outfits` and `OpenWardrobe` open the rsg-wardrobe menu (Outfits tab) when rsg-wardrobe is running. The built-in menu is the fallback.
+
+### Added
+- `RSG.UseRsgWardrobe` config option.
+- `GetOutfitSharing` and `GetWardrobeLocations` client exports, used by rsg-wardrobe 3.2.0.
+
 ## 3.4.2
 
 ### Fixed

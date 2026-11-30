@@ -2,7 +2,7 @@
 
 This document explains how rsg-character works under the hood, so you can configure it confidently, troubleshoot problems and build other resources on top of it. For a quick install guide see [README.md](README.md).
 
-**Version:** 3.4.2 · **Framework:** RSG-Core · **Lua:** 5.4
+**Version:** 3.5.0 · **Framework:** RSG-Core · **Lua:** 5.4
 
 ---
 
@@ -188,6 +188,7 @@ rsg-character assumes the client can't be trusted. Server-side protections:
 ### Wardrobe
 - **Cloakrooms:** `RSG.Cloakroom` locations with blips and a prompt.
 - **Props:** with `RSG.WardrobeTarget.enabled = true`, every model in `models` gets an rsg-target option that opens the outfits menu. Add any prop model you like (e.g. MLO furniture).
+- **Menu used:** with `RSG.UseRsgWardrobe = true` and rsg-wardrobe started, cloakrooms, props, `rsg-character:client:outfits` and `OpenWardrobe` open the rsg-wardrobe menu on its Outfits tab. Otherwise the built-in menu opens. Wear and delete then go through rsg-wardrobe's server checks (its ACE permission, jail and cooldown rules). Sharing still goes through rsg-character.
 - The Default outfit is listed first and can't be deleted (enforced in SQL: `AND is_default = 0`).
 
 ### Store doors
@@ -295,7 +296,9 @@ Everything other resources may rely on is listed here. Anything not listed (the 
 | `IsCothingActive()` | boolean | `true` while the player is in the clothing store. (Spelling kept for compatibility.) |
 | `IsInCreator()` | boolean | `true` while the character creator is open (new character or appearance-only). |
 | `IsInCharacterSelect()` | boolean | `true` while the character select lineup is on screen. |
-| `OpenWardrobe()` | boolean | Opens the saved-outfits menu. Returns `false` (and does nothing) in the clothing store or character select. |
+| `GetOutfitSharing()` | table | `RSG.OutfitSharing`; used by rsg-wardrobe. |
+| `GetWardrobeLocations()` | table | `{ models, cloakrooms }` from `RSG.WardrobeTarget.models` and `RSG.Cloakroom`. |
+| `OpenWardrobe()` | boolean | Opens the saved-outfits menu (rsg-wardrobe's when in use). Returns `false` (and does nothing) in the clothing store or character select. |
 
 ```lua
 -- do not open your own UI while the player is in a store, creator or character select
@@ -575,6 +578,7 @@ All options live in `shared/config.lua` (`RSG` table). Texts come from `locales/
 | `SetDoorState` | list | Store door hashes and state (`0` open, `1` locked). |
 | `Zones1` | list | Stores: `location`, `blipcoords`, `fittingcoords`, `quitcoords`, `promtcoords`, `epromtcoords?`, `showblip`. |
 | `Cloakroom` | list of vector3 | Cloakroom locations. |
+| `UseRsgWardrobe` | boolean (`true`) | Use the rsg-wardrobe menu when it is running. |
 | `WardrobeTarget` | table | rsg-target wardrobe props: `enabled`, `distance`, `icon`, `label`, `models`. |
 | `MenuElements` | table | Which clothing categories appear in each store menu section. |
 | `Price` | table | Cash price per clothing category. |
