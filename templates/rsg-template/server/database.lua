@@ -1,3 +1,6 @@
+-- Copyright (C) 2026 RexShackGaming
+-- SPDX-License-Identifier: GPL-3.0-or-later
+-- Free software under the GNU GPL v3 or later, WITHOUT ANY WARRANTY. See LICENSE.
 -- Table definitions used by Config.AutoDatabase. install.sql holds the same schema for manual installs:
 -- change both together. Never read install.sql at runtime.
 local SCHEMA = {

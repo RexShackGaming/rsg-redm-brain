@@ -10,7 +10,8 @@ Every session that creates or changes a resource must create `README.md` and `DO
 5. How to use: controls, player flow, commands with permissions
 6. Short developer examples
 7. Locales: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru
-8. Footer: `Support: https://rexshack.tebex.store`
+8. License: GPL-3.0-or-later, linking to `LICENSE` (see `conventions/licensing.md`), plus Credits for third-party work
+9. Footer: `Support: https://rexshack.tebex.store`
 
 ## DOCS.md (for server owners and developers)
 1. Contents list
@@ -24,7 +25,8 @@ Every session that creates or changes a resource must create `README.md` and `DO
 9. Database schema
 10. Server owner how-tos
 11. Troubleshooting table
-12. Support footer
+12. License
+13. Support footer
 
 ## Rules
 - Keep both files in sync with config options, exports, commands, items and locales; remove anything that no longer exists.

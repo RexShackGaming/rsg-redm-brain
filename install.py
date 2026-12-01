@@ -133,6 +133,7 @@ GOLDEN RULES
 8. Before calling any RSG resource's export, event or callback, check framework/resources/<resource>.md for the exact name and parameters.
 9. When sources disagree the precedence is: server/environment.md > real source code > framework/ guides > everything else.
 10. Start every new resource from the structure in templates/rsg-template (fxmanifest.lua, client/, server/ with database.lua, shared/, locales/, html/, install.sql, README.md, DOCS.md).
+11. The whole framework is GNU GPL v3 or later. Every new or changed resource needs the full unmodified LICENSE file, license 'GPL-3.0-or-later' in fxmanifest.lua, source file headers and License sections in README.md and DOCS.md (conventions/licensing.md). Keep existing notices, never add incompatibly licensed code, and ask before changing a different licence.
 
 WORKFLOW
 1. Read server/environment.md (what is installed, what is removed, item names) and conventions/coding-rules.md.
@@ -164,7 +165,8 @@ For any RedM or RSG Framework task (new script, fix, audit, conversion, support 
 `{p}`
 
 Read `{p}/CLAUDE.md` first (golden rules, folder map, workflow), then open only the files the task needs. Never guess hashes, item names, exports or events: look them up in the brain and say which file each value came from. Precedence: `server/environment.md` > `source/` > `framework/` > everything else.
-Finish every resource with an up-to-date `README.md` and `DOCS.md`.""".format(p=p)
+Finish every resource with an up-to-date `README.md` and `DOCS.md`.
+The framework is GNU GPL v3 or later: apply the licence to every resource you create or change (`conventions/licensing.md`).""".format(p=p)
 
 def skill_text():
     return """\
@@ -189,6 +191,7 @@ The brain lives at `{p}`.
    - new resources: copy `{p}/templates/rsg-template/`
 4. Never guess a hash, model, anim, scenario, flag, item name, export or event. Say which brain file each value came from.
 5. Before finishing: create or update the resource's `README.md` and `DOCS.md`, and check `{p}/audit/audit-checklist.md`.
+6. Apply GNU GPL v3 or later to every resource you create or change (`{p}/conventions/licensing.md`).
 """.format(p=brain_posix())
 
 def cursor_rule():
@@ -272,6 +275,7 @@ CORE_FILES = [
     "CLAUDE.md", "server/environment.md",
     "conventions/coding-rules.md", "conventions/security.md",
     "conventions/notify-locales.md", "conventions/documentation.md",
+    "conventions/licensing.md",
     "ui/design-standard.md", "ui/theme.css",
     "patterns/README.md", "patterns/nui-push-to-talk.md", "patterns/prop-placement.md",
     "patterns/nui-bridge.lua", "patterns/rsg-target.lua",

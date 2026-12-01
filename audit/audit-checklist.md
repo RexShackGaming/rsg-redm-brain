@@ -40,3 +40,9 @@ Run these in order. `audit/ai-procedure.md` describes the report format.
 - [ ] `README.md` exists and is up to date: features, installation, config table, how to use, commands, locales, support footer
 - [ ] `DOCS.md` exists and is up to date: architecture, exports/events/callbacks, examples, saving, security, database, owner how-tos, troubleshooting
 - [ ] Nothing in either file refers to config options, exports, commands or items that no longer exist
+
+## 8. Licence (see conventions/licensing.md)
+- [ ] `LICENSE` holds the full, unmodified GPL v3 text (missing or altered: MEDIUM)
+- [ ] `fxmanifest.lua` has `license 'GPL-3.0-or-later'`, our source files have the header, and `README.md` and `DOCS.md` have a License section (missing: LOW)
+- [ ] Existing and third-party notices are kept, with third-party work listed under Credits
+- [ ] No different licence, incompatibly or unknown licensed code or assets, or removed notices (HIGH: report and ask before changing)

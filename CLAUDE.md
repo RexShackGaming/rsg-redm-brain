@@ -18,13 +18,14 @@ For support/troubleshooting tickets (rather than new code), open `DOCS.md` first
 10. When converting a VORP script, follow `vorp/README.md` (conversion map + porting checklist). Never use VORP APIs in RSG scripts unless asked.
 10b. When converting a **Feather Framework** script, follow `feather/README.md` (architecture, conversion map, porting checklist). Never use Feather APIs in RSG scripts unless asked.
 11. **Every session that creates or changes a resource must create or update its `README.md` and `DOCS.md`** to match the code (see `conventions/documentation.md`).
+12. **The whole framework is GNU GPL v3 (or later).** Every session that creates or changes a resource must make sure the licence is applied (see `conventions/licensing.md`). Never overwrite a different existing licence or include incompatibly licensed code; ask first.
 
 ## Map
 | Folder | Use it for |
 |---|---|
 | `DOCS.md` | **Support AI playbook**: triage, symptom tables, error index, migration traps, per-resource troubleshooting (generated sections refresh with `tools/refresh.sh`) |
 | `server/environment.md` | What's installed on this server, item names, resources that are removed |
-| `conventions/` | Coding style, security rules, notify/locale rules |
+| `conventions/` | Coding style, security rules, notify/locale rules, licensing (`licensing.md`) |
 | `framework/` | Hand-written RSGCore, rsg-inventory and rsg-banking guides |
 | `framework/resources/` | **Generated** API reference for ~70 RSG resources: exports with params, net events, callbacks, usable items, commands, DB tables |
 | `source/` | Code-only mirror of the Rexshack-RedM repos (filled by `tools/refresh.sh`). Search it for real examples |
