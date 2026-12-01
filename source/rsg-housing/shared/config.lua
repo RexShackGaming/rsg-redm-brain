@@ -1,7 +1,7 @@
 Config = {}
 
 Config.Debug = false
-Config.AutoDatabase = true -- create/update the tables on start; set false to import installation/rsg-housing.sql manually
+Config.AutoDatabase = true -- create/update the tables on start; definitions are in server/database.lua; set false to import installation/rsg-housing.sql manually
 
 ---------------------------------
 -- rent settings

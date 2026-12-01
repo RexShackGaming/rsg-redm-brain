@@ -2,6 +2,10 @@
 
 All notable changes to rsg-housing. Format based on Keep a Changelog.
 
+## [3.3.3] - 2026-12-01
+### Changed
+- Automatic database setup no longer reads `installation/rsg-housing.sql` while running, so a missing or empty file no longer stops it. The definitions are now in `server/database.lua`; the `.sql` file is for manual installs only. No schema changes.
+
 ## [3.3.2] - 2026-11-22
 ### Changed
 - The governor payout (`Config.EnableGovernor`) now pays the job's rsg-society account (`exports['rsg-society']:AddMoney`) instead of rsg-bossmenu, which rsg-society replaces. `Config.GovernorJobs` is unchanged.

@@ -2,7 +2,7 @@ Config = {}
 
 -- Database -----------------------------------------------------------------
 -- true  = tables are created automatically on start
--- false = import install.sql manually
+-- Tables are defined in server/database.lua. false = import install.sql manually
 Config.AutoDatabase = true
 
 -- Town Hall clerk (NPC) -------------------------------------------------------

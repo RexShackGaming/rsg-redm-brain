@@ -1,3 +1,6 @@
+-- For manual installs only: import this file if you set Config.AutoDatabase = false.
+-- The resource does not read it. Keep it the same as server/database.lua.
+
 CREATE TABLE IF NOT EXISTS `townhall_locations` (
     `id` INT NOT NULL AUTO_INCREMENT,
     `label` VARCHAR(60) NOT NULL,

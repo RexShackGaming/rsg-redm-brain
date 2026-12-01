@@ -1,7 +1,7 @@
 -- rsg-society database schema.
--- The resource creates these tables automatically on start (Config.AutoDatabase = true) by running this very file.
--- Import it by hand only if you set Config.AutoDatabase = false.
--- Every statement ends with a semicolon at the end of a line; do not put semicolons inside strings.
+-- For manual installs only: import this file if you set Config.AutoDatabase = false.
+-- With Config.AutoDatabase = true the resource creates these tables itself and does not read this file.
+-- Developers: keep this schema the same as SCHEMA in server/database.lua.
 -- Money columns hold cents (whole numbers), so $12.50 is stored as 1250.
 
 CREATE TABLE IF NOT EXISTS `rsg_societies` (

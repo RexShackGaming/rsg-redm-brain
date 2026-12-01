@@ -1,8 +1,8 @@
 # rsg-townhall
 
-Version 3.2.0. rsg-townhall - Town Hall job vacancies, applications and approvals
+Version 3.2.1. rsg-townhall - Town Hall job vacancies, applications and approvals
 
-**Version 3.2.0** · Dependencies: `rsg-core` (multi-job built in), `rsg-target`, `rsg-inventory`, `oxmysql` A Town Hall employment office for RSG Framework. Players walk up to a clerk NPC, open the Town Hall from the target menu and browse **vacant whitelisted jobs**. They apply with a form, a manager or admin reviews the application, and an approval grants the job and rank (with feedback). Reject
+**Version 3.2.1** · Dependencies: `rsg-core` (multi-job built in), `rsg-target`, `rsg-inventory`, `oxmysql` A Town Hall employment office for RSG Framework. Players walk up to a clerk NPC, open the Town Hall from the target menu and browse **vacant whitelisted jobs**. They apply with a form, a manager or admin reviews the application, and an approval grants the job and rank (with feedback). Reject
 
 Source: https://github.com/Rexshack-RedM/rsg-townhall
 

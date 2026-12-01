@@ -1,5 +1,6 @@
 -- RSG MDT Database Schema
--- Created automatically on start (Config.AutoDatabase = true). Import this file manually only if you set it to false
+-- For manual installs only: import this file if you set Config.AutoDatabase = false.
+-- The resource does not read it. Keep it the same as server/database.lua.
 
 -- Criminal Records Table
 CREATE TABLE IF NOT EXISTS `mdt_records` (
@@ -192,22 +193,25 @@ CREATE TABLE IF NOT EXISTS `mdt_fines` (
     INDEX `idx_due_date` (`due_date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Default Charge Templates
-INSERT IGNORE INTO `mdt_charge_templates` (`name`, `description`, `fine`, `jailtime`, `category`) VALUES
-    ('Assault', 'Physical assault on another person', 50, 2, 'felony'),
-    ('Battery', 'Unlawful physical force against another', 75, 3, 'felony'),
-    ('Theft', 'Stealing property valued under $50', 25, 0, 'misdemeanor'),
-    ('Grand Theft', 'Stealing property valued $50 or more', 100, 6, 'felony'),
-    ('Trespassing', 'Unauthorized entry onto private property', 15, 0, 'misdemeanor'),
-    ('Public Intoxication', 'Being drunk in public', 10, 0, 'infraction'),
-    ('Disorderly Conduct', 'Disturbing the peace', 20, 0, 'misdemeanor'),
-    ('Vandalism', 'Willful destruction of property', 30, 0, 'misdemeanor'),
-    ('Fraud', 'Deception for personal gain', 150, 12, 'felony'),
-    ('Murder', 'Unlawful killing of another person', 0, 60, 'felony'),
-    ('Horse Theft', 'Stealing a horse or other mount', 200, 24, 'felony'),
-    ('Bank Robbery', 'Robbery of a banking institution', 500, 48, 'felony'),
-    ('Resisting Arrest', 'Resisting or fleeing from law enforcement', 50, 1, 'misdemeanor'),
-    ('Obstruction of Justice', 'Interfering with law enforcement duties', 40, 0, 'misdemeanor');
+-- Default Charge Templates (added only when the table is empty, so re-running never duplicates them)
+INSERT INTO `mdt_charge_templates` (`name`, `description`, `fine`, `jailtime`, `category`)
+SELECT * FROM (
+    SELECT 'Assault' AS `name`, 'Physical assault on another person' AS `description`, 50 AS `fine`, 2 AS `jailtime`, 'felony' AS `category` UNION ALL
+    SELECT 'Battery', 'Unlawful physical force against another', 75, 3, 'felony' UNION ALL
+    SELECT 'Theft', 'Stealing property valued under $50', 25, 0, 'misdemeanor' UNION ALL
+    SELECT 'Grand Theft', 'Stealing property valued $50 or more', 100, 6, 'felony' UNION ALL
+    SELECT 'Trespassing', 'Unauthorized entry onto private property', 15, 0, 'misdemeanor' UNION ALL
+    SELECT 'Public Intoxication', 'Being drunk in public', 10, 0, 'infraction' UNION ALL
+    SELECT 'Disorderly Conduct', 'Disturbing the peace', 20, 0, 'misdemeanor' UNION ALL
+    SELECT 'Vandalism', 'Willful destruction of property', 30, 0, 'misdemeanor' UNION ALL
+    SELECT 'Fraud', 'Deception for personal gain', 150, 12, 'felony' UNION ALL
+    SELECT 'Murder', 'Unlawful killing of another person', 0, 60, 'felony' UNION ALL
+    SELECT 'Horse Theft', 'Stealing a horse or other mount', 200, 24, 'felony' UNION ALL
+    SELECT 'Bank Robbery', 'Robbery of a banking institution', 500, 48, 'felony' UNION ALL
+    SELECT 'Resisting Arrest', 'Resisting or fleeing from law enforcement', 50, 1, 'misdemeanor' UNION ALL
+    SELECT 'Obstruction of Justice', 'Interfering with law enforcement duties', 40, 0, 'misdemeanor'
+) AS `defaults`
+WHERE NOT EXISTS (SELECT 1 FROM (SELECT `id` FROM `mdt_charge_templates` LIMIT 1) AS `existing`);
 
 -- Default Roles
 INSERT IGNORE INTO `mdt_roles` (`name`, `label`, `permissions`) VALUES

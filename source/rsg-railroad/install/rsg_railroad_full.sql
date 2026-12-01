@@ -1,6 +1,7 @@
 -- ============================================================
 -- rsg-railroad Full Database Installation
--- Run this ONCE on a fresh install
+-- For manual installs only (Config.AutoInstallDatabase = false).
+-- The resource does not read this file. Keep it the same as server/database.lua.
 -- ============================================================
 
 -- Train data (from v1)

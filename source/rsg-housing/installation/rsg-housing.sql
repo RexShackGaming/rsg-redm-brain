@@ -1,3 +1,6 @@
+-- For manual installs only: import this file if you set Config.AutoDatabase = false.
+-- The resource does not read it. Keep it the same as server/database.lua.
+
 CREATE TABLE IF NOT EXISTS `rsg_housing` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `region` varchar(30) NOT NULL,

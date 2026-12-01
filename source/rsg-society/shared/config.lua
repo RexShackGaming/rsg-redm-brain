@@ -1,6 +1,6 @@
 Config = {}
 
--- Build the database tables automatically on start (runs install.sql, CREATE TABLE IF NOT EXISTS).
+-- Build the database tables automatically on start (CREATE TABLE IF NOT EXISTS, see server/database.lua).
 -- Set to false and import install.sql by hand to install manually.
 Config.AutoDatabase = true
 

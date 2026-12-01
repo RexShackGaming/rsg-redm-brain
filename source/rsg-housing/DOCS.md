@@ -1,4 +1,4 @@
-# rsg-housing – Developer & Server Owner Docs
+# rsg-housing 3.3.3 – Developer & Server Owner Docs
 
 Monthly house rentals for the RSG Framework (RedM). This file documents everything: installation, configuration, the public API other scripts can use, the internal callbacks, the database, and the security model. For a player-facing overview see `README.md`; for what changed between versions see `CHANGELOG.md`.
 
@@ -49,13 +49,14 @@ There is **no ox_lib dependency**. Everything comes from rsg-core:
 |---|---|
 | `fxmanifest.lua` | Manifest and dependencies |
 | `shared/config.lua` | All settings, the house list (`Config.Houses`), door list (`Config.HouseDoors`), furniture list (`Config.DecorProps`) |
-| `server/server.lua` | Database setup, rent logic, keys, storage, doors, props, admin panel, rent check, **public API** |
+| `server/database.lua` | Table definitions, default house rows and automatic database setup |
+| `server/server.lua` | rent logic, keys, storage, doors, props, admin panel, rent check, **public API** |
 | `server/versionchecker.lua` | Prints a console notice when a newer version exists |
 | `client/client.lua` | Blips, door prompt and key animation, house menu prompt `[J]`, NUI bridge, admin panel bridge, `/myhouse`, **client API** |
 | `client/props.lua` | Furniture streaming, spawning, move / remove targets, placement with rsg-gizmo |
 | `html/` | NUI (`index.html`, `style.css`, `app.js`) |
 | `locales/*.json` | 11 languages: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru |
-| `installation/rsg-housing.sql` | Schema (the script also builds it automatically) |
+| `installation/rsg-housing.sql` | Schema and default house rows, for manual installs only |
 
 ## Installation and upgrading
 1. Put `rsg-housing` in your resources folder and `ensure rsg-housing` **after** its dependencies.
@@ -356,7 +357,7 @@ Generated from the source of **rsg-housing 3.3.0**. Names, arguments and default
 Tables: `rsg_housing`, `rsg_housekeys`, `rsg_housing_props`, `rsg_housing_retrieval`.
 
 Tables are created automatically on start while `Config.AutoDatabase = true` (default). Nothing is ever dropped or overwritten. Column changes (new columns, widening `houseid` to `varchar(20)`) only run when the column is missing or too short, so a normal restart runs no `ALTER TABLE`.
-For a manual install set `Config.AutoDatabase = false` and import `installation/rsg-housing.sql` once.
+For a manual install set `Config.AutoDatabase = false` and import `installation/rsg-housing.sql` once. Automatic setup uses the definitions in `server/database.lua` and does not read the `.sql` file; `installation/rsg-housing.sql` is for manual installs only. When changing the schema, update both.
 
 ```lua
 -- shared/config.lua

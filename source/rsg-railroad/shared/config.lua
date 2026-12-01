@@ -15,7 +15,7 @@ Config.PushToTalkControls = {
 ---------------------------------------------------------------
 Config.Debug = false
 
-Config.AutoInstallDatabase = true        -- automatically creates/verifies all required MySQL tables on resource start (from install/rsg_railroad_full.sql). Set to false if you prefer to import the .sql file yourself.
+Config.AutoInstallDatabase = true        -- automatically creates/verifies all required MySQL tables on resource start (from server/database.lua). Set to false if you prefer to import the .sql file yourself.
 
 Config.MaxTrainsPerPlayer = 5            -- max trains a single player can personally own
 Config.ServerInteractRadius = 25.0       -- server-side: how close (m) to a company station a player must be for buy/sell/manage actions

@@ -1,7 +1,7 @@
 -- RSG MDT Configuration
 Config = Config or {}
 
--- build the database tables automatically on start (set false and import sql/mdt.sql for a manual install)
+-- build the database tables automatically on start from server/database.lua (set false and import sql/mdt.sql for a manual install)
 Config.AutoDatabase = true
 
 -- ============================================

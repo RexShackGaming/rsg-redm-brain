@@ -47,7 +47,7 @@ When an export's parameters are not listed, open the source repo and read the fu
 | [rsg-guarma](rsg-guarma.md) | Boat travel between Saint Denis and Guarma for the RSG Framework | 0 | 7 |
 | [rsg-herbalist](rsg-herbalist.md) | Herbalist script for RSG Framework | 0 | 19 |
 | [rsg-hotair](rsg-hotair.md) | Hireable hot air balloons for RedM servers running the RSG-Core framework. Players hire a balloon at a doc | 0 | 7 |
-| [rsg-housing](rsg-housing.md) | Monthly house rentals for the RSG Framework (RedM). Players rent a house directly at the property, pay rent ev | 24 | 13 |
+| [rsg-housing](rsg-housing.md) | Version 3.3.3 Monthly house rentals for the RSG Framework (RedM). Players rent a house directly at the pro | 24 | 13 |
 | [rsg-hud](rsg-hud.md) | Version 3.4.1 · full technical reference in [DOCS.md](DOCS.md) Player and horse HUD for RSG-Core (RedM): h | 20 | 16 |
 | [rsg-hunting](rsg-hunting.md) | Hunting, trapper and butcher script for RSG Framework | 6 | 2 |
 | [rsg-huntingpets](rsg-huntingpets.md) | A combined RedM / RSG-Core resource that adds hunting dogs and hunting birds to your server in one package | 0 | 16 |
@@ -76,7 +76,7 @@ When an export's parameters are not listed, open the source repo and read the fu
 | [rsg-radialmenu](rsg-radialmenu.md) | Radial interaction menu for RedM using RSG Core. A fast, themed radial menu with nested submenus, job-spec | 2 | 7 |
 | [rsg-radio](rsg-radio.md) | rsg-radio - field radio (frequencies, job channels) on top of rsg-voice | 2 | 21 |
 | [rsg-railroad](rsg-railroad.md) | Advanced train management system for RedM (rsg-core). Buy railroad companies, hire drivers, manage trains, run | 0 | 35 |
-| [rsg-ranch](rsg-ranch.md) | Version 3.7.1 A complete livestock ranching system for RedM servers running the RSG Framework. Buy | 31 | 100 |
+| [rsg-ranch](rsg-ranch.md) | Version 3.7.2 A complete livestock ranching system for RedM servers running the RSG Framework. Buy | 31 | 100 |
 | [rsg-reputation](rsg-reputation.md) | Honor and regional standing (fame and infamy) for RSG Framework | 22 | 4 |
 | [rsg-robbery](rsg-robbery.md) | Player-to-player robbery system for RSG Framework | 0 | 7 |
 | [rsg-rocks](rsg-rocks.md) | Mining system for RSG Framework | 0 | 17 |

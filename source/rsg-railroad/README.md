@@ -122,7 +122,7 @@ Advanced train management system for RedM (rsg-core). Buy railroad companies, hi
 
 **Discord webhooks (optional):** paste your URLs into `server/sv_config.lua` (server-only, never sent to clients). Do not add them to `shared/config.lua`.
 
-**Database:** No manual step needed. The resource automatically creates/verifies all of its MySQL tables (from `install/rsg_railroad_full.sql`) the first time it starts, and every restart after that — it's safe to run repeatedly since it only creates tables that don't already exist. Watch your server console on first boot for:
+**Database:** No manual step needed. The resource automatically creates/verifies all of its MySQL tables (defined in `server/database.lua`) the first time it starts, and every restart after that — it's safe to run repeatedly since it only creates tables that don't already exist. Watch your server console on first boot for:
 
 ```
 [rsg-railroad] Database tables verified/created successfully (7 statements).

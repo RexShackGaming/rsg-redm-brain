@@ -1,4 +1,4 @@
-# rsg-society 3.4.0 – Documentation
+# rsg-society 3.4.1 – Documentation
 
 ## Contents
 1. Architecture 2. Data 3. Permissions 4. Payroll 5. Fines 6. Exports 7. Events 8. Commands 9. rsg-core change 10. Migration 11. Security 12. Database 13. Troubleshooting 14. Admin panel
@@ -6,7 +6,7 @@
 ## 1. Architecture
 | File | Purpose |
 |---|---|
-| `server/database.lua` | `Soc` namespace, builds tables from `install.sql` |
+| `server/database.lua` | `Soc` namespace, table definitions and automatic database setup |
 | `server/main.lua` | Access/permission resolution, bank (`Soc.Credit/Debit`), audit, load, public exports |
 | `server/members.lua` | Gang and job membership, invites, mirrors gangs into rsg-core |
 | `server/finance.lua` | Wages, gang payroll timer, fines |
@@ -85,7 +85,7 @@ On first start (`Config.Migration`): `management_funds` balances, core gangs wit
 All amounts, ranks and targets are validated on the server; distance checks on desks, hiring, fining; per-player cooldown; rank hierarchy enforced (no acting on equal/higher ranks except bosses when `AllowEqualRank`); SQL uses parameters; NUI renders user text with `textContent`. Opening the menu and loading tabs are throttled per player (`Config.ReadCooldown`), menu actions by `Config.ActionCooldown`. A callback that errors answers with a generic error instead of leaving the menu waiting. Reloading the data (`/societymigrate`) swaps the new tables in at once, so wages and menus keep working during the reload. Disbanding a gang also deletes its ledger, audit rows and fines, because the internal name can be reused by a new gang.
 
 ## 12. Database
-Created automatically from `install.sql` (`Config.AutoDatabase`). Manual: import `install.sql`.
+Created automatically on start from the definitions in `server/database.lua` (`Config.AutoDatabase`); `install.sql` is not read. Manual: set `Config.AutoDatabase = false` and import `install.sql`. When changing the schema, update both files.
 
 ## 13. Troubleshooting
 | Problem | Fix |

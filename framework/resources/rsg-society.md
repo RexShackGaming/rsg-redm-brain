@@ -1,6 +1,6 @@
 # rsg-society
 
-Version 3.4.0. Societies for the RSG Framework: members, ranks, permissions, finances, payroll, storage, fines, audit trail and an API. Replaces rsg-bossmenu and rsg-gangmenu and owns gang membership.
+Version 3.4.1. Societies for the RSG Framework: members, ranks, permissions, finances, payroll, storage, fines, audit trail and an API. Replaces rsg-bossmenu and rsg-gangmenu and owns gang membership.
 
 One resource for everything a job or gang organisation needs: members and ranks, permissions, a bank account, payroll, shared storage, fines and a full audit trail, plus an API so other scripts can plug in. It replaces **rsg-bossmenu** and **rsg-gangmenu** (it `provide`s both names) and becomes the single source of truth for gang membership. Dependencies: `rsg-core` (3.5.0+), `rsg-inventory`, `oxm
 

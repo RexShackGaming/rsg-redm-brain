@@ -16,64 +16,6 @@ local ACTIVE = "('pending', 'interview')"
 local CLAIM_FRESH = ("(a.claimed_at IS NOT NULL AND a.claimed_at > DATE_SUB(NOW(), INTERVAL %d MINUTE))"):format(math.max(1, math.floor(tonumber(Config.ClaimMinutes) or 30)))
 
 ---------------------------------------------------------------------------
--- Database (tables come from install.sql so both always match)
----------------------------------------------------------------------------
--- Columns added after the first release; added safely to existing tables.
-local MIGRATIONS = {
-    { 'townhall_postings', 'slots', 'INT NOT NULL DEFAULT 1' },
-    { 'townhall_postings', 'filled_count', 'INT NOT NULL DEFAULT 0' },
-    { 'townhall_postings', 'expires_at', 'TIMESTAMP NULL DEFAULT NULL' },
-    { 'townhall_postings', 'location_id', 'INT NOT NULL DEFAULT 0' },
-    { 'townhall_postings', 'req_items', 'TEXT NULL' },
-    { 'townhall_postings', 'req_job', "VARCHAR(50) NOT NULL DEFAULT ''" },
-    { 'townhall_postings', 'req_job_grade', 'INT NOT NULL DEFAULT 0' },
-    { 'townhall_applications', 'interview_note', 'TEXT NULL' },
-    { 'townhall_applications', 'granted', 'TINYINT(1) NOT NULL DEFAULT 1' },
-    { 'townhall_applications', 'notified', 'TINYINT(1) NOT NULL DEFAULT 1' },
-    { 'townhall_postings', 'warned', 'TINYINT(1) NOT NULL DEFAULT 0' },
-    { 'townhall_applications', 'fee', 'INT NOT NULL DEFAULT 0' },
-    { 'townhall_applications', 'refund', 'INT NOT NULL DEFAULT 0' },
-    { 'townhall_postings', 'req_extra', 'TEXT NULL' },
-    { 'townhall_postings', 'probation_days', 'INT NOT NULL DEFAULT 0' },
-    { 'townhall_applications', 'claimed_by', 'VARCHAR(50) NULL' },
-    { 'townhall_applications', 'claimed_by_name', 'VARCHAR(100) NULL' },
-    { 'townhall_applications', 'claimed_at', 'TIMESTAMP NULL DEFAULT NULL' },
-}
-
-local function ensureDatabase()
-    local sql = LoadResourceFile(GetCurrentResourceName(), 'install.sql')
-    if not sql then
-        print('^1[rsg-townhall] install.sql not found^7')
-        return false
-    end
-    for stmt in sql:gmatch('([^;]+);') do
-        if stmt:find('%S') then
-            local ok, err = pcall(MySQL.query.await, stmt)
-            if not ok then
-                print(('^1[rsg-townhall] database error: %s^7'):format(tostring(err)))
-                return false
-            end
-        end
-    end
-    for _, m in ipairs(MIGRATIONS) do
-        local ok, err = pcall(function()
-            local exists = MySQL.scalar.await(
-                'SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?',
-                { m[1], m[2] })
-            if (tonumber(exists) or 0) == 0 then
-                MySQL.query.await(('ALTER TABLE `%s` ADD COLUMN `%s` %s'):format(m[1], m[2], m[3]))
-            end
-        end)
-        if not ok then
-            print(('^1[rsg-townhall] database migration error: %s^7'):format(tostring(err)))
-            return false
-        end
-    end
-    print('^2[rsg-townhall] database tables ready^7')
-    return true
-end
-
----------------------------------------------------------------------------
 -- Helpers
 ---------------------------------------------------------------------------
 local function decode(s)
@@ -2083,7 +2025,7 @@ AddEventHandler('RSGCore:Server:PlayerLoaded', function(Player)
 end)
 
 CreateThread(function()
-    if Config.AutoDatabase and not ensureDatabase() then return end
+    if Config.AutoDatabase and not TownhallEnsureDatabase() then return end
     -- a crash mid-grant leaves granted = 3; hand those back to the login queue
     MySQL.update.await('UPDATE townhall_applications SET granted = 0 WHERE granted = 3')
     loadLocations()

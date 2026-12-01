@@ -1,8 +1,8 @@
 # rsg-mdt
 
-Version 3.1.2. Mobile Data Terminal for RSG Framework
+Version 3.1.4. Mobile Data Terminal for RSG Framework
 
-Mobile Data Terminal for RSG Framework (RedM) > Version **3.1.2** - **Criminal Records** — Search, create, and manage citizen criminal records
+Mobile Data Terminal for RSG Framework (RedM) > Version **3.1.4** - **Criminal Records** — Search, create, and manage citizen criminal records
 
 Source: https://github.com/Rexshack-RedM/rsg-mdt
 

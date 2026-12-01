@@ -1,6 +1,6 @@
 # rsg-mdt — Developer Docs
 
-> Version **3.1.2**. Role sync listens to the core events `RSGCore:Server:PlayerLoaded` and `RSGCore:Server:OnJobUpdate` with `AddEventHandler` only. Never register core server events with `RegisterNetEvent`.
+> Version **3.1.4**. Role sync listens to the core events `RSGCore:Server:PlayerLoaded` and `RSGCore:Server:OnJobUpdate` with `AddEventHandler` only. Never register core server events with `RegisterNetEvent`.
 
 ## Dependencies
 - **rsg-core** — callbacks, notify, locales (`@rsg-core/shared/locale.lua`)
@@ -65,7 +65,11 @@ Generated from the source of **rsg-mdt 3.1.0**. Names, arguments and defaults be
 Tables: `mdt_records`, `mdt_warrants`, `mdt_bolos`, `mdt_reports`, `mdt_report_comments`, `mdt_citizen_profiles`, `mdt_staff`, `mdt_roles`, `mdt_audit_logs`, `mdt_charge_templates`, `mdt_issued_charges`, `mdt_charge_attachments`, `mdt_fines`.
 
 Tables are created automatically on start while `Config.AutoDatabase = true` (default). Nothing is ever dropped or overwritten.
-For a manual install set `Config.AutoDatabase = false` and import `sql/mdt.sql` once.
+For a manual install set `Config.AutoDatabase = false` and import `sql/mdt.sql` once. Automatic setup uses the definitions in `server/database.lua` and does not read the `.sql` file; `sql/mdt.sql` is for manual installs only. When changing the schema, update both.
+
+**Default charges** are added only when `mdt_charge_templates` is empty. Deleting some of them is permanent; if you delete every template, the defaults return on the next start.
+
+**Duplicate charges from 3.1.3 and earlier:** update to 3.1.4 first. Then, if you want to remove the copies, back up the database, stop rsg-mdt and run `sql/cleanup_duplicate_charges.sql` once. It keeps the oldest of each identical copy, moves issued charges to it, and leaves charges created in the MDT alone.
 
 ```lua
 -- shared/config.lua

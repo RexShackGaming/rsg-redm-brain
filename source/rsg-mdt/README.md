@@ -2,7 +2,7 @@
 
 Mobile Data Terminal for RSG Framework (RedM)
 
-> Version **3.1.2**
+> Version **3.1.4**
 
 ## Features
 
@@ -29,7 +29,9 @@ Mobile Data Terminal for RSG Framework (RedM)
 ## Installation
 
 1. Download the resource and place it in your `resources/[rsg]/` directory
-2. Import `sql/mdt.sql` into your database
+2. Database tables are created automatically on first start. For a manual install set `Config.AutoDatabase = false` and import `sql/mdt.sql`
+
+> Upgrading from 3.1.3 or earlier? You may have duplicate default charges. See the database notes in [DOCS.md](DOCS.md) for the optional cleanup.
 3. Add the following to `server.cfg`:
 ```
 ensure oxmysql
@@ -71,11 +73,6 @@ setr rsg:locale en
 Available: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `pt`, `it`, `ru`, `tr`
 
 Edit JSON files in `locales/` to customize strings.
-
-## Database
-
-Run `sql/mdt.sql` for all required tables:
-`mdt_records`, `mdt_warrants`, `mdt_bolos`, `mdt_reports`, `mdt_report_comments`, `mdt_citizen_profiles`, `mdt_staff`, `mdt_roles`, `mdt_audit_logs`, `mdt_charge_templates`, `mdt_issued_charges`, `mdt_charge_attachments`, `mdt_fines`
 
 ## rsg-economy integration
 

@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.4.1
+- Fix: automatic database setup no longer reads `install.sql`, so a missing or empty file no longer stops the tables being built (`install.sql is missing, cannot build the database`). The table definitions are now in `server/database.lua`; `install.sql` is for manual installs only. The schema is unchanged.
+
 ## 3.4.0
 - New: `RemoveJobSociety(name)` server export. Removes a job society and returns its balance (dollars) so the calling resource can pay it out. Refuses gangs and societies named in `Config.Jobs` / `Config.Locations`. Used by rsg-stores 3.2.0 to clean up when a player-owned store closes.
 - The admin panel's *Remove society* action now shares the same code (`Soc.DeleteJobSociety`); behaviour is unchanged.

@@ -1,5 +1,7 @@
 # rsg-housing
 
+**Version 3.3.3**
+
 Monthly house rentals for the RSG Framework (RedM). Players rent a house directly at the property, pay rent every calendar month and are evicted if they don't pay. Everything is managed from an NUI panel at the house.
 
 ## Features

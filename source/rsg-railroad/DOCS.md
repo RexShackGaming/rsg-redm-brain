@@ -1,6 +1,6 @@
 # rsg-railroad — Developer Docs
 
-Technical reference for server owners and developers. For a feature overview and install steps see [README.md](README.md). Version **3.3.0**.
+Technical reference for server owners and developers. For a feature overview and install steps see [README.md](README.md). Version **3.3.1**.
 
 ## Contents
 1. [Dependencies](#dependencies)
@@ -40,7 +40,8 @@ Optional: `rsg-telegram` (owner notices) and `rsg-weather` (weather speed caps).
 | `fxmanifest.lua` | Load order. `server/sv_config.lua` loads before `server/db.lua` |
 | `shared/config.lua` | All gameplay configuration (sent to clients: no secrets) |
 | `server/sv_config.lua` | Server-only config: Discord webhook URLs and options |
-| `server/db.lua` | `DB.*` queries, `RegisterCallback`, automatic table install (`DB.EnsureTables`) |
+| `server/db.lua` | `DB.*` queries, `RegisterCallback` |
+| `server/database.lua` | Table definitions and automatic table install (`DB.EnsureTables`) |
 | `server/webhook.lua` | `Webhook.Send` / `Webhook.SendFields` |
 | `server/telegram.lua` | `SendOwnerTelegram`, `CheckLowSupply` (rsg-telegram notices) |
 | `server/storage.lua` | Per-deployment train stash (`TrainStorage.OnSpawn / OnPutAway`) |
@@ -65,7 +66,7 @@ Optional: `rsg-telegram` (owner notices) and `rsg-weather` (weather speed caps).
 | `client/train_robbery.lua` | Outlaws, engine pressure, ambient robberies |
 | `html/index.html`, `script.js`, `style.css` | NUI (station panel, train HUD, pressure HUD, dialogs) |
 | `locales/*.json` | `en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru` (identical keys) |
-| `install/rsg_railroad_full.sql` | All tables (`CREATE TABLE IF NOT EXISTS`); used by auto-install and manual import |
+| `install/rsg_railroad_full.sql` | All tables (`CREATE TABLE IF NOT EXISTS`); manual installs only, keep the same as `server/database.lua` |
 | `install/shared_items.lua` | Item snippets to paste into your shared items |
 | `install/images/` | Item icons |
 
@@ -150,7 +151,7 @@ Config.Webhooks = {
 ```
 
 ## Database schema
-All tables are in `install/rsg_railroad_full.sql`.
+All tables are defined in `server/database.lua`. Automatic setup uses the definitions in `server/database.lua` and does not read the `.sql` file; `install/rsg_railroad_full.sql` is for manual installs only. When changing the schema, update both.
 
 | Table | Purpose | Key columns |
 |---|---|---|
@@ -194,7 +195,7 @@ Trains: `InsertTrain, GetOwnedTrains, GetTrainById, GetCompanyTrains, CountTrain
 Upgrades: `GetCompanyUpgrades, GetCompanyTrainUpgrade, UpsertCompanyUpgrade, DeleteUpgradesByCompany`.
 Supplies: `GetCompanySupplies, GetSupplyItem, AddSupplyItem, TakeSupplyItem` (atomic), `DeleteSuppliesByCompany`.
 Rewards: `HasClaimedReward, ClaimReward` (atomic, `INSERT IGNORE`).
-Setup: `EnsureTables`.
+Setup: `EnsureTables` (server/database.lua).
 
 ## Events (client to server)
 Every handler resolves `source`, re-checks the player and validates all arguments. Arguments are untrusted.
@@ -428,11 +429,11 @@ Generated from the source of **rsg-railroad 3.3.0**. Names, arguments and defaul
 
 Tables: `railroad_trains`, `railroad_companies`, `railroad_rewards`, `railroad_companies_owned`, `railroad_employees`, `railroad_company_upgrades`, `railroad_company_supplies`.
 
-For a manual install set `Config.AutoDatabase = false` and import `install/rsg_railroad_full.sql` once.
+For a manual install set `Config.AutoInstallDatabase = false` and import `install/rsg_railroad_full.sql` once.
 
 ```lua
 -- shared/config.lua
-Config.AutoDatabase = true -- false = import the SQL file yourself
+Config.AutoInstallDatabase = true -- false = import the SQL file yourself
 ```
 
 ### Configuration
@@ -442,7 +443,7 @@ Config.AutoDatabase = true -- false = import the SQL file yourself
 | `Config.AllowPushToTalkWhileOpen` | `true` | While the NUI is open, block game controls but allow push-to-talk. |
 | `Config.PushToTalkControls` | `table` |  |
 | `Config.Debug` | `false` |  |
-| `Config.AutoInstallDatabase` | `true` | automatically creates/verifies all required MySQL tables on resource start (from install/rsg_railroad_full.sql |
+| `Config.AutoInstallDatabase` | `true` | automatically creates/verifies all required MySQL tables on resource start (from server/database.lua |
 | `Config.MaxTrainsPerPlayer` | `5` | max trains a single player can personally own |
 | `Config.ServerInteractRadius` | `25.0` | server-side: how close (m) to a company station a player must be for buy/sell/manage actions |
 | `Config.TrainDespawnDist` | `250` | despawn if player is far from their train |

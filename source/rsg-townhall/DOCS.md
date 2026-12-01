@@ -1,4 +1,4 @@
-# rsg-townhall 3.2.0 – Documentation
+# rsg-townhall 3.2.1 – Documentation
 
 ## Contents
 1. [Overview](#overview)
@@ -29,14 +29,15 @@ Clerk NPC (rsg-target) -> NUI -> rsg-core callbacks -> oxmysql. Jobs come from r
 |---|---|
 | `fxmanifest.lua` | Metadata, version, dependencies |
 | `shared/config.lua` | All settings |
-| `server/server.lua` | Database build, locations, permissions, callbacks, approval/probation/invite logic, exports |
+| `server/database.lua` | Table definitions, column upgrades and automatic database setup |
+| `server/server.lua` | locations, permissions, callbacks, approval/probation/invite logic, exports |
 | `server/sv_config.lua` | Server-only settings (`SvConfig.Webhook`, `SvConfig.Username`) |
 | `server/versionchecker.lua` | GitHub version check |
 | `client/client.lua` | Clerk NPCs, rsg-target option, NUI focus, `rpc` bridge, `UI_KEYS` (the only strings sent to the NUI) |
 | `html/` | `index.html`, `style.css`, `script.js` (house style, built with `textContent`, no native dropdowns) |
 | `locales/*.json` | 11 languages, identical keys |
 | `exports/` | CSV statistics are written here |
-| `install.sql` | Same schema as the auto-build |
+| `install.sql` | Same tables, for manual installs only |
 
 ## Data model
 - **Posting**: `job`, `grade`, `title`, `description`, `requirements`, custom `questions` (JSON array of strings), `slots`, `filled_count`, `expires_at`, `location_id` (0 = all clerks), prerequisites (`req_items` JSON, `req_job`, `req_job_grade`, `req_extra` JSON `{ skill = { key, level }, honor = n, standing = { region, min } }`), `probation_days`, `status` = `open` / `filled` / `closed` / `expired`.
@@ -266,7 +267,7 @@ local open = exports['rsg-townhall']:GetOpenVacancyCount('doctor')
 Society permission: in rsg-society open the job's Ranks tab and tick `townhall_post` for the ranks that may post and review (bosses always can).
 
 ## Database schema
-Tables: `townhall_locations`, `townhall_managers`, `townhall_postings`, `townhall_applications`, `townhall_resignations`, `townhall_messages`, `townhall_templates`, `townhall_blacklist`, `townhall_probation`, `townhall_invites`. With `Config.AutoDatabase = true` they are created on start (`CREATE TABLE IF NOT EXISTS`) and missing columns on existing tables are added after an `INFORMATION_SCHEMA` check; nothing is dropped. For a manual install set it to `false` and import `install.sql`.
+Tables: `townhall_locations`, `townhall_managers`, `townhall_postings`, `townhall_applications`, `townhall_resignations`, `townhall_messages`, `townhall_templates`, `townhall_blacklist`, `townhall_probation`, `townhall_invites`. With `Config.AutoDatabase = true` they are created on start (`CREATE TABLE IF NOT EXISTS`) and missing columns on existing tables are added after an `INFORMATION_SCHEMA` check; nothing is dropped. For a manual install set it to `false` and import `install.sql`. Automatic setup uses the definitions in `server/database.lua` and does not read the `.sql` file; `install.sql` is for manual installs only. When changing the schema, update both.
 
 ## Security model
 - Every callback loads the player, checks the clerk distance on the server, validates type, length and range of every field and re-checks scope/ownership.
