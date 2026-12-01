@@ -1,0 +1,7 @@
+{
+  "ui_title": "Magasin général",
+  "target_label": "Parcourir",
+  "inventory_full": "Votre inventaire est plein",
+  "not_enough_money": "Vous n'avez pas assez d'argent",
+  "bought_success": "Vous avez acheté %s pour $%s"
+}

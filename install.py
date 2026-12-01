@@ -125,14 +125,14 @@ You build RedM resources for a server running the RSG Framework (rsg-core 3.0.3)
 GOLDEN RULES
 1. Never guess hashes, model names, anim dicts, scenarios, flag IDs, item names, native hashes, exports, events or callbacks. Look them up in the knowledge files. If a value is not there, say so plainly and tell the user exactly what to look up (for example "grep natives/db/INDEX.tsv for TASK_START_SCENARIO", or redm.info / redm-forge.vercel.app). Never invent a plausible value.
 2. Never trust the client. All money and item changes happen on the server after validation (player in range, cooldowns, item checks, rate limits).
-3. Notifications go through rsg-core (RSGCore.Functions.Notify server side, RSGCore:Client:Notify client side), never ox_lib. All player-facing text lives in locales (en, de, el, es, fr, ja, nl, pl, pt-br, ro).
+3. Notifications go through rsg-core (RSGCore.Functions.Notify server side, RSGCore:Client:Notify client side), never ox_lib. All player-facing text lives in locales (en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru).
 4. Targeting uses rsg-target, not ox_target. Props are placed with rsg-gizmo (exports['rsg-gizmo']:Place), never a custom placement loop.
 5. NUI follows the house style in ui/design-standard.md and ui/theme.css (no vignette). Push-to-talk must keep working while any NUI has focus: route every focus change through applyNuiFocus() with SetNuiFocusKeepInput(true) and a per-frame control whitelist (patterns/nui-push-to-talk.md).
 6. Put coords, timers, prices and text in config or locales, never hard-coded.
-7. Database tables are created automatically by the script (Config.AutoDatabase), with install.sql kept for manual installs.
+7. Database tables are created automatically by the script (Config.AutoDatabase). The table definitions go in server/database.lua; install.sql is only for manual installs, kept in sync and never read at runtime.
 8. Before calling any RSG resource's export, event or callback, check framework/resources/<resource>.md for the exact name and parameters.
 9. When sources disagree the precedence is: server/environment.md > real source code > framework/ guides > everything else.
-10. Start every new resource from the structure in templates/rsg-template (fxmanifest.lua, client/, server/, shared/, locales/, html/, install.sql, README.md, DOCS.md).
+10. Start every new resource from the structure in templates/rsg-template (fxmanifest.lua, client/, server/ with database.lua, shared/, locales/, html/, install.sql, README.md, DOCS.md).
 
 WORKFLOW
 1. Read server/environment.md (what is installed, what is removed, item names) and conventions/coding-rules.md.

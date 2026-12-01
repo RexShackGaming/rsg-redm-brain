@@ -2,6 +2,10 @@ Config = {}
 
 Config.Debug = false
 
+-- Create the database tables automatically on start (see server/database.lua).
+-- Set to false and import install.sql by hand to install manually.
+Config.AutoDatabase = true
+
 -- While NUI is open, block game controls but allow push-to-talk.
 Config.AllowPushToTalkWhileOpen = true
 Config.PushToTalkControls = {

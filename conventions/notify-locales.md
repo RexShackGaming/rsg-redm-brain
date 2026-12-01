@@ -35,4 +35,8 @@ Converting from ox_lib: replace `'@ox_lib/init.lua'` with `'@rsg-core/shared/loc
 ```
 Rules: every player-facing string (notify, progress bar, prompt text, target label, menu, NUI) goes in a locale. Debug output doesn't. Keys are snake_case and consistent across the whole resource.
 
+## Required languages (11)
+Every resource ships all 11 locale files: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru` (`locales/ru.json` etc.). `en.json` is the master. Every other file has exactly the same keys, fully translated (no English left in), with `%s` / `%d` placeholders in the same order. When adding or renaming a key, update all 11 files, and list all 11 in README.md and DOCS.md.
+Russian terms: "ранг" for grade/rank, "ячейка" for lockbox/slot, "наличные" for cash, "ID гражданина" for citizen ID, "метка" for blip.
+
 > Note: an older version of the audit skill used `locales/*.lua` with `return {}`. Use JSON, which is what rsg-core uses.

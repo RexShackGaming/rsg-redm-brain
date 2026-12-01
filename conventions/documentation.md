@@ -5,11 +5,11 @@ Every session that creates or changes a resource must create `README.md` and `DO
 ## README.md (for everyone)
 1. Title, one-line description, version, dependencies, link to `DOCS.md`
 2. Features
-3. Installation: start order in `server.cfg`, items/images to add, database (tables created automatically; set `Config.AutoDatabase = false` and import `install.sql` to install manually)
+3. Installation: start order in `server.cfg`, items/images to add, database (tables created automatically by `server/database.lua`; set `Config.AutoDatabase = false` and import `install.sql` to install manually)
 4. Configuration table: option, default, description
 5. How to use: controls, player flow, commands with permissions
 6. Short developer examples
-7. Locales: en, de, el, es, fr, ja, nl, pl, pt-br, ro
+7. Locales: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru
 8. Footer: `Support: https://rexshack.tebex.store`
 
 ## DOCS.md (for server owners and developers)

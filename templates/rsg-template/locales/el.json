@@ -1,0 +1,7 @@
+{
+  "ui_title": "Παντοπωλείο",
+  "target_label": "Περιήγηση",
+  "inventory_full": "Το απόθεμά σου είναι γεμάτο",
+  "not_enough_money": "Δεν έχεις αρκετά χρήματα",
+  "bought_success": "Αγόρασες %s για $%s"
+}

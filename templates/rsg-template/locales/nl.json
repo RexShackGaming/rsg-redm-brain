@@ -1,0 +1,7 @@
+{
+  "ui_title": "Algemene winkel",
+  "target_label": "Bekijken",
+  "inventory_full": "Je inventaris is vol",
+  "not_enough_money": "Je hebt niet genoeg geld",
+  "bought_success": "Je hebt %s gekocht voor $%s"
+}

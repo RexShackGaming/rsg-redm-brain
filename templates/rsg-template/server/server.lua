@@ -2,6 +2,11 @@ local RSGCore = exports['rsg-core']:GetCoreObject()
 
 local cooldowns = {}
 
+MySQL.ready(function()
+    if Config.AutoDatabase and not EnsureDatabase() then return end
+    -- load saved data here, after the tables exist
+end)
+
 local function near(src)
     return #(GetEntityCoords(GetPlayerPed(src)) - Config.ShopCoords) <= Config.InteractDistance
 end

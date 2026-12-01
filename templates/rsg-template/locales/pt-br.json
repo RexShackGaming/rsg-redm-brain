@@ -1,0 +1,7 @@
+{
+  "ui_title": "Armazém",
+  "target_label": "Ver produtos",
+  "inventory_full": "Seu inventário está cheio",
+  "not_enough_money": "Você não tem dinheiro suficiente",
+  "bought_success": "Você comprou %s por $%s"
+}

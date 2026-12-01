@@ -1,0 +1,7 @@
+{
+  "ui_title": "雑貨店",
+  "target_label": "商品を見る",
+  "inventory_full": "持ち物がいっぱいです",
+  "not_enough_money": "お金が足りません",
+  "bought_success": "%sを$%sで購入しました"
+}

@@ -9,7 +9,7 @@ version '1.0.0'
 
 shared_scripts { '@rsg-core/shared/locale.lua', 'shared/config.lua' }
 client_scripts { 'client/client.lua' }
-server_scripts { '@oxmysql/lib/MySQL.lua', 'server/server.lua' }
+server_scripts { '@oxmysql/lib/MySQL.lua', 'server/database.lua', 'server/server.lua' }
 
 ui_page 'html/index.html'
 files { 'locales/*.json', 'html/index.html', 'html/style.css', 'html/script.js' }

@@ -1,0 +1,7 @@
+{
+  "ui_title": "Magazin general",
+  "target_label": "Răsfoiește",
+  "inventory_full": "Inventarul tău este plin",
+  "not_enough_money": "Nu ai destui bani",
+  "bought_success": "Ai cumpărat %s cu $%s"
+}

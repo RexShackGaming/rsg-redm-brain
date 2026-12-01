@@ -20,8 +20,9 @@ Guide for server owners and developers. For features and installation see [READM
 |---|---|
 | `shared/config.lua` | Configuration |
 | `client/client.lua` | Client logic |
-| `server/server.lua` | Server logic, validation, database |
-| `locales/*.json` | Translations (10 languages) |
+| `server/database.lua` | Table definitions and automatic database setup |
+| `server/server.lua` | Server logic, validation |
+| `locales/*.json` | Translations (11 languages: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru) |
 
 <!-- Fill in every section from the actual code. See conventions/documentation.md in the brain. -->
 

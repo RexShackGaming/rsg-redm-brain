@@ -1,0 +1,7 @@
+{
+  "ui_title": "Sklep wielobranżowy",
+  "target_label": "Przeglądaj",
+  "inventory_full": "Twój ekwipunek jest pełny",
+  "not_enough_money": "Nie masz wystarczająco pieniędzy",
+  "bought_success": "Kupiono %s za $%s"
+}

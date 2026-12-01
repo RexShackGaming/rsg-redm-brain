@@ -1,0 +1,7 @@
+{
+  "ui_title": "Gemischtwarenladen",
+  "target_label": "Stöbern",
+  "inventory_full": "Dein Inventar ist voll",
+  "not_enough_money": "Du hast nicht genug Geld",
+  "bought_success": "Du hast %s für $%s gekauft"
+}
