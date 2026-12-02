@@ -1,3 +1,7 @@
+-- Copyright (C) 2026 RexShackGaming
+-- SPDX-License-Identifier: GPL-3.0-or-later
+-- Free software under the GNU GPL v3 or later, WITHOUT ANY WARRANTY. See LICENSE.
+
 -- rsg-lumberjack - Server
 -- Ground logs, wood piles, wagon loads and carry state are in-memory only and
 -- reset on resource restart. Planted trees persist in `rsg_lumberjack_trees`.
@@ -128,28 +132,7 @@ CreateThread(function()
         Player(tonumber(id)).state:set('lumberjackCarrying', nil, true)
     end
 
-    if Config.AutoDatabase ~= false then
-        MySQL.query.await([[
-            CREATE TABLE IF NOT EXISTS `rsg_lumberjack_trees` (
-                `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-                `identifier` VARCHAR(64) NOT NULL,
-                `owner_citizenid` VARCHAR(50) NOT NULL,
-                `x` DOUBLE NOT NULL,
-                `y` DOUBLE NOT NULL,
-                `z` DOUBLE NOT NULL,
-                `heading` FLOAT NOT NULL DEFAULT 0,
-                `model` VARCHAR(64) NOT NULL DEFAULT 'p_tree_birch_01_sapling',
-                `stage` TINYINT UNSIGNED NOT NULL DEFAULT 1,
-                `state` ENUM('planted','growing','ready','chopped') NOT NULL DEFAULT 'planted',
-                `watered` TINYINT(1) NOT NULL DEFAULT 0,
-                `fertilized` TINYINT(1) NOT NULL DEFAULT 0,
-                `planted_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-                `next_stage_at` DATETIME NULL,
-                PRIMARY KEY (`id`),
-                INDEX `idx_owner` (`owner_citizenid`)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-        ]])
-    end
+    if Config.AutoDatabase ~= false and not RSGLumberjack.ensureDatabase() then return end
 
     -- UNIX_TIMESTAMP avoids oxmysql's DATETIME -> millisecond conversion, which
     -- previously broke growth for every tree after a restart.
@@ -215,7 +198,7 @@ end)
 
 -- ============================================================================
 -- SECURE CHOP ACTION (wild tree / ground log / planted tree)
--- The client requests authorisation, runs the progress bar, then reports
+-- The client requests authorisation, runs the timed action, then reports
 -- completion. The server validates axe, cooldown, carry state, proximity and
 -- elapsed time before granting anything.
 -- ============================================================================
@@ -290,7 +273,7 @@ RegisterNetEvent('rsg-lumberjack:server:completeChop', function(kind, targetId)
     end
 
     -- Re-validate: the target may have been taken, or the player walked away /
-    -- picked up another log while the progress bar was running.
+    -- picked up another log while the timed action was running.
     local err = ValidateChopTarget(src, kind, targetId)
     if err then return NotifyError(src, err) end
 
@@ -431,7 +414,8 @@ RegisterNetEvent('rsg-lumberjack:server:plantTree', function(pos, heading)
     if not IsPlayerNear(src, pos.x, pos.y, pos.z, Config.Chopping.RaycastDistance + 2.5) then
         return NotifyError(src, 'invalid_location')
     end
-    heading = tonumber(heading) or 0.0
+    heading = tonumber(heading)
+    if not IsFiniteNumber(heading) then heading = 0.0 end
 
     local citizenid = Player.PlayerData.citizenid
     local plantPos = vector3(pos.x, pos.y, pos.z)

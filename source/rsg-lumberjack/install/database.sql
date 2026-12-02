@@ -2,7 +2,7 @@
 -- RSG-LUMBER - DATABASE SCHEMA
 -- =====================================================
 -- This table is created automatically on resource start
--- (server/main.lua). This file is provided for reference /
+-- (server/database.lua). This file is provided for reference /
 -- manual installation only.
 -- =====================================================
 

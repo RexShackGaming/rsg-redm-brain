@@ -1,6 +1,6 @@
 # rsg-lumberjack — Developer Docs
 
-Version 3.3.0. No ox_lib dependency — uses rsg-core and rsg-target only.
+Version 3.3.3. No ox_lib dependency — uses rsg-core and rsg-target only.
 
 ## Dependencies
 `rsg-core`, `rsg-target`, `rsg-inventory`, `oxmysql`.
@@ -11,7 +11,6 @@ Version 3.3.0. No ox_lib dependency — uses rsg-core and rsg-target only.
 | Locales | `@rsg-core/shared/locale.lua` + `locale('key', ...)` (language from `setr rsg:locale <lang>`) |
 | Client notify | `RSGCore.Functions.Notify({ title, description, type, duration })` |
 | Server notify | `TriggerClientEvent('RSGCore:Client:Notify', src, data)` |
-| Progress bars | `RSGCore.Functions.ProgressBar({ duration, label, canCancel, disable, anim, prop })` |
 | Anim loading | `RSGCore.Functions.RequestAnimDict` / `RequestAnimSet` |
 | Text UI (sell zone) | `exports['rsg-core']:DrawText(text, 'left')` / `HideText()` |
 | Targeting | `exports['rsg-target']:addModel / addLocalEntity / removeLocalEntity` |
@@ -42,6 +41,8 @@ Version 3.3.0. No ox_lib dependency — uses rsg-core and rsg-target only.
 See `shared/config.lua`: `Chopping`, `Planting`, `Items`, `Models`, `Carry`, `Wagon`, `WagonSellLocations`, `Trees`.
 
 ## Changelog
+- **3.3.3** — Audit pass: database schema moved to `server/database.lua`, chop callback now has a timeout, wagon/blip/target cleanup on stop, GPL headers and licence entries added, unused locale keys removed.
+- **3.3.2** — Removed the rsg-core progress bar; chop/plant/water actions are now timed animations without a UI bar.
 - **3.3.0** — Optional rsg-skills integration (`Config.Skills`): lumberjack XP and `extra_yield` perk on wood pickup.
 - **3.2.0** — Migrated off ox_lib to rsg-core (locale, notify, progress bar, anim loading, text UI); ox_target → rsg-target. Progress `disable.car` → `disable.mount`.
 
@@ -53,7 +54,7 @@ See `shared/config.lua`: `Chopping`, `Planting`, `Items`, `Models`, `Carry`, `Wa
 
 ## Technical reference
 
-Generated from the source of **rsg-lumberjack 3.3.0**. Names, arguments and defaults below are read straight from the code.
+Generated from the source of **rsg-lumberjack 3.3.3**. Names, arguments and defaults below are read straight from the code.
 
 ### Dependencies
 
@@ -194,3 +195,6 @@ TriggerClientEvent('RSGCore:Client:OnPlayerLoaded', source)
 Language files in `locales/`: `de`, `el`, `en`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. Set the language with `setr rsg:locale "en"`.
 
 <!-- END AUTO-REFERENCE -->
+## License
+
+GNU General Public License v3.0 or later (GPL-3.0-or-later). See [LICENSE](LICENSE).

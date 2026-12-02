@@ -4,7 +4,8 @@ game 'rdr3'
 
 name 'rsg-lumberjack'
 description 'Lumberjack gameplay: grow, chop, carry, and sell wagon loads of logs'
-version '3.3.1'
+version '3.3.3'
+license 'GPL-3.0-or-later'
 
 shared_scripts {
     '@rsg-core/shared/locale.lua',
@@ -13,6 +14,7 @@ shared_scripts {
 
 server_scripts {
     '@oxmysql/lib/MySQL.lua',
+    'server/database.lua',
     'server/main.lua',
     'server/versionchecker.lua'
 }

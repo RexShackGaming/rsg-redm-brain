@@ -58,7 +58,7 @@ Everything lives in `shared/config.lua`:
 - `Config.Trees` - wild tree models that can be chopped.
 
 ## Localisation
-All player-facing text (notifications, progress bars, target labels, prompts and
+All player-facing text (notifications, target labels, prompts and
 blip names) lives in `locales/*.json`, loaded by rsg-core (`setr rsg:locale <lang>`). Included languages:
 `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`.
 
@@ -72,7 +72,7 @@ A sell point's blip name can be overridden per location with `blip.label`.
 
 ## Security
 - All rewards (logs, wood, cash) are granted server-side only.
-- Chopping uses a request -> progress -> complete handshake with server-side
+- Chopping uses a request -> timed action -> complete handshake with server-side
   checks for axe ownership, cooldown, carry state, proximity and elapsed time,
   re-validated on completion.
 - Drop positions, sell wagons and sell prices are resolved from the server-side
@@ -92,6 +92,10 @@ A sell point's blip name can be overridden per location with `blip.label`.
 
 ## Credits
 Mack
+
+## License
+
+GNU General Public License v3.0 or later (GPL-3.0-or-later). See [LICENSE](LICENSE).
 
 ## rsg-skills integration
 

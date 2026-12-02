@@ -1,3 +1,7 @@
+-- Copyright (C) 2026 RexShackGaming
+-- SPDX-License-Identifier: GPL-3.0-or-later
+-- Free software under the GNU GPL v3 or later, WITHOUT ANY WARRANTY. See LICENSE.
+
 -- rsg-lumberjack - Client
 
 local RSGCore = exports['rsg-core']:GetCoreObject()
@@ -90,18 +94,55 @@ local function SetBusy(busy)
     LocalPlayer.state:set('inv_busy', busy, true)
 end
 
--- Plays a scenario under an rsg-core progress bar. Returns true if completed.
-local function RunScenarioProgress(scenario, duration, label)
+-- Runs a timed action (no UI bar): optional anim + attached prop, controls disabled
+-- for the duration. Returns true if completed, false if the player died or the
+-- resource stopped mid-action.
+local function RunTimedAction(duration, opts)
+    opts = opts or {}
+    local ped = PlayerPedId()
+    local propEntity
+
+    if opts.anim then
+        RequestAnimDict(opts.anim.dict)
+        local t = GetGameTimer() + 5000
+        while not HasAnimDictLoaded(opts.anim.dict) and GetGameTimer() < t do Wait(10) end
+        TaskPlayAnim(ped, opts.anim.dict, opts.anim.clip, 8.0, -8.0, -1, opts.anim.flag or 1, 0, false, false, false)
+    end
+
+    if opts.prop then
+        RequestModel(opts.prop.model)
+        local t = GetGameTimer() + 5000
+        while not HasModelLoaded(opts.prop.model) and GetGameTimer() < t do Wait(10) end
+        local c = GetEntityCoords(ped)
+        propEntity = CreateObject(opts.prop.model, c.x, c.y, c.z, true, true, false)
+        AttachEntityToEntity(propEntity, ped, GetPedBoneIndex(ped, opts.prop.bone), opts.prop.pos.x, opts.prop.pos.y, opts.prop.pos.z, opts.prop.rot.x, opts.prop.rot.y, opts.prop.rot.z, true, true, false, true, 1, true)
+        SetModelAsNoLongerNeeded(opts.prop.model)
+    end
+
+    local completed = true
+    local endTime = GetGameTimer() + duration
+    while GetGameTimer() < endTime do
+        Wait(0)
+        DisableControlAction(0, `INPUT_MOVE_UD`, true)
+        DisableControlAction(0, `INPUT_MOVE_LR`, true)
+        DisableControlAction(0, `INPUT_JUMP`, true)
+        DisableControlAction(0, `INPUT_ATTACK`, true)
+        DisableControlAction(0, `INPUT_AIM`, true)
+        DisableControlAction(0, `INPUT_MOUNT`, true)
+        if IsEntityDead(ped) then completed = false break end
+    end
+
+    if opts.anim then StopAnimTask(ped, opts.anim.dict, opts.anim.clip, 1.0) end
+    if propEntity and DoesEntityExist(propEntity) then DeleteEntity(propEntity) end
+    return completed
+end
+
+-- Plays a scenario for the given duration (no UI bar). Returns true if completed.
+local function RunScenario(scenario, duration)
     local ped = PlayerPedId()
     SetBusy(true)
     TaskStartScenarioInPlace(ped, scenario, 0, true)
-    local ok = RSGCore.Functions.ProgressBar({
-        duration = duration,
-        label = label,
-        useWhileDead = false,
-        canCancel = true,
-        disable = { move = true, mount = true, combat = true },
-    })
+    local ok = RunTimedAction(duration)
     ClearPedTasks(ped)
     SetCurrentPedWeapon(ped, `WEAPON_UNARMED`, true)
     SetBusy(false)
@@ -154,6 +195,7 @@ local function StartCarryLoop(ped)
 
     CreateThread(function()
         while State.carryingLog do
+            ped = PlayerPedId()
             if not IsEntityPlayingAnim(ped, dict, clip, 3) then
                 TaskPlayAnim(ped, dict, clip, 2.0, 2.0, -1, flag, 0, false, false, false)
             end
@@ -236,9 +278,7 @@ local function RunChopFlow(kind, targetId)
     if not CanStartAction() then return end
     State.busy = true -- block double-clicks while the callback is in flight
 
-    local result
-    RSGCore.Functions.TriggerCallback('rsg-lumberjack:server:requestChop', function(res) result = res or { ok = false } end, kind, targetId)
-    while not result do Wait(0) end
+    local result = RSGCore.Functions.AwaitCallback('rsg-lumberjack:server:requestChop', 5000, kind, targetId) or { ok = false }
 
     if not result.ok then
         State.busy = false
@@ -249,12 +289,7 @@ local function RunChopFlow(kind, targetId)
     SetBusy(true)
     SetCurrentPedWeapon(PlayerPedId(), `WEAPON_UNARMED`, true) -- avoid a held weapon clipping with the axe prop
     local isLog = kind == 'groundlog'
-    local success = RSGCore.Functions.ProgressBar({
-        duration = result.duration,
-        label = isLog and locale('chop_log_label') or locale('chop_tree_label'),
-        useWhileDead = false,
-        canCancel = true,
-        disable = { move = true, mount = true, combat = true },
+    local success = RunTimedAction(result.duration, {
         anim = isLog and {
             dict = 'amb_work@prop_human_wood_chop@pre_chop@male_a@trans',
             clip = 'prechop_trans_postchop_07_08_a',
@@ -281,6 +316,8 @@ local function RunChopFlow(kind, targetId)
     end
 end
 
+local WildTreeModels = {}
+
 -- Wild trees
 CreateThread(function()
     local plantedModels = {}
@@ -293,6 +330,7 @@ CreateThread(function()
         if not plantedModels[model] then wildTrees[#wildTrees + 1] = model end
     end
     if #wildTrees == 0 then return end
+    WildTreeModels = wildTrees
 
     exports['rsg-target']:addModel(wildTrees, {
         {
@@ -415,9 +453,12 @@ local function ClearWagonLogProps(wagon)
     State.wagonLogEntities[wagon] = nil
 end
 
+local function ClampWagonCount(value)
+    return math.max(0, math.min(tonumber(value) or 0, Config.Wagon.MaxLogsOnWagon, #Config.Wagon.LogPositions))
+end
+
 local function GetWagonLogCount(wagon)
-    local count = tonumber(Entity(wagon).state.lumberjackLogs) or 0
-    return math.max(0, math.min(count, Config.Wagon.MaxLogsOnWagon, #Config.Wagon.LogPositions))
+    return ClampWagonCount(Entity(wagon).state.lumberjackLogs)
 end
 
 local function ReconcileWagon(wagon, count)
@@ -433,7 +474,7 @@ end
 AddStateBagChangeHandler('lumberjackLogs', nil, function(bagName, _, value)
     local wagon = GetEntityFromStateBagName(bagName)
     if wagon == 0 or GetEntityModel(wagon) ~= Config.Wagon.Model then return end
-    ReconcileWagon(wagon, math.max(0, math.min(tonumber(value) or 0, Config.Wagon.MaxLogsOnWagon, #Config.Wagon.LogPositions)))
+    ReconcileWagon(wagon, ClampWagonCount(value))
 end)
 
 -- Periodic pass for wagons streaming in/out
@@ -476,12 +517,15 @@ exports['rsg-target']:addModel({ Config.Wagon.Model }, {
     },
 })
 
+local SellBlips = {}
+
 -- Sell points: blips + a single proximity loop that only runs fast while
 -- the player is driving a log wagon near a buyer.
 CreateThread(function()
     for _, location in ipairs(Config.WagonSellLocations) do
         if location.blip then
             local blip = Citizen.InvokeNative(0x554D9D53F696D002, 1664425300, location.coords.x, location.coords.y, location.coords.z) -- BlipAddForCoords
+            SellBlips[#SellBlips + 1] = blip
             SetBlipSprite(blip, location.blip.sprite, true)
             SetBlipScale(blip, location.blip.scale or 0.2)
             Citizen.InvokeNative(0x9CB1A1623062F402, blip, location.blip.label or locale('blip_sell_logs')) -- SetBlipName
@@ -540,7 +584,7 @@ RegisterNetEvent('rsg-lumberjack:client:useSeed', function()
     local found, groundZ = GetGroundZFor_3dCoord(target.x, target.y, target.z + 1.0, false)
     if not found then return NotifyError('invalid_location') end
 
-    if not RunScenarioProgress(`WORLD_HUMAN_FARMER_WEEDING`, Config.Planting.PlantDuration, locale('planting_label')) then
+    if not RunScenario(`WORLD_HUMAN_FARMER_WEEDING`, Config.Planting.PlantDuration) then
         return NotifyError('action_cancelled')
     end
 
@@ -552,7 +596,7 @@ local function WaterTree(id)
     if Config.Planting.RequireWater and not RSGCore.Functions.HasItem(Config.Planting.WaterItem, 1) then
         return NotifyError('need_water')
     end
-    if not RunScenarioProgress(`WORLD_HUMAN_BUCKET_POUR_LOW`, Config.Planting.WaterDuration, locale('watering_label')) then
+    if not RunScenario(`WORLD_HUMAN_BUCKET_POUR_LOW`, Config.Planting.WaterDuration) then
         return NotifyError('action_cancelled')
     end
     TriggerServerEvent('rsg-lumberjack:server:waterTree', id)
@@ -713,6 +757,9 @@ AddEventHandler('onResourceStop', function(resource)
     if State.carryingLog then StopCarryingLocal() end
     if State.busy then LocalPlayer.state:set('inv_busy', false, true) end
     exports['rsg-core']:HideText()
+    exports['rsg-target']:removeModel(WildTreeModels, 'rsg_lumberjack_chop_wild')
+    exports['rsg-target']:removeModel({ Config.Wagon.Model }, { 'rsg_lumberjack_wagon_load', 'rsg_lumberjack_wagon_check' })
+    for _, blip in ipairs(SellBlips) do RemoveBlip(blip) end
 
     for serverId in pairs(State.otherPlayersCarrying) do RemoveOtherCarry(serverId) end
     for _, e in pairs(State.groundLogs) do DeleteLocalProp(e) end
