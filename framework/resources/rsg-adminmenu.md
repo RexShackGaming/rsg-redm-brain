@@ -1,6 +1,6 @@
 # rsg-adminmenu
 
-Version 3.1.2. rsg-adminmenu
+Version 3.1.3. rsg-adminmenu
 
 RSG Framework Copyright (C) 2026 RexShack This program is free software: you can redistribute it and/or modify
 
