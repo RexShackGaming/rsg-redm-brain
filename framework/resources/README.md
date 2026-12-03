@@ -40,10 +40,8 @@ When an export's parameters are not listed, open the source repo and read the fu
 | [rsg-fishing](rsg-fishing.md) | Fishing for RSG-Core (RedM), version 3.2.0. Full technical reference: [DOCS.md](DOCS.md). Players equip a  | 0 | 4 |
 | [rsg-fishmonger](rsg-fishmonger.md) | A fishmonger system for RSG-Core (RedM). Players visit a fishmonger NPC in any major town to sell their  | 0 | 3 |
 | [rsg-fortuneteller](rsg-fortuneteller.md) | Fortune teller machines for RSG-Core | 0 | 0 |
-| [rsg-gangs](rsg-gangs.md) | Gang System for RSG Framework | 10 | 66 |
 | [rsg-gizmo](rsg-gizmo.md) | Standard prop placement gizmo for the RSG Framework | 9 | 2 |
 | [rsg-goldclaim](rsg-goldclaim.md) | Version 3.2.0 · requires rsg-core, rsg-inventory, rsg-target, oxmysql · no ox_lib · developer reference in | 0 | 31 |
-| [rsg-goldpanning](rsg-goldpanning.md) | Gold panning system for RSG Framework | 0 | 5 |
 | [rsg-guarma](rsg-guarma.md) | Boat travel between Saint Denis and Guarma for the RSG Framework | 0 | 7 |
 | [rsg-herbalist](rsg-herbalist.md) | Herbalist script for RSG Framework | 0 | 19 |
 | [rsg-hotair](rsg-hotair.md) | Hireable hot air balloons for RedM servers running the RSG-Core framework. Players hire a balloon at a doc | 0 | 7 |
