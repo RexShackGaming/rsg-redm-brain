@@ -1,8 +1,8 @@
 # rsg-bathing
 
-Version 3.0.0. rsg-bathing
+Version 3.1.0. rsg-bathing
 
-Interactive bathhouse system for RedM servers running the RSG Framework. Players pay for a bath, scrub themselves clean using the original RDR2 bathing animations, and can upgrade to an NPC-assisted deluxe bath. - Bathhouses in Saint Denis, Valentine, Annesburg, Strawberry, Blackwater, Van Horn, Rhodes and Tumbleweed (Tumbleweed uses its own `Pbl_Regular_Outro`) - Tub steam and per-body-part soap 
+Version 3.1.0. See [DOCS.md](DOCS.md). Interactive bathhouse system for RedM servers running the RSG Framework. Players pay for a bath, scrub themselves clean using the original RDR2 bathing animations, and can upgrade to a deluxe bath with a female or male helper. - Bathhouses in Saint Denis, Valentine, Annesburg, Strawberry, Blackwater, Van Horn, Rhodes and Tumbleweed (Tumbleweed uses its own `P
 
 Source: https://github.com/Rexshack-RedM/rsg-bathing
 

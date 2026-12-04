@@ -15,7 +15,7 @@ When an export's parameters are not listed, open the source repo and read the fu
 | [rsg-bandana](rsg-bandana.md) | rsg-bandana - raise / lower your bandana (male & female) | 1 | 3 |
 | [rsg-banking](rsg-banking.md) | rsg-banking - individual branch banks across the frontier | 15 | 3 |
 | [rsg-barbers](rsg-barbers.md) | Barbershops for RedM (RSG Framework): hair, beard and makeup with a live preview. - Barber NPCs that spawn | 0 | 1 |
-| [rsg-bathing](rsg-bathing.md) | Interactive bathhouse system for RedM servers running the RSG Framework. Players pay for a bath, scrub themsel | 1 | 10 |
+| [rsg-bathing](rsg-bathing.md) | Version 3.1.0. See [DOCS.md](DOCS.md). Interactive bathhouse system for RedM servers running the RSG Framework | 1 | 10 |
 | [rsg-beekeeper](rsg-beekeeper.md) | Beekeeper script for RSG Framework | 0 | 23 |
 | [rsg-boats](rsg-boats.md) | rsg-boats - multi-yard boat shop with dock storing, per-boat storage, transfers and an NUI admin panel | 0 | 7 |
 | [rsg-bountyhunter](rsg-bountyhunter.md) | rsg-bountyhunter - hunt wanted outlaws and bring them in dead or alive | 3 | 7 |
