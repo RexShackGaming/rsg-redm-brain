@@ -120,7 +120,7 @@ function WeaponNativeEquipmentAdapters.New(equipmentContext)
             end
             if spec.action=='dry-run' then return {ok=true,value={unchanged=true}} end
             if spec.utility==true then
-                if GetConvarInt('feather_native_utility',0)~=1 or not WeaponNativeUtilityItem
+                if GetConvarInt('feather_native_utility',1)~=1 or not WeaponNativeUtilityItem
                     or Config.NativeAlphaLifecycleWearEnabled~=true or not equipmentContext.coordinator.CanCommit(context,spec)
                     or (spec.lassoFamily and not WeaponNativeUtilityCatalog.ReinforcedEnabled())
                     or (spec.davyFamily and not WeaponNativeUtilityCatalog.DavyEnabled())

@@ -4,6 +4,7 @@
     "emergency_cooldown": "緊急ボタンを再度押すにはしばらくお待ちください",
     "emergency_sent": "緊急通報を送信しました",
     "emergency_alert": "%s %s %s が緊急ボタンを押しました！",
+    "emergency_blip": "医師の緊急事態",
     "prefix_officer": "保安官",
     "prefix_medic": "医師",
     "menu_work": "仕事",

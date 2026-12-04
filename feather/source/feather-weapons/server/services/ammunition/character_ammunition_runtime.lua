@@ -146,7 +146,7 @@ function S.OpenLoadout(source,catalog,policy)
         if throwable==nil then return failure(reason) end
     elseif snapshot.value.throwableEquipment~=nil then return failure('native_throwable_gate_changed') end
     local utilitySnapshot,utility
-    if type(GetConvarInt)=='function' and GetConvarInt('feather_native_utility',0)==1 then
+    if type(GetConvarInt)=='function' and GetConvarInt('feather_native_utility',1)==1 then
         if not WeaponNativeUtilityItem or type(snapshot.value.utilityEquipment)~='table' then return failure('native_utility_components_not_ready') end
         utilitySnapshot=copy(snapshot.value.utilityEquipment)
         utility,reason=WeaponNativeUtilityItem.AssignedSnapshot(utilitySnapshot,catalog,plan.identity)

@@ -1,5 +1,28 @@
 # Feather Weapons
 
+Current version: **0.28.0**; pair with Inventory **0.20.0** and Shops **0.6.0**.
+Accepted utility commerce/defaults and all current throwable quantity types are
+covered by this release. Unverified pickup conversions remain disabled.
+
+Catalog display names match shop definitions and the recipe seed. Ammunition
+uses `Type - Variant` names with short descriptions. `python scripts/build_item_catalog.py --check` rejects name drift and stale generated SQL; existing Inventory startup
+synchronization updates definition text without changing item identities.
+
+Accepted utility features now default on; their nine old `setr feather_native_* 1`
+enable lines are unnecessary. Explicit replicated zero remains an opt-out. Apply
+matching Weapons/Inventory changes together; removing lines from a live config
+does not erase the running convars, so verify defaults with a fresh server process.
+
+The quantity runtime now admits all 43 current ammunition definitions. Ancient
+Tomahawk (cap 1), Regular/Hawkmoth/Gravesend/Brookstone Bolas (cap 3 each), Dynamite,
+Fire Bottle and Toxic Moonshine (cap 8 each) use the character ledger and their
+existing loose-ammunition shop offers. Their old serialized carrier offers stay
+disabled. No conversion/deletion of existing unique items is performed. Added
+types suppress native pickup and receive no recovery credit pending confirmed
+return-type evidence. `weaponThrowableQuantityStatus` prints all quantity types.
+Live load/draw/consumption and funded restoration checks passed for all eight
+additional types. Improved variants remain excluded.
+
 For clean alpha databases, import `sql/install_items.sql` after the Inventory
 base schema. The recipe imports it automatically. Inventory supplies its own
 ammunition schema. See [SQL installation](sql/README.md). Historical upgrade and

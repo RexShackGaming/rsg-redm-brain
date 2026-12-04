@@ -35,6 +35,28 @@ local function Quote(request, source)
     if not result.ok then return PublicError(result) end
     return Ok(PublicQuote(result.value))
 end
+local function BasketPayload(request)
+    if not Payload(request,{shopId=true,lines=true}) or not ShopService.Uuid(request.shopId)
+        or type(request.lines)~='table' or #request.lines<1 or #request.lines>20 then return false end
+    for key,line in pairs(request.lines) do
+        if not ShopService.Integer(key,1,#request.lines) or not Payload(line,{offerId=true,quantity=true})
+            or not ShopService.Uuid(line.offerId) or not ShopService.Integer(line.quantity,1,100) then return false end
+    end
+    return true
+end
+local function BasketQuote(request,source)
+    if not BasketPayload(request) then return Err('invalid_input','Bounded basket required.') end
+    local result=ShopQuotes.CreateBasket(request,source)
+    if not result.ok then return result end
+    local quote=result.value
+    local value={id=quote.id,shopId=quote.shopId,currency=quote.currency,currencyPrecision=quote.currencyPrecision,
+        total=quote.total,itemQuantity=quote.itemQuantity,expiresAt=quote.expiresAt,lines={}}
+    for i,line in ipairs(quote.lines) do
+        value.lines[i]={offerId=line.offerId,itemName=line.itemName,quantity=line.quantity,packSize=line.packSize,
+            itemQuantity=line.itemQuantity,unitPrice=line.unitPrice,total=line.total}
+    end
+    return Ok(value)
+end
 local function PublicPurchase(result,order)
     if not result.ok then return result end
     return Ok({orderId=result.value.orderId,state=result.value.state,quantity=order.quantity,
@@ -52,7 +74,16 @@ local function PurchaseInner(request,source)
             if not readback.ok then return readback end
             return PublicPurchase(ShopPurchases.Status(readback.value.id),readback.value)
         end
-        return prepared
+        -- A preflight refusal may race status polling or another original RPC.
+        -- Fence the request before allowing an edited basket/new payment key.
+        local readback=ShopOrders.ResolveRequest(request,source)
+        if not readback.ok and readback.details and readback.details.safeToClear then
+            prepared.details=prepared.details or {}
+            prepared.details.safeToClear=true;prepared.details.purchaseState='not_accepted'
+            return prepared
+        end
+        if readback.ok then return PublicPurchase(ShopPurchases.Status(readback.value.id),readback.value) end
+        return readback
     end
     return PublicPurchase(ShopPurchases.Purchase(prepared.value.id,source),prepared.value)
 end
@@ -121,6 +152,7 @@ function ShopPlayerRoutes.Start()
                 return Ok(shops)
             end },
         { name = 'shops.quote.v1', handler = Quote, validate = QuotePayload, calls = 4 },
+        { name = 'shops.basket.quote.v1', handler=BasketQuote,validate=BasketPayload,calls=4,basket=true },
         { name = 'shops.purchase.v1', handler = Purchase, validate = PurchasePayload, calls = 2 },
         { name = 'shops.purchase.status.v1', handler = Status, validate = PurchasePayload, calls = 2 }
     }) do
@@ -132,11 +164,14 @@ function ShopPlayerRoutes.Start()
             if type(result.details)=='table' and result.details.safeToClear==true then
                 failure.details={safeToClear=true,purchaseState=result.details.purchaseState or 'rejected'}
             end
+            if type(result.details)=='table' and ShopService.Integer(result.details.line,1,20) then
+                failure.details=failure.details or {};failure.details.line=result.details.line
+            end
             return failure
         end, {
             contract = 1, direction = 'client_to_server', requireCharacter = route.requireCharacter ~= false,
-            windowMs = 1000, maxCalls = route.calls, maxPayloadBytes = 512,
-            maxDepth = 2, maxNodes = 8,
+            windowMs = 1000, maxCalls = route.calls, maxPayloadBytes = route.basket and 4096 or 512,
+            maxDepth = route.basket and 4 or 2, maxNodes = route.basket and 100 or 8,
             validatePayload = function(request)
                 return route.validate(request), 'Unexpected fields or invalid shop request.'
             end

@@ -54,10 +54,11 @@ A fast, themed radial menu with nested submenus, job-specific actions, synced wa
 | `Config.UseKeyMapping` | `true` | Tap mode only (`HoldToOpen = false`): register the key with `RegisterKeyMapping` through rsg-core `RegisterKey` (needs rsg-core 3.5.0+). Hold mode always polls `Config.Keybind` because the NUI watches that key's release |
 | `Config.HoldToOpen` | `true` | `true` = hold key, release the keybind to close · `false` = tap to open, close with `Esc` / centre button |
 | `Config.EmergencyCooldown` | `60` | Seconds between emergency button presses |
+| `Config.EmergencyBlipTime` | `120` | Seconds the medic emergency blip stays on other medics' maps |
 | `Config.WalkstyleCooldown` | `2` | Seconds between walk style changes (server enforced) |
 | `Config.LawJobs` | `vallaw, rholaw, blklaw, strlaw, stdenlaw` | Jobs that get the law menu |
 | `Config.MedicJobs` | `medic` | Jobs that get the medic menu |
-| `Config.Walkstyles` | 7 styles | `key = { clipset, motionType }` – server only accepts these keys |
+| `Config.Walkstyles` | 7 styles | `key = { locoArchetype, motionType }` (`false` = ped's own default) – server only accepts these keys |
 
 ### Clothing menu
 Runs rsg-wardrobe commands: Dress, Undress, Hat, Vest, Boots, Pants, Gun Belt, Mask, plus two submenus – **Shirt** (on/off, `/sleeve`, `/collar1`, `/collar2`) and **Coats** (Coat, Closed Coat).

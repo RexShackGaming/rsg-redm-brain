@@ -102,7 +102,7 @@ function WeaponNativeEquipmentPreparation.New(equipmentContext)
         if (intent.slot=='weapon_utility' or intent.slot=='weapon_utility_secondary' or intent.slot=='weapon_utility_tertiary'
             or intent.slot=='weapon_utility_quaternary' or intent.slot=='weapon_utility_quinary'
             or intent.slot=='weapon_utility_septenary' or intent.slot=='weapon_utility_octonary' or intent.slot=='weapon_utility_senary') and (intent.action=='equip' or intent.action=='unequip') then
-            if GetConvarInt('feather_native_utility',0)~=1 or not WeaponNativeUtilityItem
+            if GetConvarInt('feather_native_utility',1)~=1 or not WeaponNativeUtilityItem
                 or Config.NativeAlphaLifecycleWearEnabled~=true then return denied('native_utility_disabled') end
             local checked=WeaponCharacterAmmoService.ValidateLoadout(source)
             if not checked or not checked.ok then return denied('native_loadout_changed') end
@@ -119,7 +119,7 @@ function WeaponNativeEquipmentPreparation.New(equipmentContext)
             if not spec then return denied(why) end
             local now=WeaponCharacterAmmoDispatcher.Status(source)
             if not now or now.phase~='active' or now.busy or not same(now.identity,bound)
-                or GetConvarInt('feather_native_utility',0)~=1
+                or GetConvarInt('feather_native_utility',1)~=1
                 or (spec.lassoFamily and not WeaponNativeUtilityCatalog.ReinforcedEnabled())
                 or (spec.davyFamily and not WeaponNativeUtilityCatalog.DavyEnabled())
                 or (spec.binocularsFamily and not WeaponNativeUtilityCatalog.BinocularsEnabled())
@@ -276,9 +276,11 @@ function WeaponNativeEquipmentPreparation.New(equipmentContext)
                 for _,slot in ipairs(utilitySlots) do
                   for _,action in ipairs({'equip','unequip'}) do
                     local proposal={action=action,slot=slot,itemId=action=='equip' and intent.itemId or nil,selectedItemId=intent.itemId}
-                    if WeaponNativeUtilityItem.Prepare(value,def,bound,proposal) then
+                    local prepared=WeaponNativeUtilityItem.Prepare(value,def,bound,proposal)
+                    if prepared then
                         local label=({weapon_utility='Utility',weapon_utility_secondary='Utility 2',weapon_utility_tertiary='Utility 3',weapon_utility_quaternary='Utility 4',weapon_utility_quinary='Utility 5',weapon_utility_septenary='Utility 7',weapon_utility_octonary='Utility 8',weapon_utility_senary='Utility 6'})[slot]
-                        options[#options+1]={action=action,slot=slot,label=(action=='equip' and 'Equip' or 'Unequip')..' — '..label}
+                        options[#options+1]={action=action,slot=slot,replacing=prepared.replacing,
+                            label=(prepared.replacing and 'Replace equipped Lasso' or action=='equip' and 'Equip' or 'Unequip')..' — '..label}
                     end
                   end
                 end

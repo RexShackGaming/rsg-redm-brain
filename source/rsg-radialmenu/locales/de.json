@@ -4,6 +4,7 @@
     "emergency_cooldown": "Du musst warten, bevor du den Notknopf erneut drückst",
     "emergency_sent": "Notruf gesendet",
     "emergency_alert": "%s %s %s hat den Notknopf gedrückt!",
+    "emergency_blip": "Sanitäter-Notfall",
     "prefix_officer": "Deputy",
     "prefix_medic": "Arzt",
     "menu_work": "Arbeit",

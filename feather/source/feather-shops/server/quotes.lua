@@ -76,6 +76,79 @@ local function BindingCurrent(source, quote)
     return exports['feather-core']:IsSessionCurrent(source, quote.sessionId, quote.characterId) == true
 end
 
+local function BasketTerms(request)
+    if type(request)~='table' or not ShopService.Uuid(request.shopId) or type(request.lines)~='table'
+        or #request.lines<1 or #request.lines>20 then return Err('invalid_input','Choose 1 to 20 basket lines.') end
+    for key in pairs(request) do if key~='shopId' and key~='lines' then return Err('invalid_input','Unexpected basket field.') end end
+    local seen,lines,total,count,currency={}, {},0,0,nil
+    local entries=0
+    for key in pairs(request.lines) do
+        if not ShopService.Integer(key,1,#request.lines) then return Err('invalid_input','Dense basket lines required.') end
+        entries=entries+1
+    end
+    if entries~=#request.lines then return Err('invalid_input','Dense basket lines required.') end
+    for index,line in ipairs(request.lines) do
+        if type(line)~='table' then return Err('invalid_input','Basket line required.',{line=index}) end
+        for key in pairs(line) do if key~='offerId' and key~='quantity' then return Err('invalid_input','Unexpected line field.',{line=index}) end end
+        if seen[line.offerId] then return Err('invalid_input','Duplicate basket offer.',{line=index}) end
+        local terms=Terms({shopId=request.shopId,offerId=line.offerId,quantity=line.quantity})
+        if not terms.ok then terms.details={line=index};return terms end
+        local offer=terms.value.offer
+        if currency and currency~=offer.currency then return Err('mixed_currency','Choose one currency per basket.',{line=index}) end
+        currency=offer.currency;seen[line.offerId]=true
+        count=count+line.quantity*(offer.packSize or 1);total=total+terms.value.total
+        if count>100 or not ShopService.Integer(total,1,1000000000000) then
+            return Err('invalid_quantity','Basket exceeds the delivery limit.',{line=index}) end
+        lines[index]={offerId=offer.id,itemName=offer.itemName,quantity=line.quantity,
+            packSize=offer.packSize or 1,itemQuantity=line.quantity*(offer.packSize or 1),
+            unitPrice=offer.unitPrice,total=terms.value.total,catalogRevision=terms.value.revision}
+    end
+    return Ok({lines=lines,total=total,itemQuantity=count,currency=currency})
+end
+local function BasketCurrent(quote)
+    local requested={shopId=quote.shopId,lines={}}
+    for i,line in ipairs(quote.lines) do requested.lines[i]={offerId=line.offerId,quantity=line.quantity} end
+    local terms=BasketTerms(requested)
+    if not terms.ok then return false,terms.details and terms.details.line end
+    for i,line in ipairs(terms.value.lines) do
+        if line.catalogRevision~=quote.lines[i].catalogRevision then return false,i end
+    end
+    if terms.value.total~=quote.total then return false end
+    local shop=ShopService.GetCatalog(quote.shopId)
+    return shop.ok and Near(quote.source,shop.value).ok
+end
+
+local function CreateBasket(request,source)
+    if not ShopService.IsReady() or not ShopService.Integer(source,1,2147483647) then return Err('not_ready','Shop unavailable.') end
+    local supported=exports['feather-inventory']:GetShopCheckoutContract()
+    if type(supported)~='table' or supported.ready~=true or supported.basketDelivery~=1 then return Err('dependency_unavailable','Basket checkout unavailable.') end
+    local terms=BasketTerms(request);if not terms.ok then return terms end
+    local session=exports['feather-core']:GetSessionContext(source)
+    if not session or not session.ok then return Err('session_expired','Current buyer required.') end
+    for index,line in ipairs(terms.value.lines) do
+        local definition=Definition(line.itemName)
+        if not definition.ok then definition.details={line=index};return definition end
+        if definition.value.weapon and line.itemQuantity~=1 then return Err('invalid_quantity','Choose one of each weapon.',{line=index}) end
+        line.definitionId=definition.value.id
+    end
+    local currency=exports['feather-economy']:GetCurrency(terms.value.currency)
+    if not currency or not currency.ok or not currency.value.enabled then return Err('currency_unavailable','Currency unavailable.') end
+    local quote=terms.value
+    quote.id=DB.value('SELECT UUID()');quote.source=source;quote.shopId=request.shopId
+    quote.accountId=session.value.accountId;quote.characterId=session.value.characterId;quote.sessionId=session.value.sessionId
+    quote.expiresAt=os.time()+Config.Quotes.lifetimeSeconds;quote.currencyPrecision=currency.value.precision
+    -- Header represents one complete basket, not a unit of its first item.
+    local first=quote.lines[1]
+    quote.offerId=first.offerId;quote.itemName=first.itemName;quote.definitionId=first.definitionId
+    quote.quantity=1;quote.packSize=1;quote.unitPrice=quote.total;quote.catalogRevision='basket-v1'
+    local commerce=ShopOrganizations.CheckCommerce(quote.shopId)
+    if not commerce.ok then return commerce end
+    if not ShopService.Uuid(quote.id) or not BindingCurrent(source,quote) or not BasketCurrent(quote) then
+        return Err('quote_expired','Basket or buyer changed.') end
+    quotes[source]=quote
+    return Ok(Copy(quote))
+end
+
 local function CreateQuote(request, source)
     if not ShopService.IsReady() then return Err('not_ready', 'Shops is not ready.') end
     if not ShopService.Integer(source, 1, 2147483647) then return Err('invalid_input', 'Active player source required.') end
@@ -123,6 +196,21 @@ local function ValidateQuote(quoteId, source)
     if not quote or quote.id ~= quoteId then return Err('quote_not_found', 'Quote is not current for this buyer.') end
     if quote.expiresAt <= os.time() then quotes[source] = nil; return Err('quote_expired', 'Quote expired.') end
     if not BindingCurrent(source, quote) then quotes[source] = nil; return Err('session_expired', 'Buyer session changed.') end
+    if quote.lines then
+        local current,line=BasketCurrent(quote)
+        if not current then return Err('catalog_changed','Basket changed. Review it again.',{line=line}) end
+        local currency=exports['feather-economy']:GetCurrency(quote.currency)
+        if not currency or not currency.ok or not currency.value.enabled then return Err('currency_unavailable','Currency unavailable.') end
+        for index,line in ipairs(quote.lines) do
+            local definition=Definition(line.itemName)
+            if not definition.ok or definition.value.id~=line.definitionId then return Err('item_unavailable','Basket item unavailable.',{line=index}) end
+        end
+        local commerce=ShopOrganizations.CheckCommerce(quote.shopId)
+        if not commerce.ok then return commerce end
+        if quotes[source]~=quote or not BindingCurrent(source,quote) or quote.expiresAt<=os.time() or not BasketCurrent(quote) then
+            return Err('quote_expired','Basket or buyer changed.') end
+        return Ok(Copy(quote))
+    end
     local terms = Terms({ shopId = quote.shopId, offerId = quote.offerId, quantity = quote.quantity })
     if not terms.ok or terms.value.revision ~= quote.catalogRevision then
         quotes[source] = nil
@@ -156,13 +244,22 @@ local function CurrentQuote(quoteId,source,expected)
         if quote[key]~=expected[key] then return false end
     end
     if quote.expiresAt<=os.time() or not BindingCurrent(source,quote) then return false end
+    if quote.lines then
+        if type(expected.lines)~='table' or #expected.lines~=#quote.lines then return false end
+        for i,line in ipairs(quote.lines) do
+            for _,key in ipairs({'offerId','itemName','definitionId','quantity','packSize','itemQuantity','unitPrice','total','catalogRevision'}) do
+                if line[key]~=expected.lines[i][key] then return false end
+            end
+        end
+        return BasketCurrent(quote)
+    end
     local terms=Terms({shopId=quote.shopId,offerId=quote.offerId,quantity=quote.quantity})
     return terms.ok and terms.value.revision==quote.catalogRevision and Near(source,terms.value.shop).ok or false
 end
 local function Allowed()
     return Config.Quotes.trustedCallers[GetInvokingResource() or ''] == true
 end
-ShopQuotes = { Create = CreateQuote, Validate = ValidateQuote, Current = CurrentQuote,
+ShopQuotes = { Create = CreateQuote, CreateBasket=CreateBasket, Validate = ValidateQuote, Current = CurrentQuote,
     Capture = function(id,source)
         local quote=quotes[source]
         if not quote or not CurrentQuote(id,source,quote) then return Err('quote_expired','Quote or buyer authority changed.') end

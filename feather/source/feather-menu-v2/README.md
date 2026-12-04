@@ -1,6 +1,6 @@
 # Feather Menu v2
 
-Current version: **2.0.0-alpha.11**. Keeps empty numeric drafts finite and restores invalid values on commit.
+Current version: **2.0.0-alpha.12**. Aligns row controls and adds themed numeric steppers while preserving native numeric bounds and invalid-draft handling.
 [![UI and Lua CI](https://github.com/FeatherFramework/feather-menu-v2/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/FeatherFramework/feather-menu-v2/actions/workflows/ci.yml)
 [![Latest version](https://img.shields.io/github/v/release/DavFount/feather-menu-v2?include_prereleases&label=latest)](https://github.com/FeatherFramework/feather-menu-v2/releases)
 

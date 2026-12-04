@@ -16,6 +16,22 @@ const mountElement = (type, data, elementId = type) => mount(ElementRenderer, {
 describe('ElementRenderer interactions', () => {
   beforeEach(() => vi.clearAllMocks())
 
+  it('steps themed number controls within bounds and respects disabled fields', async () => {
+    const wrapper=mountElement('number',{label:'Quantity',value:2,min:1,max:3,step:.5})
+    const buttons=wrapper.findAll('.number-stepper button')
+    await buttons[0].trigger('click')
+    expect(wrapper.get('input').element.value).toBe('2.5')
+    await buttons[0].trigger('click')
+    expect(wrapper.get('input').element.value).toBe('3')
+    expect(buttons[0].attributes('disabled')).toBeDefined()
+    await buttons[1].trigger('click')
+    expect(wrapper.get('input').element.value).toBe('2.5')
+    await wrapper.setProps({element:{elementId:'number',type:'number',data:{label:'Quantity',value:1,min:1,max:3,disabled:true}}})
+    expect(buttons[0].attributes('disabled')).toBeDefined()
+    expect(buttons[1].attributes('disabled')).toBeDefined()
+    wrapper.unmount()
+  })
+
   it('renders an optional subdued second line as plain text', () => {
     const wrapper=mountElement('button',{label:'Cartridges',description:'50 rounds / $0.80 <b>text</b>'})
     expect(wrapper.get('.button-description').text()).toBe('50 rounds / $0.80 <b>text</b>')

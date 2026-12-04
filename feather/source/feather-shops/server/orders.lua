@@ -75,6 +75,15 @@ function ShopOrders.Start()
         or not tostring(packageColumn.storage):find('unsigned',1,true) or tonumber(packageColumn.initial)~=1 then
         return Err('incompatible_schema','Shop order package column is incompatible; existing orders retained.')
     end
+    local basketColumn=DB.one([[SELECT data_type AS kind,is_nullable AS nullable FROM information_schema.columns
+        WHERE table_schema=DATABASE() AND table_name='shop_orders' AND column_name='basket_json']])
+    if not basketColumn then
+        DB.exec('ALTER TABLE shop_orders ADD COLUMN basket_json LONGTEXT NULL')
+        basketColumn=DB.one([[SELECT data_type AS kind,is_nullable AS nullable FROM information_schema.columns
+            WHERE table_schema=DATABASE() AND table_name='shop_orders' AND column_name='basket_json']]);added=added+1
+    end
+    if not basketColumn or basketColumn.kind~='longtext' or basketColumn.nullable~='YES' then
+        return Err('incompatible_schema','Shop basket column is incompatible; orders retained.') end
     return Ok({applied=(stored and 0 or 1)+(fenceStored and 0 or 1)+added})
 end
 local function RequestId(value)
@@ -82,7 +91,7 @@ local function RequestId(value)
         and value:match('^[A-Za-z0-9][A-Za-z0-9._:%-]*$') ~= nil
 end
 local function Snapshot(row, replayed)
-    return { id = row.order_id, requestId = row.request_id, quoteId = row.quote_id,
+    local value={ id = row.order_id, requestId = row.request_id, quoteId = row.quote_id,
         characterId = row.buyer_character_id, accountId = row.buyer_account_id,
         sessionId = row.buyer_session_id, shopId = row.shop_id, offerId = row.offer_id,
         itemName = row.item_name, definitionId = tonumber(row.definition_id),
@@ -90,13 +99,22 @@ local function Snapshot(row, replayed)
         itemQuantity=tonumber(row.quantity)*(tonumber(row.pack_size) or 1), currency = row.currency_code,
         unitPrice = tonumber(row.unit_price), total = tonumber(row.total_amount),
         catalogRevision = row.catalog_revision, status = row.status, replayed = replayed }
+    if row.basket_json then
+        local called,lines=pcall(json.decode,row.basket_json)
+        if not called or type(lines)~='table' then return nil end
+        value.lines=lines;value.itemQuantity=0
+        for _,line in ipairs(lines) do value.itemQuantity=value.itemQuantity+(line.itemQuantity or 0) end
+    end
+    return value
 end
 local function Replay(row, request, session)
     if row.quote_id ~= request.quoteId or row.buyer_character_id ~= session.characterId
         or row.buyer_account_id ~= session.accountId then
         return Err('idempotency_conflict', 'Request ID is bound to a different quote or buyer.')
     end
-    return Ok(Snapshot(row, true))
+    local value=Snapshot(row,true)
+    if not value then return Err('invalid_order','Basket requires operator review.') end
+    return Ok(value)
 end
 local function Find(resource, requestId)
     return DB.one([[SELECT * FROM `shop_orders`
@@ -201,6 +219,11 @@ local function Prepare(request, source, resource)
             orderId, resource, request.requestId, quote.id, quote.accountId, quote.characterId,
                 quote.sessionId, quote.shopId, quote.offerId, quote.itemName, quote.definitionId,
                 quote.quantity, quote.currency, quote.unitPrice, quote.total, quote.catalogRevision,quote.packSize or 1)
+        if quote.lines then
+            -- The immutable line snapshot commits with its header reservation.
+            tx.exec('UPDATE shop_orders SET basket_json=? WHERE order_id=? AND basket_json IS NULL',
+                json.encode(quote.lines),orderId)
+        end
         local rows = tx.query([[SELECT * FROM `shop_orders` WHERE `source_resource`=?
             AND `request_id`=? FOR UPDATE]], resource, request.requestId) or {}
         local row = rows[1]

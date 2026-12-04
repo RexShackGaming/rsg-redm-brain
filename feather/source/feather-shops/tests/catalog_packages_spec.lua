@@ -27,20 +27,26 @@ Config.WeaponStoresEnabled=true;exports['feather-weapons'].GetGunStoreCatalog=fu
 assert(not ShopCatalogSources.Load().ok)
 -- Exercise the production additive schema upgrade; old immutable quantities and
 -- original checksummed migrations must not be rewritten.
-local column,alters=nil,0
+local column,basketColumn,alters=nil,nil,0
 local migrations={};local prior={quantity=3,unit_price=25,total_amount=75}
 DB={value=function(_,id) return migrations[id] end,
     insert=function(_,id,hash) migrations[id]=hash end,
-    one=function() return copy(column) end,
+    one=function(sql)
+        if sql:find("column_name='basket_json'",1,true) then return copy(basketColumn) end
+        return copy(column)
+    end,
     exec=function(sql)
         if sql:find('ALTER TABLE',1,true) then
+            if sql=='ALTER TABLE shop_orders ADD COLUMN basket_json LONGTEXT NULL' then
+                basketColumn={kind='longtext',nullable='YES'};alters=alters+1;return
+            end
             assert(sql=='ALTER TABLE shop_orders ADD COLUMN pack_size INT UNSIGNED NOT NULL DEFAULT 1')
             alters=alters+1;column={kind='int',storage='int(10) unsigned',nullable='NO',initial='1'};prior.pack_size=1
         end
     end}
 dofile(shopRoot..'/server/orders.lua')
-assert(ShopOrders.Start().ok and alters==1 and prior.quantity==3 and prior.total_amount==75 and prior.pack_size==1)
-assert(ShopOrders.Start().ok and alters==1)
-column.initial='50';assert(not ShopOrders.Start().ok and alters==1)
-column.initial='1';column.storage='int(10)';assert(not ShopOrders.Start().ok and alters==1)
+assert(ShopOrders.Start().ok and alters==2 and prior.quantity==3 and prior.total_amount==75 and prior.pack_size==1)
+assert(ShopOrders.Start().ok and alters==2)
+column.initial='50';assert(not ShopOrders.Start().ok and alters==2)
+column.initial='1';column.storage='int(10)';assert(not ShopOrders.Start().ok and alters==2)
 print('PASS catalog provider import/refusal/stop fence and additive package-schema preservation/idempotence')

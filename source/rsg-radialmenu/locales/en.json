@@ -4,6 +4,7 @@
     "emergency_cooldown": "You must wait before pressing the emergency button again",
     "emergency_sent": "Emergency alert sent",
     "emergency_alert": "%s %s %s pressed their emergency button!",
+    "emergency_blip": "Medic Emergency",
     "prefix_officer": "Officer",
     "prefix_medic": "Medic",
     "menu_work": "Work",

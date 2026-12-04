@@ -30,7 +30,7 @@ function WeaponThrowableQuantityOwner.New(api,catalog,identity,limits,definition
     local function fail(why) phase='retained';reason=why;return nil,why end
     local function pickupPermission(n)
         if type(n)~='number' or n%1~=0 or n<0 or n>capacity then return false end
-        local allowed=n<capacity
+        local allowed=profile.recoveryVerified~=false and n<capacity
         if pickupAllowed==allowed then return true end
         local changed
         if allowed then changed=api.allow() else changed=api.suppress() end
@@ -98,6 +98,7 @@ function WeaponThrowableQuantityOwner.New(api,catalog,identity,limits,definition
     end
     function Q.Status()
         return {phase=phase,reason=reason,ammunitionId=ammoId,quantityMode=true,guidCaptured=handle~=nil,revision=baseline and baseline.revision,
+            recoveryEnabled=profile.recoveryVerified~=false,
             fundedQuantity=baseline and baseline.pools[ammoId],observedQuantity=count(),pickupAllowed=pickupAllowed,
             poison=api.extraQuantity and {fundedQuantity=baseline and baseline.pools.ammo_throwing_knives_poison,observedQuantity=extra()} or nil}
     end
@@ -107,4 +108,12 @@ end
 if type(RegisterCommand)=='function' then RegisterCommand('weaponKnifeQuantityStatus',function()
     local owner=activeTypes.ammo_throwing_knives_regular
     print('[WeaponKnifeQuantityStatus] '..json.encode(owner and owner.Status() or {phase='idle',quantityMode=false}))
+end,false) end
+if type(RegisterCommand)=='function' then RegisterCommand('weaponThrowableQuantityStatus',function()
+    local types={};for id,owner in pairs(activeTypes) do
+        local value=owner.Status()
+        types[id]={phase=value.phase,fundedQuantity=value.fundedQuantity,observedQuantity=value.observedQuantity,
+            revision=value.revision,recoveryEnabled=value.recoveryEnabled}
+    end
+    print('[WeaponThrowableQuantityStatus] '..json.encode({types=types}))
 end,false) end

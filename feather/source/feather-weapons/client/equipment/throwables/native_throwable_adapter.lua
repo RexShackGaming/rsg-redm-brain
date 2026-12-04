@@ -1,12 +1,26 @@
 -- Concrete but inert port: no registration, activation, grants or loops on load.
 WeaponNativeThrowableAdapter={}
 function WeaponNativeThrowableAdapter.Scoped(ped,identity,current,sealed,catalog,registry,collection,profileId)
-    if profileId==nil and collection==nil and registry and registry.quantityKnifeContract==1 then
+    if profileId==nil and collection==nil and registry and (registry.quantityKnifeContract==1 or registry.extendedThrowableContract==1) then
         local tom,why=WeaponNativeThrowableAdapter.Scoped(ped,identity,current,sealed,catalog,registry,nil,'throwable_tomahawk')
         if not tom then return nil,why end
-        local knives;knives,why=WeaponNativeThrowableAdapter.Scoped(ped,identity,current,sealed,catalog,registry,nil,'throwable_throwing_knives')
-        if not knives then return nil,why end
-        local owners={tom,knives};local group={}
+        local owners={tom};local knives
+        if registry.quantityKnifeContract==1 then
+            knives,why=WeaponNativeThrowableAdapter.Scoped(ped,identity,current,sealed,catalog,registry,nil,'throwable_throwing_knives')
+            if not knives then return nil,why end
+            owners[#owners+1]=knives
+        end
+        local extra={}
+        if registry.extendedThrowableContract==1 then
+            for _,profile in ipairs(WeaponNativeThrowablePolicy.ExtendedProfiles()) do
+                if registry.limits[profile.ammunitionId] then
+                    local owner;owner,why=WeaponNativeThrowableAdapter.Scoped(ped,identity,current,sealed,catalog,registry,nil,profile.definitionId)
+                    if not owner then return nil,why end
+                    owners[#owners+1]=owner;extra[profile.ammunitionId]=owner
+                end
+            end
+        end
+        local group={}
         for _,method in ipairs({'Create','PrepareRestore','Observe','AcceptNativePickup','Release'}) do
             group[method]=function(...)
                 for _,owner in ipairs(owners) do
@@ -17,9 +31,11 @@ function WeaponNativeThrowableAdapter.Scoped(ped,identity,current,sealed,catalog
             end
         end
         group.Status=function()
-            local t,k=tom.Status(),knives.Status()
-            if t.phase~=k.phase then t.phase='retained';t.reason='quantity_children_not_settled' end
-            t.knives=k;return t
+            local t=tom.Status()
+            for _,owner in ipairs(owners) do if t.phase~=owner.Status().phase then t.phase='retained';t.reason='quantity_children_not_settled' end end
+            t.knives=knives and knives.Status() or nil
+            if next(extra) then t.additional={};for id,owner in pairs(extra) do t.additional[id]=owner.Status() end end
+            return t
         end
         return group
     end
@@ -29,11 +45,13 @@ function WeaponNativeThrowableAdapter.Scoped(ped,identity,current,sealed,catalog
     local knifeMode=profileId=='throwable_throwing_knives'
     local profile,why=WeaponNativeThrowablePolicy.QuantityProfile(catalog,profileId)
     if not profile then return nil,why end
+    local extendedMode=profile.recoveryVerified==false
     if not WeaponNativeGuidIdentity or not WeaponCharacterAmmoCreationNative or not WeaponCharacterAmmoNative
         or type(registry)~='table' or type(registry.names)~='table' or type(registry.limits)~='table'
         or registry.names[profile.ammunition.id]~=profile.ammunition.nativeAmmoName
         or (knifeMode and (registry.limits.ammo_throwing_knives_regular~=8 or registry.quantityKnifeContract~=1))
-        or (not knifeMode and registry.limits.ammo_tomahawk_regular~=1 and not (registry.limits.ammo_tomahawk_regular==3
+        or (extendedMode and (registry.extendedThrowableContract~=1 or registry.limits[profile.ammunition.id]~=profile.ammunition.maxTotal))
+        or (not knifeMode and not extendedMode and registry.limits.ammo_tomahawk_regular~=1 and not (registry.limits.ammo_tomahawk_regular==3
             and (registry.throwableUnitContract==2 or registry.throwableQuantityContract==1))) then return nil,'throwable_native_components_required' end
     local ammoId=profile.ammunition.id
     local maximum=registry.limits[ammoId]
@@ -120,11 +138,14 @@ function WeaponNativeThrowableAdapter.Scoped(ped,identity,current,sealed,catalog
         if not WeaponNativeThrowablePolicy.QuantityEnabled() or not WeaponThrowableQuantityOwner
             or not WeaponNativeThrowablePickupPermissions then return nil,'quantity_components_required' end
         local prior,models=Config.NativeThrowablePickupPriorPolicy,nil
-        if knifeMode then
+        if knifeMode or extendedMode then
             local objectModel=Citizen.InvokeNative(0xF70825EB340E7D15,model) -- _GET_WEAPONTYPE_MODEL
+            local allowed=Config.RegularKnifePickupPriorAllowed
+            if extendedMode then allowed=Config.ExtendedThrowablePickupPriorAllowed end
             if type(objectModel)~='number' or objectModel%1~=0 or objectModel==0
-                or type(Config.RegularKnifePickupPriorAllowed)~='boolean' then return nil,'knife_pickup_model_policy_required' end
-            models={objectModel};prior={[objectModel]=Config.RegularKnifePickupPriorAllowed}
+                or type(allowed)~='boolean' then return nil,'throwable_pickup_model_policy_required' end
+            models={objectModel}
+            prior={[objectModel]=allowed}
         end
         local permissions=WeaponNativeThrowablePickupPermissions.New(function(name,allowed)
             SetLocalPlayerPermittedToCollectPickupsWithModel(type(name)=='number' and name or joaat(name),allowed)

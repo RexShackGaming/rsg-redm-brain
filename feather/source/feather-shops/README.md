@@ -1,5 +1,31 @@
 # Feather Shops
 
+Current version: **0.6.0**. Pair basket checkout with Inventory **0.20.0** and
+Weapons **0.28.0**; use Menu **2.0.0-alpha.12** for the accepted basket layout.
+
+## Basket checkout
+
+Every shop supports Add to basket, editable quantities and per-line Remove.
+Review basket obtains one authoritative quote and displays its total before
+Confirm and pay. Existing single-item Review price and v1 APIs remain available.
+Baskets contain at most 20 distinct offers and 100 delivered items, from one shop
+and one currency. Box quantities retain their configured pack sizes; existing
+one-weapon-per-offer limits remain. Purchasing never equips a weapon.
+
+Inventory commits every delivery, canonical weapon provenance and one Economy
+payment together. Failure rolls back the basket; after confirmed readback the
+menu retains it and identifies a failing line where known. Unknown outcomes lock
+new payment until receipt readback; no automatic payment/delivery retries.
+The pending request and basket snapshot survive client restart in local KVP.
+Unsubmitted baskets are client-session drafts, not stock reservations.
+
+Deploy paired Inventory basket support before enabling this Shops UI. Startup
+adds nullable `shop_orders.basket_json LONGTEXT`; no manual SQL import is needed.
+For basket-v1 orders the header quantity is one complete basket and unit price
+is its aggregate total. The first offer/item fields anchor the existing catalog
+foreign key; `basket_json` holds the authoritative per-line quantities/prices.
+Legacy rows remain null and preserve their original receipt fingerprints.
+
 Current version: **0.5.0**. Adds a Bows category to the Weapons-owned gun-store
 catalog. Its label follows each player's feather-settings/Core language with
 English fallback. Pair with Weapons0.25.0 and Inventory0.17.0 for the opt-in

@@ -57,6 +57,9 @@ function WeaponCharacterAmmoClient.New()
             and observed.ammo_throwing_knives_regular>baseline.pools.ammo_throwing_knives_regular then ammoId='ammo_throwing_knives_regular' end
         local caps={ammo_tomahawk_regular=3,ammo_arrow_regular=40,ammo_throwing_knives_regular=8,
             ammo_arrow_small_game=40,ammo_arrow_poison=8,ammo_arrow_fire=8,ammo_arrow_dynamite=8,ammo_throwing_knives_poison=8}
+        if WeaponNativeThrowablePolicy and WeaponNativeThrowablePolicy.ExtendedProfiles then
+            for _,profile in ipairs(WeaponNativeThrowablePolicy.ExtendedProfiles()) do caps[profile.ammunitionId]=profile.capacity end
+        end
         if quantityMode==true and observed then
             for id,cap in pairs(caps) do
                 if limits[id]==cap and observed[id]>baseline.pools[id] then ammoId=id end

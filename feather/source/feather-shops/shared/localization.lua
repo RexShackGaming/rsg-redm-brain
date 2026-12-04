@@ -1,6 +1,12 @@
 -- feather-settings owns selection through Core. Dictionaries are resource-owned;
 -- missing selected-language keys always fall back to these English strings.
 local english={
+ category_utility='Utility equipment',
+ basket='Basket',basket_empty='Your basket is empty.',basket_add='Add to basket',basket_added='Basket updated.',
+ basket_view='View basket (%d)',basket_update='Update',basket_remove='Remove',basket_review='Review basket',
+ basket_invalid_quantity='Choose a whole-number quantity within the item limit.',
+ basket_edit='Edit basket',basket_unavailable='Unavailable item',basket_line_failed='This item could not be purchased. Adjust or remove it.',
+ basket_delivered='Items delivered: %d',error_mixed_currency='Choose items priced in the same currency.',
  browse='Browse shop',boxes='Boxes',box_of='Box of %d',contents='%d rounds per box.',
  delivered='Rounds delivered: %d',item_count='%d item(s)',round_count='%d rounds',
  ammo_revolver='Revolver cartridges',ammo_pistol='Pistol cartridges',ammo_repeater='Repeater cartridges',

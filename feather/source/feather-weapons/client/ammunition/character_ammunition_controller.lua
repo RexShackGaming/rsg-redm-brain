@@ -101,6 +101,12 @@ function WeaponCharacterAmmoController.New(api,pickupAck,prepareQuantityRestore)
                 if pools[id] and pools[id]>status.baseline.pools[id] then knifePickup=true end
             end
         end
+        if quantityMode and WeaponNativeThrowablePolicy.ExtendedProfiles then
+            for _,profile in ipairs(WeaponNativeThrowablePolicy.ExtendedProfiles()) do
+                local id=profile.ammunitionId
+                if pools[id] and pools[id]>status.baseline.pools[id] then knifePickup=true end
+            end
+        end
         if not closing and (arrowPickup or knifePickup or quantityMode and pools.ammo_tomahawk_regular>status.baseline.pools.ammo_tomahawk_regular) then
             request,reason=C.PrepareNativePickup(status.ped,pools,true,true)
             if request and type(api.block)=='function' then api.block(true) end

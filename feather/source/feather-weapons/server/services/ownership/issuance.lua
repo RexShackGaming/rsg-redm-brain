@@ -116,6 +116,7 @@ function IssuanceService.PurchaseDefinition(itemName)
             if registry and registry.weapons[id] and (definition.slot=='sidearm' or definition.slot=='longgun') then return definition end
             if WeaponNativeMeleeCatalog and WeaponNativeMeleeCatalog.Enabled()
                 and WeaponNativeMeleeCatalog.Resolve(definition) then return definition end
+            if WeaponNativeUtilityCatalog and WeaponNativeUtilityCatalog.PurchaseProfile(definition) then return definition end
         end
     end
 end
@@ -295,41 +296,41 @@ if type(RegisterCommand)=='function' then
 RegisterCommand('WeaponNativeUtilityStatus',function(source)
     if source~=0 or Config.DevMode~=true then return end
     local loaded=WeaponNativeUtilityCatalog~=nil and WeaponNativeUtilityItem~=nil
-    local convar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_utility',0) or 0
+    local convar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_utility',1) or 0
     local missing={}
     for _,name in ipairs({'DevMode','NativeAlphaRuntime','CharacterAmmunitionEnabled','CharacterAmmoTransportEnabled','NativeAlphaLifecycleWearEnabled'}) do
         if Config[name]~=true then missing[#missing+1]=name..' must be true' end
     end
     if not loaded then missing[#missing+1]='utility modules not loaded' end
     if convar~=1 then missing[#missing+1]='feather_native_utility must be 1' end
-    local reinforcedConvar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_lasso_reinforced',0) or 0
+    local reinforcedConvar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_lasso_reinforced',1) or 0
     local reinforcedLoaded=WeaponNativeLassoPolicy~=nil
-    local davyConvar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_davy_lantern',0) or 0
+    local davyConvar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_davy_lantern',1) or 0
     -- The collection native owner is client-side; shared policy/item methods
     -- establish server readiness, not a claim of live engine acceptance.
     local davyLoaded=WeaponNativeDavyLanternPolicy~=nil and loaded and type(WeaponNativeUtilityItem.ValidateCollection)=='function'
     if davyConvar==1 and not davyLoaded then missing[#missing+1]='Davy collection policy not loaded' end
-    local binocularsConvar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_binoculars',0) or 0
+    local binocularsConvar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_binoculars',1) or 0
     local binocularsLoaded=WeaponNativeBinocularsPolicy~=nil and davyLoaded
     if binocularsConvar==1 and not binocularsLoaded then missing[#missing+1]='Binoculars policy not loaded' end
     if binocularsConvar==1 and not WeaponNativeUtilityCatalog.DavyEnabled() then missing[#missing+1]='Binoculars requires Davy collection admission' end
-    local cameraConvar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_camera',0) or 0
+    local cameraConvar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_camera',1) or 0
     local cameraLoaded=WeaponNativeCameraPolicy~=nil and binocularsLoaded
     if cameraConvar==1 and not cameraLoaded then missing[#missing+1]='Camera policy not loaded' end
     if cameraConvar==1 and not WeaponNativeUtilityCatalog.BinocularsEnabled() then missing[#missing+1]='Camera requires Binoculars collection admission' end
-    local advancedCameraConvar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_camera_advanced',0) or 0
+    local advancedCameraConvar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_camera_advanced',1) or 0
     local advancedCameraLoaded=WeaponNativeAdvancedCameraPolicy~=nil and cameraLoaded
     if advancedCameraConvar==1 and not advancedCameraLoaded then missing[#missing+1]='Advanced Camera policy not loaded' end
     if advancedCameraConvar==1 and not WeaponNativeUtilityCatalog.CameraEnabled() then missing[#missing+1]='Advanced Camera requires Standard Camera collection admission' end
-    local improvedBinocularsConvar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_binoculars_improved',0) or 0
+    local improvedBinocularsConvar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_binoculars_improved',1) or 0
     local improvedBinocularsLoaded=WeaponNativeImprovedBinocularsPolicy~=nil and advancedCameraLoaded
     if improvedBinocularsConvar==1 and not improvedBinocularsLoaded then missing[#missing+1]='Improved Binoculars policy not loaded' end
     if improvedBinocularsConvar==1 and not WeaponNativeUtilityCatalog.AdvancedCameraEnabled() then missing[#missing+1]='Improved Binoculars requires Advanced Camera collection admission' end
-    local fishingRodConvar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_fishing_rod',0) or 0
+    local fishingRodConvar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_fishing_rod',1) or 0
     local fishingRodLoaded=WeaponNativeFishingRodPolicy~=nil and advancedCameraLoaded
     if fishingRodConvar==1 and not fishingRodLoaded then missing[#missing+1]='Fishing Rod policy not loaded' end
     if fishingRodConvar==1 and not WeaponNativeUtilityCatalog.ImprovedBinocularsEnabled() then missing[#missing+1]='Fishing Rod requires Improved Binoculars collection admission' end
-    local metalDetectorConvar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_metal_detector',0) or 0
+    local metalDetectorConvar=type(GetConvarInt)=='function' and GetConvarInt('feather_native_metal_detector',1) or 0
     local metalDetectorLoaded=WeaponNativeMetalDetectorPolicy~=nil and advancedCameraLoaded
     if metalDetectorConvar==1 and not metalDetectorLoaded then missing[#missing+1]='Metal Detector policy not loaded' end
     if metalDetectorConvar==1 and not WeaponNativeUtilityCatalog.ImprovedBinocularsEnabled() then missing[#missing+1]='Metal Detector requires Improved Binoculars collection admission' end

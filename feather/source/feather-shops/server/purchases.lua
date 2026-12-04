@@ -124,7 +124,8 @@ function ShopPurchases.RecoverPurchase(id,originalFailure)
     if Terminal(result) then
         if not result.ok and originalFailure and originalFailure.ok==false
             and originalFailure.code~='checkout_pending' and originalFailure.code~='transaction_outcome_unknown' then
-            result=Err(originalFailure.code,originalFailure.message,{safeToClear=true,orderId=id})
+            result=Err(originalFailure.code,originalFailure.message,{safeToClear=true,orderId=id,
+                line=type(originalFailure.details)=='table' and originalFailure.details.line or nil})
         end
         return Save(id,result)
     end
@@ -165,6 +166,7 @@ local function Current(permit,order)
         if order[key]~=permit.order[key] then return false end
     end
     if (order.pack_size or 1)~=(permit.quote.packSize or 1) then return false end
+    if order.basket_json~=permit.order.basket_json then return false end
     for orderKey,quoteKey in pairs({quantity='quantity',unit_price='unitPrice',total_amount='total',
         item_name='itemName',definition_id='definitionId',currency_code='currency'}) do
         if order[orderKey]~=permit.quote[quoteKey] then return false end

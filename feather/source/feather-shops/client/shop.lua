@@ -4,6 +4,8 @@ local opened, busy, generation, elementSequence = false, false, 0, 0
 local groupId = joaat('feather-shops:interact')
 local pendingKey = 'shops:ui:pending-purchase'
 local pending
+local baskets={}
+local BasketPage
 local currentShop
 local promptLabels={}
 local buttons={}
@@ -100,9 +102,19 @@ local function ApplyOutcome(result,shop)
         or (result.ok==false and type(result.details)=='table' and result.details.safeToClear==true
             and (result.details.purchaseState=='rejected' or result.details.purchaseState=='not_accepted')))
     if terminal then
+        local previous=pending
         pending=nil;DeleteResourceKvp(pendingKey)
         local message=result.ok and T('fulfilled') or result.message
         Message(message)
+        if type(previous)=='table' and previous.basket then
+            if result.ok then baskets[previous.shopId]=nil
+            else baskets[previous.shopId]=previous.basket end
+            if opened and shop and shop.id==previous.shopId then
+                if result.ok then Catalog(shop,message)
+                else BasketPage(shop,message,result.details and result.details.line) end
+                return
+            end
+        end
         if opened and shop then Catalog(shop,message) end
         return
     end
@@ -115,15 +127,94 @@ local function ApplyOutcome(result,shop)
 end
 local function CheckStatus(shop)
     if type(pending)~='table' then return end
-    local result=Call('shops.purchase.status.v1',pending)
+    local result=Call('shops.purchase.status.v1',{quoteId=pending.quoteId,requestId=pending.requestId})
     ApplyOutcome(result,shop)
 end
 local function Purchase(shop)
     Async(function()
         if type(pending)~='table' then return end
-        local result=Call('shops.purchase.v1',pending)
+        local result=Call('shops.purchase.v1',{quoteId=pending.quoteId,requestId=pending.requestId})
         ApplyOutcome(result,shop)
     end)
+end
+local function BasketOffer(shop,id)
+    for _,offer in ipairs(shop.offers) do if offer.id==id then return offer end end
+end
+local function SetBasketLine(shop,offer,quantity,adding)
+    if pending~=nil then return false end
+    if type(quantity)~='number' or quantity%1~=0 or quantity<1 or quantity>offer.maximumQuantity then return false end
+    local lines=baskets[shop.id] or {};baskets[shop.id]=lines
+    for _,line in ipairs(lines) do
+        if line.offerId==offer.id then
+            local selected=adding and line.quantity+quantity or quantity
+            if selected>offer.maximumQuantity then return false end
+            line.quantity=selected;return true
+        end
+    end
+    if #lines>=20 then return false end
+    lines[#lines+1]={offerId=offer.id,quantity=quantity}
+    return true
+end
+BasketPage=function(shop,message,failedLine)
+    if pending~=nil then return Catalog(shop,T('earlier')) end
+    local lines=baskets[shop.id] or {}
+    local page=Page(T('basket'))
+    if message then Add(page,'textdisplay',{value=message,slot='content'}) end
+    if #lines==0 then Add(page,'textdisplay',{value=T('basket_empty'),slot='content'}) end
+    for index,line in ipairs(lines) do
+        local position=index
+        local row='basket-line-'..index
+        local offer=BasketOffer(shop,line.offerId)
+        local label=offer and Label(offer) or T('basket_unavailable')
+        Add(page,'textdisplay',{value=label..' × '..line.quantity..(offer and (' / '..Price(offer.unitPrice*line.quantity,offer.currency,offer.currencyPrecision)) or '')
+            ..(failedLine==index and ('\n'..T('basket_line_failed')) or ''),slot='content'})
+        if offer then
+            local quantity=line.quantity
+            Add(page,'number',{row=row,label=T('quantity'),value=quantity,min=1,max=offer.maximumQuantity,step=1,slot='content'},function(event)
+                quantity=tonumber(event.value)
+            end)
+            Add(page,'button',{row=row,label=T('basket_update'),slot='content'},function()
+                Async(function()
+                    local changed=SetBasketLine(shop,offer,quantity)
+                    local notice
+                    if not changed then notice=T('basket_invalid_quantity') end
+                    BasketPage(shop,notice)
+                end)
+            end)
+        end
+        Add(page,'button',{row=row,label=T('basket_remove'),slot='content'},function()
+            Async(function() table.remove(lines,position);BasketPage(shop) end)
+        end)
+    end
+    if #lines>0 then
+        Add(page,'button',{label=T('basket_review'),slot='footer'},function()
+            Async(function()
+                local selected={};for i,line in ipairs(lines) do selected[i]={offerId=line.offerId,quantity=line.quantity} end
+                local result=Call('shops.basket.quote.v1',{shopId=shop.id,lines=selected})
+                if not opened then return end
+                if not result or not result.ok then
+                    return BasketPage(shop,result and result.message or T('quote_unavailable'),result and result.details and result.details.line)
+                end
+                local quote=result.value
+                local review=Page(T('basket_review'));AddBalances(review)
+                for _,line in ipairs(quote.lines) do
+                    local offer=BasketOffer(shop,line.offerId)
+                    Add(review,'textdisplay',{value=(offer and Label(offer) or T('basket_unavailable'))..' × '..line.quantity
+                        ..' / '..Price(line.total,quote.currency,quote.currencyPrecision)..'\n'..T('basket_delivered',line.itemQuantity),slot='content'})
+                end
+                Add(review,'textdisplay',{value=T('total')..Price(quote.total,quote.currency,quote.currencyPrecision),slot='content'})
+                Add(review,'button',{label=T('pay'),slot='content'},function()
+                    if busy or pending~=nil then return end
+                    pending={quoteId=quote.id,requestId='ui:'..quote.id,shopId=shop.id,basket=selected}
+                    SetResourceKvp(pendingKey,json.encode(pending));Purchase(shop)
+                end)
+                Add(review,'button',{label=T('basket_edit'),slot='footer'},function() Async(function() BasketPage(shop) end) end)
+                Show(review)
+            end)
+        end)
+    end
+    Add(page,'button',{label=T('back'),slot='footer'},function() Async(function() Catalog(shop) end) end)
+    Show(page)
 end
 CreateThread(function()
     while true do
@@ -147,7 +238,7 @@ Catalog = function(shop, notice, category, ammoGroup)
         local grouped=false
         for _,offer in ipairs(shop.offers) do if offer.category then grouped=true;break end end
         if grouped and not category then
-            for _,key in ipairs({'revolver','pistol','repeater','rifle','shotgun','bow','melee','throwables','ammunition','attachments','maintenance','goods'}) do
+            for _,key in ipairs({'revolver','pistol','repeater','rifle','shotgun','bow','melee','utility','throwables','ammunition','attachments','maintenance','goods'}) do
                 local present=false
                 for _,offer in ipairs(shop.offers) do if (offer.category or 'goods')==key then present=true;break end end
                 if present then
@@ -176,6 +267,13 @@ Catalog = function(shop, notice, category, ammoGroup)
                 if (offer.packSize or 1)>1 then Add(detail,'textdisplay',{value=T('contents',offer.packSize),slot='content'}) end
                 Add(detail, 'number', { label = T((offer.packSize or 1)>1 and 'boxes' or 'quantity'), value = 1, min = 1, max = offer.maximumQuantity, step = 1, slot = 'content' }, function(event)
                     quantity = tonumber(event.value) or 1
+                end)
+                Add(detail,'button',{label=T('basket_add'),slot='content'},function()
+                    Async(function()
+                        local changed=SetBasketLine(shop,offer,quantity,true)
+                        if changed then Catalog(shop,T('basket_added'),category,ammoGroup)
+                        else Catalog(shop,T('error_invalid_quantity'),category,ammoGroup) end
+                    end)
                 end)
                 Add(detail, 'button', { label = T('review'), slot = 'content' }, function()
                     Async(function()
@@ -206,6 +304,7 @@ Catalog = function(shop, notice, category, ammoGroup)
             end
         end
         end
+        Add(page,'button',{label=T('basket_view',#(baskets[shop.id] or {})),slot='footer'},function() Async(function() BasketPage(shop) end) end)
         if category then Add(page,'button',{label=T('back'),slot='footer'},function() Async(function() Catalog(shop,nil,ammoGroup and category or nil) end) end) end
     end
     Add(page, 'button', { label = T('close'), slot = 'footer' }, function() Menu:CloseMenu(menuId) end)

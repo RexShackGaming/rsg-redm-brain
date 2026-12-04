@@ -1,11 +1,20 @@
 -- Explicit utility profiles. Manifest loading alone does not enable admission.
 -- Catalog presence is not permission to grant, equip or adopt a native copy.
 WeaponNativeUtilityCatalog={}
+local purchaseUtilities={utility_lasso=true,utility_lasso_reinforced=true,
+    utility_davy_lantern=true,utility_binoculars=true,utility_binoculars_improved=true,
+    utility_camera=true,utility_camera_advanced=true,utility_metal_detector=true,utility_fishing_rod=true}
+-- Commerce admission is intentionally narrower than utility equipment support.
+function WeaponNativeUtilityCatalog.PurchaseProfile(def)
+    if type(def)~='table' or not purchaseUtilities[def.id]
+        or not WeaponNativeUtilityCatalog.Enabled() then return nil end
+    return WeaponNativeUtilityCatalog.Resolve(def)
+end
 function WeaponNativeUtilityCatalog.Enabled()
     return Config and Config.NativeAlphaRuntime==true
         and Config.CharacterAmmunitionEnabled==true and Config.CharacterAmmoTransportEnabled==true
         and Config.NativeAlphaLifecycleWearEnabled==true and type(GetConvarInt)=='function'
-        and GetConvarInt('feather_native_utility',0)==1 or false
+        and GetConvarInt('feather_native_utility',1)==1 or false
 end
 function WeaponNativeUtilityCatalog.Resolve(def)
     if type(def)=='table' and def.id=='utility_fishing_rod' then
@@ -38,7 +47,7 @@ function WeaponNativeUtilityCatalog.Resolve(def)
     end
     if type(def)=='table' and def.id=='utility_lasso_reinforced' then
         if not WeaponNativeLassoPolicy or not WeaponNativeUtilityCatalog.Enabled()
-            or GetConvarInt('feather_native_lasso_reinforced',0)~=1 then return nil,'native_reinforced_lasso_disabled' end
+            or GetConvarInt('feather_native_lasso_reinforced',1)~=1 then return nil,'native_reinforced_lasso_disabled' end
         local profile,why=WeaponNativeLassoPolicy.Resolve(def)
         if not profile then return nil,why end
         profile.family='lasso'; profile.slot='utility'; profile.equipmentSlot='weapon_utility_secondary'
@@ -63,7 +72,7 @@ function WeaponNativeUtilityCatalog.Resolve(def)
 end
 function WeaponNativeUtilityCatalog.ReinforcedEnabled()
     return WeaponNativeLassoPolicy~=nil and WeaponNativeUtilityCatalog.Enabled()
-        and GetConvarInt('feather_native_lasso_reinforced',0)==1 or false
+        and GetConvarInt('feather_native_lasso_reinforced',1)==1 or false
 end
 function WeaponNativeUtilityCatalog.Slots()
     local slots={weapon_utility='utility'}
@@ -78,31 +87,31 @@ function WeaponNativeUtilityCatalog.Slots()
 end
 function WeaponNativeUtilityCatalog.ImprovedBinocularsEnabled()
     return WeaponNativeImprovedBinocularsPolicy~=nil and WeaponNativeUtilityCatalog.AdvancedCameraEnabled()
-        and GetConvarInt('feather_native_binoculars_improved',0)==1 or false
+        and GetConvarInt('feather_native_binoculars_improved',1)==1 or false
 end
 function WeaponNativeUtilityCatalog.AdvancedCameraEnabled()
     return WeaponNativeAdvancedCameraPolicy~=nil and WeaponNativeUtilityCatalog.CameraEnabled()
-        and GetConvarInt('feather_native_camera_advanced',0)==1 or false
+        and GetConvarInt('feather_native_camera_advanced',1)==1 or false
 end
 function WeaponNativeUtilityCatalog.CameraEnabled()
     return WeaponNativeCameraPolicy~=nil and WeaponNativeUtilityCatalog.BinocularsEnabled()
-        and GetConvarInt('feather_native_camera',0)==1 or false
+        and GetConvarInt('feather_native_camera',1)==1 or false
 end
 function WeaponNativeUtilityCatalog.BinocularsEnabled()
     return WeaponNativeBinocularsPolicy~=nil and WeaponNativeUtilityCatalog.DavyEnabled()
-        and GetConvarInt('feather_native_binoculars',0)==1 or false
+        and GetConvarInt('feather_native_binoculars',1)==1 or false
 end
 function WeaponNativeUtilityCatalog.DavyEnabled()
     return WeaponNativeDavyLanternPolicy~=nil and WeaponNativeUtilityCatalog.Enabled()
-        and GetConvarInt('feather_native_davy_lantern',0)==1 or false
+        and GetConvarInt('feather_native_davy_lantern',1)==1 or false
 end
 
 function WeaponNativeUtilityCatalog.MetalDetectorEnabled()
     return WeaponNativeMetalDetectorPolicy~=nil and WeaponNativeUtilityCatalog.ImprovedBinocularsEnabled()
-        and GetConvarInt('feather_native_metal_detector',0)==1 or false
+        and GetConvarInt('feather_native_metal_detector',1)==1 or false
 end
 
 function WeaponNativeUtilityCatalog.FishingRodEnabled()
     return WeaponNativeFishingRodPolicy~=nil and WeaponNativeUtilityCatalog.ImprovedBinocularsEnabled()
-        and GetConvarInt('feather_native_fishing_rod',0)==1 or false
+        and GetConvarInt('feather_native_fishing_rod',1)==1 or false
 end

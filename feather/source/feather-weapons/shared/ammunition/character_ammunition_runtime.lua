@@ -4,8 +4,12 @@ WeaponCharacterAmmoRuntime={}
 WeaponCharacterAmmoRuntime.RecoveryContract=1
 local function recoveryType(limits,before,after)
     local found
-    for id,cap in pairs({ammo_tomahawk_regular=3,ammo_arrow_regular=40,ammo_throwing_knives_regular=8,
-        ammo_arrow_small_game=40,ammo_arrow_poison=8,ammo_arrow_fire=8,ammo_arrow_dynamite=8,ammo_throwing_knives_poison=8}) do
+    local caps={ammo_tomahawk_regular=3,ammo_arrow_regular=40,ammo_throwing_knives_regular=8,
+        ammo_arrow_small_game=40,ammo_arrow_poison=8,ammo_arrow_fire=8,ammo_arrow_dynamite=8,ammo_throwing_knives_poison=8}
+    if WeaponNativeThrowablePolicy and WeaponNativeThrowablePolicy.ExtendedProfiles then
+        for _,profile in ipairs(WeaponNativeThrowablePolicy.ExtendedProfiles()) do caps[profile.ammunitionId]=profile.capacity end
+    end
+    for id,cap in pairs(caps) do
         if limits[id]==cap and after[id]>before[id] then
             if found then return nil end -- one ammunition type per claim
             found=id

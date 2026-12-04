@@ -1,8 +1,8 @@
 # feather-inventory
 
-Version 0.19.0. The Inventory API for the Feather Framework
+Version 0.20.0. The Inventory API for the Feather Framework
 
-Version **0.19.0** adds trusted Weapons catalog synchronization and default-on supported ammunition policies for Weapons **0.27.0**, preserving instance IDs, independent ammunition pools and the existing schema.
+Version **0.20.0** adds atomic shop basket delivery, direct utility replacement actions and default-on utility integration for Weapons **0.28.0** and Shops **0.6.0**. Unverified throwable recovery remains uncredited.
 
 Source: https://github.com/FeatherFramework/feather-inventory
 
@@ -153,6 +153,8 @@ Has NUI (`ui_page`).
 **server/services/native_weapon_item_policy.lua:** `InventoryNativeWeaponItemPolicy.Start()`
 
 **server/services/restart_audit.lua:** `A.Paused(id)`
+
+**server/services/shop_basket.lua:** `ShopBasketAPI.Parse(order)`, `ShopBasketAPI.ValidateReceipt(order,value)`, `ShopBasketAPI.Execute(context,order,participants,fingerprintOf,settled)`, `ShopBasketAPI.Checkout(order,source,permitId)`
 
 **server/services/shop_checkout.lua:** `ShopCheckoutAPI.Resolve(order)`, `ShopCheckoutAPI.Start()`, `ShopCheckoutAPI.Execute(context, order, participants)`
 

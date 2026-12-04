@@ -8,15 +8,18 @@ Config.Keybind            = 'F6'
 Config.HoldToOpen         = true  -- true: hold key, release to close | false: tap to open
 Config.UseKeyMapping      = true  -- tap mode only (HoldToOpen = false): rebindable key via rsg-core RegisterKey. Hold mode always polls Config.Keybind
 Config.EmergencyCooldown  = 60    -- seconds between emergency button presses
+Config.EmergencyBlipTime  = 120   -- seconds the medic emergency blip stays on other medics' maps
 Config.WalkstyleCooldown  = 2     -- seconds between walkstyle changes (server enforced)
 
 Config.LawJobs   = { vallaw = true, rholaw = true, blklaw = true, strlaw = true, stdenlaw = true }
 Config.MedicJobs = { medic = true }
 
--- key = { clipset, motion type }  (server only accepts keys listed here)
+-- key = { loco archetype, motion type }  (server only accepts keys listed here)
+-- false = keep the ped's own default. Never use the 'default' archetype for players: it is the
+-- generic NPC loco and walks/runs slower than the player's own, so 'normal' clears both instead.
 Config.Walkstyles = {
-    normal      = { 'default',     'normal' },
-    angry       = { 'default',     'angry'  },
+    normal      = { false,         false    },
+    angry       = { false,         'angry'  },
     war_veteran = { 'war_veteran', 'normal' },
     gold_panner = { 'gold_panner', 'normal' },
     lost_man    = { 'lost_Man',    'normal' },

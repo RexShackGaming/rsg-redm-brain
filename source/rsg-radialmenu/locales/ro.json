@@ -4,6 +4,7 @@
     "emergency_cooldown": "Trebuie să aștepți înainte de a apăsa din nou butonul de urgență",
     "emergency_sent": "Alertă de urgență trimisă",
     "emergency_alert": "%s %s %s a apăsat butonul de urgență!",
+    "emergency_blip": "Urgență medic",
     "prefix_officer": "Ofițer",
     "prefix_medic": "Medic",
     "menu_work": "Muncă",

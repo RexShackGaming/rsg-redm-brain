@@ -4,6 +4,7 @@
     "emergency_cooldown": "Подождите перед повторным нажатием тревожной кнопки",
     "emergency_sent": "Тревожный сигнал отправлен",
     "emergency_alert": "%s %s %s нажал(а) тревожную кнопку!",
+    "emergency_blip": "Тревога медика",
     "prefix_officer": "Офицер",
     "prefix_medic": "Медик",
     "menu_work": "Работа",

@@ -4,6 +4,7 @@
     "emergency_cooldown": "Musisz poczekać, zanim ponownie naciśniesz przycisk alarmowy",
     "emergency_sent": "Wysłano alarm",
     "emergency_alert": "%s %s %s nacisnął przycisk alarmowy!",
+    "emergency_blip": "Wezwanie medyka",
     "prefix_officer": "Funkcjonariusz",
     "prefix_medic": "Medyk",
     "menu_work": "Praca",

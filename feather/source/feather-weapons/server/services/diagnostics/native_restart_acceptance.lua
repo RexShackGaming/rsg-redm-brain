@@ -6,10 +6,13 @@ local function enabled() return Config.DevMode==true and Config.NativeAlphaRunti
 local gates={'feather_native_knife','feather_native_melee','feather_native_throwable','feather_native_utility',
  'feather_native_lasso_reinforced','feather_native_davy_lantern','feather_native_binoculars','feather_native_camera',
  'feather_native_camera_advanced','feather_native_binoculars_improved','feather_native_metal_detector','feather_native_fishing_rod'}
-local function readGates() local values={};for _,name in ipairs(gates) do values[name]=GetConvarInt(name,0);assert(values[name]==0 or values[name]==1,'gameplay_switch_not_boolean') end;return values end
+local function gateDefault(name)
+ return (name~='feather_native_knife' and name~='feather_native_melee' and name~='feather_native_throwable') and 1 or 0
+end
+local function readGates() local values={};for _,name in ipairs(gates) do values[name]=GetConvarInt(name,gateDefault(name));assert(values[name]==0 or values[name]==1,'gameplay_switch_not_boolean') end;return values end
 local function gatesMatch(values)
  if type(values)~='table' then return false end
- for _,name in ipairs(gates) do if values[name]~=GetConvarInt(name,0) then return false end end;return true
+ for _,name in ipairs(gates) do if values[name]~=GetConvarInt(name,gateDefault(name)) then return false end end;return true
 end
 local function access() return WeaponNativeAcceptanceSuite.RestartAccess end
 local function capture()

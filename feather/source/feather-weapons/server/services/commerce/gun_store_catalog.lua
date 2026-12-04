@@ -54,6 +54,9 @@ function WeaponGunStore.Build(config,definitions)
                     and WeaponSpecialAmmunitionPolicy.Profile(definitions,key)) then setting=false end
             if group=='weapons' and WeaponNativeMeleeCatalog and WeaponNativeMeleeCatalog.Resolve(definition)
                 and not WeaponNativeMeleeCatalog.Enabled() then setting=false end
+            local utilityOffer=group=='weapons' and definition.slot=='utility'
+            local utility=utilityOffer and WeaponNativeUtilityCatalog and WeaponNativeUtilityCatalog.PurchaseProfile(definition)
+            if utilityOffer and not utility then setting=false end
             if group=='ammunition' and key=='ammo_tomahawk_regular' and physicalUnits then setting=false end
             if group=='ammunition' and key=='ammo_tomahawk_regular' and not quantityMode
                 and Config and Config.NativeThrowableQuantityOnly==true then setting=false end
@@ -70,9 +73,10 @@ function WeaponGunStore.Build(config,definitions)
                     local melee=group=='weapons' and WeaponNativeMeleeCatalog and WeaponNativeMeleeCatalog.Enabled()
                         and WeaponNativeMeleeCatalog.Resolve(definition)~=nil
                     if melee then category='melee' end
+                    if utility then category='utility' end
                     local throwable=physicalUnits and key=='throwable_tomahawk' and definition.itemName=='weapon_thrown_tomahawk'
                     if throwable then category='throwables' end
-                    if group=='weapons' and not melee and not throwable and (not firearm[definition.family]
+                    if group=='weapons' and not melee and not throwable and not utility and (not firearm[definition.family]
                         or (definition.slot~='sidearm' and definition.slot~='longgun')) then
                         return Error('No canonical shop issuance for weapon: '..key)
                     end

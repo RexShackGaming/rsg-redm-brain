@@ -5,6 +5,10 @@ return function(h)
     local inventoryRoot,shopRoot,economyRoot,weaponsRoot=arg[1],arg[2],arg[3],arg[4]
     local registry,caller,sqlState,source,session,threads,handlers,envs,quote,now,fault,offline,translations,languages
     local copy=h.copy
+    local utilityItems={lasso='weapon_lasso',lasso_reinforced='weapon_lasso_reinforced',
+        camera_advanced='weapon_kit_camera_advanced',binoculars_improved='weapon_kit_binoculars_improved',
+        camera='weapon_kit_camera',binoculars='weapon_kit_binoculars',davy_lantern='weapon_melee_davy_lantern',
+        fishing_rod='weapon_fishingrod',metal_detector='weapon_kit_metal_detector'}
     local cases=0
     local function test(name,fn) h.test(name,fn);cases=cases+1 end
     local inventoryQuery=h.query
@@ -62,6 +66,9 @@ return function(h)
             local row={status='prepared'};for i,key in ipairs(fields) do row[key]=p[i] end
             sqlState.orders[row.order_id]=row;h.setOrder(copy(row));return {affectedRows=1}
         end
+        if sql:find('UPDATE shop_orders SET basket_json=',1,true) then
+            local row=sqlState.orders[p[2]];row.basket_json=p[1];h.setOrder(copy(row));return {affectedRows=1}
+        end
         if sql:find('FROM shop_orders o',1,true) then
             local order=sqlState.orders[p[1]]
             if not order or not sqlState.businessActive then return {} end
@@ -93,7 +100,8 @@ return function(h)
         end
         if sql:find('UPDATE shop_checkout_attempts SET updated_at',1,true) then return {affectedRows=1} end
         if sql:find('SELECT id,name,type,instance_mode FROM items',1,true) then
-            local d=h.definitions()[1];return d.name==p[1] and {copy(d)} or {}
+            for _,d in pairs(h.definitions()) do if d.name==p[1] then return {copy(d)} end end
+            return {}
         end
         if sql:find('SELECT name,type,instance_mode FROM items',1,true) then return {copy(h.definitions()[p[1]])} end
         if sql:find('SELECT account_id,account_type,owner_type,owner_id FROM economy_accounts',1,true) then
@@ -193,6 +201,7 @@ return function(h)
         end
         registry['feather-core'].RegisterRpc=function(name,fn) handlers[name]=fn;return {ok=true} end
         local inv=Env('feather-inventory');inv.InventoryReadiness={state='ready'}
+        Load(inv,inventoryRoot,'server/services/shop_basket.lua')
         Load(inv,inventoryRoot,'server/services/shop_checkout_exports.lua')
         local eco=Env('feather-economy')
         Load(eco,economyRoot,'config.lua');Load(eco,economyRoot,'shared/results.lua')
@@ -224,6 +233,16 @@ return function(h)
             w.DefinitionRegistry={ValidateAttachmentSet=function() return w.WeaponResult.Ok(true) end}
             w.GetResourceState=function() return 'stopped' end
             w.GetConvarInt=function(_,default) return default end
+            if utilityItems[weapon] then
+                w.GetConvarInt=function(name,default)
+                    if name:match('^feather_native_') then return 1 end
+                    return default
+                end
+                for _,path in ipairs({'shared/equipment/utility/native_utility_policy.lua','shared/equipment/utility/native_lasso_policy.lua',
+                    'shared/equipment/utility/native_utility_catalog.lua','shared/equipment/utility/native_utility_item.lua'}) do Load(w,weaponsRoot,path) end
+                for _,name in ipairs({'native_davy_lantern_policy','native_binoculars_policy','native_camera_policy',
+                    'native_advanced_camera_policy','native_improved_binoculars_policy','native_metal_detector_policy','native_fishing_rod_policy'}) do Load(w,weaponsRoot,'shared/equipment/utility/'..name..'.lua') end
+            end
             Load(w,weaponsRoot,'shared/equipment/native_melee_catalog.lua');Load(w,weaponsRoot,'shared/equipment/native_knife.lua')
             if weapon=='tomahawk' then
                 w.Config.NativeThrowableUnitsEnabled=true
@@ -233,7 +252,8 @@ return function(h)
             w.WeaponProvenanceService.Start()
             Load(w,weaponsRoot,'server/services/ownership/issuance.lua');Load(w,weaponsRoot,'server/services/commerce/shop_purchases.lua')
             h.definitions()[1].name=weapon=='tomahawk' and 'weapon_thrown_tomahawk'
-                or (type(weapon)=='string' and ('weapon_melee_'..weapon) or 'weapon_revolver_cattleman')
+                or (utilityItems[weapon]
+                    or (type(weapon)=='string' and ('weapon_melee_'..weapon) or 'weapon_revolver_cattleman'))
         end
         local shop=Env('feather-shops');Load(shop,shopRoot,'config.lua')
         local catalog={id=o.shop_id,organizationId=sqlState.organization,position={x=0,y=0,z=0},offers={
@@ -263,6 +283,82 @@ return function(h)
     end
     local function Purchase() return handlers['shops.purchase.v1'](copy(quote),source) end
     local function Status() return handlers['shops.purchase.status.v1'](copy(quote),source) end
+    local function Basket(weapon)
+        local shop,catalog=Setup(weapon)
+        h.definitions()[2]=copy(h.definitions()[1]);local second=h.definitions()[2]
+        second.id=2;second.name='consumable_second';second.type='item';second.instance_mode='stack'
+        catalog.offers[2]={id='70000000-0000-4000-8000-000000000002',itemName=second.name,currency='dollars',unitPrice=10,maximumQuantity=10}
+        local request={shopId=catalog.id,lines={{offerId=catalog.offers[1].id,quantity=weapon and 1 or 2},
+            {offerId=catalog.offers[2].id,quantity=3}}}
+        local quoted=handlers['shops.basket.quote.v1'](request,source)
+        assert(quoted.ok,quoted.message)
+        assert(quoted.value.lines[1].definitionId==nil and quoted.value.characterId==nil)
+        quote={quoteId=quoted.value.id,requestId='ui:'..quoted.value.id}
+        return shop,catalog,request
+    end
+    test('basket mixed stack delivery and one payment are atomic and replay-safe',function()
+        Basket(false)
+        local result=Purchase();assert(result.ok,result.message)
+        assert(#h.rows()==6 and sqlState.accounts[sqlState.wallet].posted_amount==920)
+        assert(sqlState.economicTransactions==1 and sqlState.entries==2 and sqlState.outbox==1)
+        assert(Purchase().ok and Status().ok and #h.rows()==6 and sqlState.economicTransactions==1)
+    end)
+    test('basket weapon and stack delivery share payment and weapon provenance',function()
+        Basket(true)
+        local result=Purchase();assert(result.ok,result.message)
+        assert(#h.rows()==5 and sqlState.provenance==1 and sqlState.accounts[sqlState.wallet].posted_amount==945)
+        assert(Status().ok and sqlState.economicTransactions==1 and sqlState.provenance==1)
+    end)
+    test('basket insufficient funds rolls back every item and provenance',function()
+        Basket(true);sqlState.accounts[sqlState.wallet].posted_amount=0
+        local result=Purchase();assert(not result.ok and result.code=='insufficient_funds' and result.details.safeToClear)
+        assert(#h.rows()==1 and sqlState.provenance==0 and sqlState.debits==0)
+    end)
+    test('basket last-line failure rolls back earlier delivered items without charging',function()
+        Basket(false);h.definitions()[2].max_quantity=1
+        local result=Purchase();assert(not result.ok and result.details.safeToClear and result.details.line==2,
+            tostring(result.ok)..':'..tostring(result.code)..':'..tostring(result.details and result.details.line))
+        assert(#h.rows()==1 and sqlState.debits==0)
+    end)
+    test('basket lost commit response resolves without redelivery or payment replay',function()
+        Basket(true);fault='offline_after_commit'
+        local result=Purchase();assert(not result.ok and not (result.details and result.details.safeToClear))
+        offline=false
+        assert(Status().ok and #h.rows()==5 and sqlState.economicTransactions==1 and sqlState.provenance==1)
+    end)
+    test('basket rejects duplicate offers, extra fields, excess delivery and mixed currency',function()
+        local shop,catalog,request=Basket(false)
+        local changed=copy(request);changed.lines[2].offerId=changed.lines[1].offerId
+        assert(not shop.ShopQuotes.CreateBasket(changed,source).ok)
+        changed=copy(request);changed.lines[1].total=1;assert(not shop.ShopQuotes.CreateBasket(changed,source).ok)
+        catalog.offers[2].currency='gold';assert(not shop.ShopQuotes.CreateBasket(request,source).ok)
+        catalog.offers[2].currency='dollars';catalog.offers[2].packSize=50
+        assert(not shop.ShopQuotes.CreateBasket(request,source).ok and sqlState.debits==0)
+    end)
+    test('basket changed offer invalidates quote without delivery',function()
+        local _,catalog=Basket(false);catalog.offers[2].unitPrice=11
+        local result=Purchase()
+        assert(not result.ok and result.details.safeToClear and result.details.line==2 and #h.rows()==1 and sqlState.debits==0)
+    end)
+    test('basket corrupted line receipt refuses replay without replacement',function()
+        Basket(false);assert(Purchase().ok)
+        local receipt=h.commerce().receipt
+        local value=json.decode(receipt.result_json);value.lines[2].quantity=99
+        receipt.result_json=json.encode(value)
+        local result=envs['feather-shops'].exports['feather-inventory']:ResolveShopCheckout(h.order().order_id)
+        assert(not result.ok and not (result.error and result.error.details and result.error.details.safeToClear))
+        assert(#h.rows()==6 and sqlState.economicTransactions==1)
+    end)
+    test('basket delayed original is fenced after status confirms no accepted request',function()
+        Basket(true);assert(Status().details.safeToClear)
+        assert(not Purchase().ok and #h.rows()==1 and sqlState.debits==0)
+    end)
+    test('basket receipt is inspectable only by the original buyer',function()
+        Basket(true);assert(Purchase().ok)
+        session.characterId='ffffffff-ffff-4fff-8fff-ffffffffffff'
+        local result=Status();assert(not result.ok and not (result.details and result.details.safeToClear))
+        assert(sqlState.economicTransactions==1 and sqlState.provenance==1)
+    end)
     test('four-resource ordinary purchase charges and delivers once through real RPC modules',function()
         Setup(false);local result=Purchase();assert(result.ok,result.message)
         assert(result.value.state=='fulfilled' and #h.rows()==4 and sqlState.accounts[sqlState.wallet].posted_amount==925)
@@ -273,6 +369,59 @@ return function(h)
         Setup(true);local result=Purchase();assert(result.ok,result.message)
         assert(#h.rows()==2 and sqlState.provenance==1 and sqlState.accounts[sqlState.wallet].posted_amount==975)
         assert(Status().ok and sqlState.provenance==1 and sqlState.debits==2)
+    end)
+    for _,model in ipairs({'lasso','lasso_reinforced'}) do
+        test('canonical '..model..' basket purchase preserves unique ownership without ammo or auto-equip',function()
+            Basket(model);local result=Purchase();assert(result.ok,result.message)
+            assert(#h.rows()==5 and sqlState.provenance==1 and sqlState.economicTransactions==1)
+            assert(Status().ok and Purchase().ok and #h.rows()==5 and sqlState.provenance==1)
+        end)
+        test('canonical '..model..' rollback cannot charge or leave a utility behind',function()
+            Setup(model);sqlState.accounts[sqlState.wallet].posted_amount=0
+            local result=Purchase();assert(not result.ok and result.code=='insufficient_funds')
+            assert(#h.rows()==1 and sqlState.provenance==0 and sqlState.debits==0)
+        end)
+    end
+    for _,model in ipairs({'camera_advanced','binoculars_improved','camera','binoculars','davy_lantern','fishing_rod','metal_detector'}) do
+        test('canonical '..model..' basket purchase and receipt replay retain one paid utility',function()
+            Basket(model);local result=Purchase();assert(result.ok,result.message)
+            assert(#h.rows()==5 and sqlState.provenance==1 and sqlState.economicTransactions==1)
+            assert(Status().ok and Purchase().ok and #h.rows()==5 and sqlState.provenance==1)
+        end)
+        test('canonical '..model..' rejects disabled support and insufficient funds without delivery',function()
+            Setup(model);sqlState.accounts[sqlState.wallet].posted_amount=0
+            local result=Purchase();assert(not result.ok and result.code=='insufficient_funds')
+            assert(#h.rows()==1 and sqlState.provenance==0 and sqlState.debits==0)
+            Setup(model);envs['feather-weapons'].GetConvarInt=function() return 0 end
+            result=Purchase();assert(not result.ok and result.details.safeToClear and #h.rows()==1 and sqlState.debits==0)
+        end)
+    end
+    test('lasso support disabled after quoting refuses checkout without payment',function()
+        Setup('lasso_reinforced')
+        envs['feather-weapons'].GetConvarInt=function() return 0 end
+        local result=Purchase()
+        assert(not result.ok and result.details.safeToClear and #h.rows()==1 and sqlState.debits==0)
+    end)
+    test('five utility types share one basket payment with five canonical provenance events',function()
+        local _,catalog=Setup('binoculars')
+        local models={'binoculars','camera','davy_lantern','fishing_rod','metal_detector'}
+        local prices={500,1000,300,200,2500}
+        local template=copy(h.definitions()[1]);catalog.offers={}
+        local request={shopId=catalog.id,lines={}}
+        for i,model in ipairs(models) do
+            local definition=copy(template);definition.id=i;definition.name=utilityItems[model];h.definitions()[i]=definition
+            local id=('70000000-0000-4000-8000-%012d'):format(i)
+            catalog.offers[i]={id=id,itemName=definition.name,currency='dollars',unitPrice=prices[i],maximumQuantity=1}
+            request.lines[i]={offerId=id,quantity=1}
+        end
+        sqlState.accounts[sqlState.wallet].posted_amount=10000
+        local quoted=handlers['shops.basket.quote.v1'](request,source);assert(quoted.ok,quoted.message)
+        assert(quoted.value.total==4500 and #quoted.value.lines==5)
+        quote={quoteId=quoted.value.id,requestId='ui:'..quoted.value.id}
+        local result=Purchase();assert(result.ok,result.message)
+        assert(#h.rows()==6 and sqlState.provenance==5 and sqlState.economicTransactions==1)
+        assert(sqlState.accounts[sqlState.wallet].posted_amount==5500)
+        assert(Purchase().ok and Status().ok and #h.rows()==6 and sqlState.provenance==5 and sqlState.economicTransactions==1)
     end)
     for _,model in ipairs({'knife','machete','hammer','cleaver','hatchet'}) do
         test('canonical melee purchase '..model..' charges once and replays without duplicate delivery',function()
@@ -533,6 +682,9 @@ return function(h)
         registry['shops-client']={};registry['feather-menu-v2']={};registry['feather-toolkit']={}
         local client=Env('shops-client');client.GlobalState={['feather-shops:ready']=true}
         client.joaat=function() return 1 end;client.GetResourceKvpString=function() end
+        local savedPending
+        client.SetResourceKvp=function(_,value) savedPending=value end
+        client.DeleteResourceKvp=function() savedPending=nil end
         client.Wait=function(ms) return coroutine.yield(ms) end
         client.PlayerPedId=function() return 1 end;client.IsEntityDead=function() return false end
         local vectorMT={__sub=function() return setmetatable({}, {__len=function() return 0 end}) end}
@@ -586,6 +738,58 @@ return function(h)
         found=false
         for _,element in ipairs(pages[current]) do if element.settings.value=='Rounds delivered: 50' then found=true end end
         assert(found and sqlState.debits==0 and #h.rows()==1,'review must not mutate payment or delivery')
+        click('Cancel');threads[#threads].fn()
+        click('Regular cartridges');click('Add to basket');threads[#threads].fn()
+        click('View basket (1)');threads[#threads].fn()
+        for _,element in ipairs(pages[current]) do if element.kind=='number' then element.callback({value=2}) end end
+        local controls={}
+        for _,element in ipairs(pages[current]) do
+            if element.kind=='number' or element.settings.label=='Update' or element.settings.label=='Remove' then
+                assert(element.settings.row=='basket-line-1');controls[#controls+1]=element
+            end
+            if element.settings.label=='Review basket' then assert(element.settings.slot=='footer') end
+        end
+        assert(#controls==3,'quantity/update/remove share the existing Menu row contract')
+        click('Update');threads[#threads].fn()
+        for _,element in ipairs(pages[current]) do
+            assert(element.settings.value~='Choose a whole-number quantity within the item limit.')
+            assert(element.settings.value~='Choose a permitted whole-number quantity. Buy firearms one at a time.')
+        end
+        click('Review basket');threads[#threads].fn()
+        found=false
+        for _,element in ipairs(pages[current]) do if element.settings.value=='Total: $1.24' then found=true end end
+        assert(found and sqlState.debits==0,'basket quantity changes use an authoritative aggregate quote')
+        click('Edit basket');threads[#threads].fn()
+        click('Remove');threads[#threads].fn()
+        found=false;for _,element in ipairs(pages[current]) do if element.settings.value=='Your basket is empty.' then found=true end end
+        assert(found and sqlState.debits==0 and not savedPending,'removing a line never submits a purchase')
+        click('Back');threads[#threads].fn()
+        click('Ammunition');threads[#threads].fn();click('Other ammunition');threads[#threads].fn()
+        click('Regular cartridges');click('Add to basket');threads[#threads].fn()
+        click('View basket (1)');threads[#threads].fn();click('Review basket');threads[#threads].fn()
+        h.definitions()[1].max_quantity=1
+        click('Confirm and pay');threads[#threads].fn()
+        found=false
+        for _,element in ipairs(pages[current]) do
+            if element.settings.label=='Remove' then found=true end
+        end
+        assert(found and sqlState.debits==0 and not savedPending,'rejected basket remains editable after confirmed readback')
+        h.definitions()[1].max_quantity=10000
+        h.commerce().receipt=nil -- underlying Inventory fixture models one current order receipt
+        click('Review basket');threads[#threads].fn()
+        local normalCall=registry['feather-core'].CallRPCAsync
+        local lostResult
+        registry['feather-core'].CallRPCAsync=function(route,request)
+            local result=normalCall(route,request)
+            if route=='shops.purchase.v1' then lostResult=result;return nil end -- response lost
+            return result
+        end
+        click('Confirm and pay');threads[#threads].fn()
+        assert(savedPending and sqlState.debits==2,'unknown outcome retains one saved request: '..tostring(lostResult and lostResult.code))
+        for _,element in ipairs(pages[current]) do assert(element.settings.label~='Confirm and pay','pending UI cannot resubmit payment') end
+        local polling=coroutine.create(threads[first+1].fn);assert(coroutine.resume(polling));assert(coroutine.resume(polling))
+        threads[#threads].fn()
+        assert(not savedPending and sqlState.debits==2,'automatic readback clears basket without charging again')
     end)
     test('closed business refuses a fresh quote',function()
         local shop,catalog=Setup(false);sqlState.businessActive=false

@@ -4,6 +4,8 @@ Config.NativeThrowableUnitsEnabled=false
 Config.NativeThrowablePickupContract=0
 Config.NativeThrowableNativeCollectionContract=0
 Config.NativeThrowableQuantityContract=0
+-- The framework owns/restores this declared pickup policy, as for Regular knives.
+if Config.ExtendedThrowablePickupPriorAllowed==nil then Config.ExtendedThrowablePickupPriorAllowed=true end
 if type(GetConvarInt)=='function' then
     for _,name in ipairs({'feather_native_paid_throwables','feather_native_paid_collection',
         'feather_native_throwable','feather_native_throwable_pickup'}) do

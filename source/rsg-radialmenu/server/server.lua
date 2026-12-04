@@ -37,6 +37,32 @@ AddEventHandler('onResourceStart', function(res)
     end
 end)
 
+-- medic emergency button: job, cooldown and message are all decided here, never by the client
+local emergencyTimes = {}
+
+RegisterNetEvent('rsg-radialmenu:server:medicEmergency', function()
+    local src = source
+    local ply = RSGCore.Functions.GetPlayer(src)
+    local job = ply and ply.PlayerData.job
+    if not job or not Config.MedicJobs[job.name] then return end
+
+    local now = os.time()
+    if emergencyTimes[src] and now - emergencyTimes[src] < Config.EmergencyCooldown then return end
+    emergencyTimes[src] = now
+
+    local ci = ply.PlayerData.charinfo or {}
+    local msg = locale('emergency_alert', locale('prefix_medic'), ci.firstname or '', ci.lastname or '')
+    local coords = GetEntityCoords(GetPlayerPed(src))
+
+    for target, other in pairs(RSGCore.Functions.GetRSGPlayers()) do
+        local j = other.PlayerData.job
+        if target ~= src and j and Config.MedicJobs[j.name] and j.onduty then
+            TriggerClientEvent('rsg-radialmenu:client:medicEmergency', target, coords, msg)
+        end
+    end
+end)
+
 AddEventHandler('playerDropped', function()
     cooldowns[source] = nil
+    emergencyTimes[source] = nil
 end)

@@ -52,7 +52,7 @@
     {
       "name": "ammo_arrow_small_game",
       "display_name": "Arrow - Small Game",
-      "description": "Small game arrows for bows.",
+      "description": "Small-game arrows for bows.",
       "max_quantity": 200,
       "max_stack_size": 50,
       "weight": 0.0,
@@ -63,8 +63,8 @@
     },
     {
       "name": "ammo_bolas_hawkmoth",
-      "display_name": "Hawkmoth Bolas Ammunition",
-      "description": "Bolas ammunition.",
+      "display_name": "Bolas - Hawkmoth",
+      "description": "Hawkmoth bolas for throwing.",
       "max_quantity": 100,
       "max_stack_size": 100,
       "weight": 0.1,
@@ -76,7 +76,7 @@
     {
       "name": "ammo_bolas_intertwined",
       "display_name": "Bolas - Brookstone",
-      "description": "Brookstone Bolas ammunition.",
+      "description": "Brookstone bolas for throwing.",
       "max_quantity": 100,
       "max_stack_size": 100,
       "weight": 0.1,
@@ -87,8 +87,8 @@
     },
     {
       "name": "ammo_bolas_ironspiked",
-      "display_name": "Gravesend Bolas Ammunition",
-      "description": "Bolas ammunition.",
+      "display_name": "Bolas - Gravesend",
+      "description": "Gravesend bolas for throwing.",
       "max_quantity": 100,
       "max_stack_size": 100,
       "weight": 0.1,
@@ -100,7 +100,7 @@
     {
       "name": "ammo_bolas_regular",
       "display_name": "Bolas - Regular",
-      "description": "Bolas ammunition.",
+      "description": "Regular bolas for throwing.",
       "max_quantity": 100,
       "max_stack_size": 100,
       "weight": 0.1,
@@ -112,7 +112,7 @@
     {
       "name": "ammo_dynamite",
       "display_name": "Dynamite - Regular",
-      "description": "Dynamite ammunition.",
+      "description": "Dynamite sticks for throwing.",
       "max_quantity": 100,
       "max_stack_size": 100,
       "weight": 0.1,
@@ -124,7 +124,7 @@
     {
       "name": "ammo_molotov",
       "display_name": "Fire Bottle - Regular",
-      "description": "Fire Bottle ammunition.",
+      "description": "Incendiary bottles for throwing.",
       "max_quantity": 100,
       "max_stack_size": 100,
       "weight": 0.1,
@@ -160,7 +160,7 @@
     {
       "name": "ammo_pistol_high_velocity",
       "display_name": "Pistol Cartridges - High Velocity",
-      "description": "High velocity cartridges for pistols.",
+      "description": "High-velocity cartridges for pistols.",
       "max_quantity": 200,
       "max_stack_size": 50,
       "weight": 0.0,
@@ -184,7 +184,7 @@
     {
       "name": "ammo_pistol_split_point",
       "display_name": "Pistol Cartridges - Split Point",
-      "description": "Split point cartridges for pistols.",
+      "description": "Split-point cartridges for pistols.",
       "max_quantity": 200,
       "max_stack_size": 50,
       "weight": 0.0,
@@ -196,7 +196,7 @@
     {
       "name": "ammo_poisonbottle",
       "display_name": "Toxic Moonshine - Regular",
-      "description": "Toxic Moonshine ammunition.",
+      "description": "Toxic moonshine bottles for throwing.",
       "max_quantity": 100,
       "max_stack_size": 100,
       "weight": 0.1,
@@ -232,7 +232,7 @@
     {
       "name": "ammo_repeater_high_velocity",
       "display_name": "Repeater Cartridges - High Velocity",
-      "description": "High velocity cartridges for repeaters.",
+      "description": "High-velocity cartridges for repeaters.",
       "max_quantity": 200,
       "max_stack_size": 50,
       "weight": 0.0,
@@ -256,7 +256,7 @@
     {
       "name": "ammo_repeater_split_point",
       "display_name": "Repeater Cartridges - Split Point",
-      "description": "Split point cartridges for repeaters.",
+      "description": "Split-point cartridges for repeaters.",
       "max_quantity": 200,
       "max_stack_size": 50,
       "weight": 0.0,
@@ -292,7 +292,7 @@
     {
       "name": "ammo_revolver_high_velocity",
       "display_name": "Revolver Cartridges - High Velocity",
-      "description": "High velocity cartridges for revolvers.",
+      "description": "High-velocity cartridges for revolvers.",
       "max_quantity": 200,
       "max_stack_size": 50,
       "weight": 0.0,
@@ -316,7 +316,7 @@
     {
       "name": "ammo_revolver_split_point",
       "display_name": "Revolver Cartridges - Split Point",
-      "description": "Split point cartridges for revolvers.",
+      "description": "Split-point cartridges for revolvers.",
       "max_quantity": 200,
       "max_stack_size": 50,
       "weight": 0.0,
@@ -364,7 +364,7 @@
     {
       "name": "ammo_rifle_high_velocity",
       "display_name": "Rifle Cartridges - High Velocity",
-      "description": "High velocity cartridges for rifles.",
+      "description": "High-velocity cartridges for rifles.",
       "max_quantity": 200,
       "max_stack_size": 50,
       "weight": 0.0,
@@ -388,7 +388,7 @@
     {
       "name": "ammo_rifle_split_point",
       "display_name": "Rifle Cartridges - Split Point",
-      "description": "Split point cartridges for rifles.",
+      "description": "Split-point cartridges for rifles.",
       "max_quantity": 200,
       "max_stack_size": 50,
       "weight": 0.0,
@@ -399,7 +399,7 @@
     },
     {
       "name": "ammo_shotgun_buckshot_incendiary",
-      "display_name": "Shotgun - Incendiary",
+      "display_name": "Shotgun Shells - Incendiary Buckshot",
       "description": "Incendiary buckshot shells for shotguns.",
       "max_quantity": 200,
       "max_stack_size": 50,
@@ -411,8 +411,8 @@
     },
     {
       "name": "ammo_shotgun_regular",
-      "display_name": "Shotgun - Regular",
-      "description": "Regular shells for shotguns.",
+      "display_name": "Shotgun Shells - Regular",
+      "description": "Regular buckshot shells for shotguns.",
       "max_quantity": 200,
       "max_stack_size": 50,
       "weight": 0.0,
@@ -423,7 +423,7 @@
     },
     {
       "name": "ammo_shotgun_slug",
-      "display_name": "Shotgun - Slug",
+      "display_name": "Shotgun Shells - Slug",
       "description": "Slug shells for shotguns.",
       "max_quantity": 200,
       "max_stack_size": 50,
@@ -435,7 +435,7 @@
     },
     {
       "name": "ammo_shotgun_slug_explosive",
-      "display_name": "Shotgun - Explosive",
+      "display_name": "Shotgun Shells - Explosive Slug",
       "description": "Explosive slug shells for shotguns.",
       "max_quantity": 200,
       "max_stack_size": 50,
@@ -448,7 +448,7 @@
     {
       "name": "ammo_throwing_knives_poison",
       "display_name": "Throwing Knife - Poison",
-      "description": "Poison-coated throwing knives.",
+      "description": "Poison-coated knives for throwing.",
       "max_quantity": 200,
       "max_stack_size": 50,
       "weight": 0.0,
@@ -460,7 +460,7 @@
     {
       "name": "ammo_throwing_knives_regular",
       "display_name": "Throwing Knife - Regular",
-      "description": "Regular throwing knives.",
+      "description": "Regular knives for throwing.",
       "max_quantity": 200,
       "max_stack_size": 50,
       "weight": 0.0,
@@ -472,7 +472,7 @@
     {
       "name": "ammo_tomahawk_ancient",
       "display_name": "Tomahawk - Ancient",
-      "description": "Ancient throwing tomahawks.",
+      "description": "Ancient tomahawks for throwing.",
       "max_quantity": 200,
       "max_stack_size": 50,
       "weight": 0.0,
@@ -484,7 +484,7 @@
     {
       "name": "ammo_tomahawk_regular",
       "display_name": "Tomahawk - Regular",
-      "description": "Standard throwing tomahawks.",
+      "description": "Regular tomahawks for throwing.",
       "max_quantity": 200,
       "max_stack_size": 50,
       "weight": 0.0,
@@ -495,7 +495,7 @@
     },
     {
       "name": "ammo_varmint",
-      "display_name": "Rifle Cartridges - Varmint",
+      "display_name": "Varmint Cartridges - Regular",
       "description": "Regular .22 caliber cartridges for varmint rifles.",
       "max_quantity": 200,
       "max_stack_size": 50,
@@ -507,7 +507,7 @@
     },
     {
       "name": "ammo_varmint_tranquilizer",
-      "display_name": "Rifle Cartridges - Tranquilizer",
+      "display_name": "Varmint Cartridges - Tranquilizer",
       "description": "Tranquilizer cartridges for varmint rifles.",
       "max_quantity": 200,
       "max_stack_size": 50,
@@ -891,8 +891,8 @@
     },
     {
       "name": "semiauto_shotgun_long_barrel",
-      "display_name": "Semi-Auto Shotgun Long Barrel",
-      "description": "A long barrel made for the Semi-Auto Shotgun.",
+      "display_name": "Semi-Automatic Shotgun Long Barrel",
+      "description": "A long barrel made for the Semi-Automatic Shotgun.",
       "max_quantity": 20,
       "max_stack_size": 10,
       "weight": 1.0,
@@ -903,8 +903,8 @@
     },
     {
       "name": "semiauto_shotgun_wide_sight",
-      "display_name": "Semi-Auto Shotgun Wide Sight",
-      "description": "A wide sight made for the Semi-Auto Shotgun.",
+      "display_name": "Semi-Automatic Shotgun Wide Sight",
+      "description": "A wide sight made for the Semi-Automatic Shotgun.",
       "max_quantity": 20,
       "max_stack_size": 10,
       "weight": 1.0,
@@ -988,7 +988,7 @@
     {
       "name": "weapon_fishingrod",
       "display_name": "Fishing Rod",
-      "description": "Reusable fishing equipment.",
+      "description": "A rod for fishing.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 1.0,
@@ -1000,7 +1000,7 @@
     {
       "name": "weapon_kit_binoculars",
       "display_name": "Binoculars",
-      "description": "Reusable standard binoculars.",
+      "description": "Binoculars for viewing distant subjects.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 1.0,
@@ -1012,7 +1012,7 @@
     {
       "name": "weapon_kit_binoculars_improved",
       "display_name": "Improved Binoculars",
-      "description": "Reusable improved binoculars.",
+      "description": "Improved binoculars for viewing distant subjects.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 1.0,
@@ -1024,7 +1024,7 @@
     {
       "name": "weapon_kit_camera",
       "display_name": "Camera",
-      "description": "A reusable standard camera.",
+      "description": "A camera for taking photographs.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 1.0,
@@ -1036,7 +1036,7 @@
     {
       "name": "weapon_kit_camera_advanced",
       "display_name": "Advanced Camera",
-      "description": "A reusable advanced camera.",
+      "description": "An advanced camera for taking photographs.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 1.0,
@@ -1048,7 +1048,7 @@
     {
       "name": "weapon_kit_metal_detector",
       "display_name": "Metal Detector",
-      "description": "Reusable metal detecting equipment.",
+      "description": "A handheld metal detector.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 1.0,
@@ -1060,7 +1060,7 @@
     {
       "name": "weapon_lasso",
       "display_name": "Lasso",
-      "description": "A standard reusable lasso.",
+      "description": "A standard lasso.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 1.0,
@@ -1072,7 +1072,7 @@
     {
       "name": "weapon_lasso_reinforced",
       "display_name": "Reinforced Lasso",
-      "description": "A reusable reinforced lasso.",
+      "description": "A reinforced lasso.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 1.0,
@@ -1096,7 +1096,7 @@
     {
       "name": "weapon_melee_davy_lantern",
       "display_name": "Davy Lantern",
-      "description": "A reusable handheld Davy lantern.",
+      "description": "A handheld Davy lantern.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 1.0,
@@ -1156,7 +1156,7 @@
     {
       "name": "weapon_pistol_m1899",
       "display_name": "M1899 Pistol",
-      "description": "M1899 Pistol.",
+      "description": "A pistol with a capacity of 8 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1168,7 +1168,7 @@
     {
       "name": "weapon_pistol_mauser",
       "display_name": "Mauser Pistol",
-      "description": "Mauser Pistol.",
+      "description": "A pistol with a capacity of 10 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1180,7 +1180,7 @@
     {
       "name": "weapon_pistol_semiauto",
       "display_name": "Semi-Automatic Pistol",
-      "description": "Semi-Automatic Pistol.",
+      "description": "A pistol with a capacity of 8 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1192,7 +1192,7 @@
     {
       "name": "weapon_pistol_volcanic",
       "display_name": "Volcanic Pistol",
-      "description": "Volcanic Pistol.",
+      "description": "A pistol with a capacity of 8 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1204,7 +1204,7 @@
     {
       "name": "weapon_repeater_carbine",
       "display_name": "Carbine Repeater",
-      "description": "Carbine Repeater.",
+      "description": "A repeating rifle with a capacity of 7 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1216,7 +1216,7 @@
     {
       "name": "weapon_repeater_evans",
       "display_name": "Evans Repeater",
-      "description": "Evans Repeater.",
+      "description": "A repeating rifle with a capacity of 26 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1228,7 +1228,7 @@
     {
       "name": "weapon_repeater_henry",
       "display_name": "Litchfield Repeater",
-      "description": "Litchfield Repeater.",
+      "description": "A repeating rifle with a capacity of 16 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1240,7 +1240,7 @@
     {
       "name": "weapon_repeater_lancaster",
       "display_name": "Lancaster Repeater",
-      "description": "Lancaster Repeater.",
+      "description": "A repeating rifle with a capacity of 14 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1252,7 +1252,7 @@
     {
       "name": "weapon_revolver_cattleman",
       "display_name": "Cattleman Revolver",
-      "description": "A standard single-action revolver.",
+      "description": "A revolver with a capacity of 6 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1264,7 +1264,7 @@
     {
       "name": "weapon_revolver_doubleaction",
       "display_name": "Double-Action Revolver",
-      "description": "Double-Action Revolver.",
+      "description": "A revolver with a capacity of 6 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1276,7 +1276,7 @@
     {
       "name": "weapon_revolver_lemat",
       "display_name": "LeMat Revolver",
-      "description": "LeMat Revolver.",
+      "description": "A revolver with a capacity of 9 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1288,7 +1288,7 @@
     {
       "name": "weapon_revolver_navy",
       "display_name": "Navy Revolver",
-      "description": "Navy Revolver.",
+      "description": "A revolver with a capacity of 6 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1300,7 +1300,7 @@
     {
       "name": "weapon_revolver_schofield",
       "display_name": "Schofield Revolver",
-      "description": "A sturdy top-break revolver.",
+      "description": "A revolver with a capacity of 6 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1312,7 +1312,7 @@
     {
       "name": "weapon_rifle_boltaction",
       "display_name": "Bolt Action Rifle",
-      "description": "Bolt Action Rifle.",
+      "description": "A rifle with a capacity of 5 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1324,7 +1324,7 @@
     {
       "name": "weapon_rifle_elephant",
       "display_name": "Elephant Rifle",
-      "description": "Elephant Rifle.",
+      "description": "A rifle with a capacity of 2 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1336,7 +1336,7 @@
     {
       "name": "weapon_rifle_springfield",
       "display_name": "Springfield Rifle",
-      "description": "Springfield Rifle.",
+      "description": "A rifle with a capacity of 1 round.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1348,7 +1348,7 @@
     {
       "name": "weapon_rifle_varmint",
       "display_name": "Varmint Rifle",
-      "description": "Varmint Rifle.",
+      "description": "A rifle with a capacity of 14 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1360,7 +1360,7 @@
     {
       "name": "weapon_shotgun_doublebarrel",
       "display_name": "Double-Barreled Shotgun",
-      "description": "Double-Barreled Shotgun.",
+      "description": "A shotgun with a capacity of 2 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1372,7 +1372,7 @@
     {
       "name": "weapon_shotgun_pump",
       "display_name": "Pump-Action Shotgun",
-      "description": "Pump-Action Shotgun.",
+      "description": "A shotgun with a capacity of 5 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1384,7 +1384,7 @@
     {
       "name": "weapon_shotgun_repeating",
       "display_name": "Repeating Shotgun",
-      "description": "Repeating Shotgun.",
+      "description": "A shotgun with a capacity of 6 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1396,7 +1396,7 @@
     {
       "name": "weapon_shotgun_sawedoff",
       "display_name": "Sawed-Off Shotgun",
-      "description": "Sawed-Off Shotgun.",
+      "description": "A shotgun with a capacity of 2 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1407,8 +1407,8 @@
     },
     {
       "name": "weapon_shotgun_semiauto",
-      "display_name": "Semi-Auto Shotgun",
-      "description": "Semi-Auto Shotgun.",
+      "display_name": "Semi-Automatic Shotgun",
+      "description": "A shotgun with a capacity of 5 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1420,7 +1420,7 @@
     {
       "name": "weapon_sniperrifle_carcano",
       "display_name": "Carcano Rifle",
-      "description": "Carcano Rifle.",
+      "description": "A rifle with a capacity of 6 rounds.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1432,7 +1432,7 @@
     {
       "name": "weapon_sniperrifle_rollingblock",
       "display_name": "Rolling Block Rifle",
-      "description": "Rolling Block Rifle.",
+      "description": "A rifle with a capacity of 1 round.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 2.0,
@@ -1444,7 +1444,7 @@
     {
       "name": "weapon_thrown_ancient_tomahawk",
       "display_name": "Ancient Tomahawk",
-      "description": "An ancient throwing-tomahawk carrier.",
+      "description": "An ancient throwing tomahawk.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 1.0,
@@ -1456,7 +1456,7 @@
     {
       "name": "weapon_thrown_bolas",
       "display_name": "Bolas",
-      "description": "Unique Bolas carrier.",
+      "description": "Regular bolas for throwing.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 1.0,
@@ -1468,7 +1468,7 @@
     {
       "name": "weapon_thrown_bolas_hawkmoth",
       "display_name": "Hawkmoth Bolas",
-      "description": "Unique Bolas carrier.",
+      "description": "Hawkmoth bolas for throwing.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 1.0,
@@ -1480,7 +1480,7 @@
     {
       "name": "weapon_thrown_bolas_intertwined",
       "display_name": "Brookstone Bolas",
-      "description": "Unique Bolas carrier.",
+      "description": "Brookstone bolas for throwing.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 1.0,
@@ -1492,7 +1492,7 @@
     {
       "name": "weapon_thrown_bolas_ironspiked",
       "display_name": "Gravesend Bolas",
-      "description": "Unique Bolas carrier.",
+      "description": "Gravesend bolas for throwing.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 1.0,
@@ -1504,7 +1504,7 @@
     {
       "name": "weapon_thrown_dynamite",
       "display_name": "Dynamite",
-      "description": "Unique Dynamite carrier.",
+      "description": "A stick of dynamite for throwing.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 1.0,
@@ -1516,7 +1516,7 @@
     {
       "name": "weapon_thrown_molotov",
       "display_name": "Fire Bottle",
-      "description": "Unique Fire Bottle carrier.",
+      "description": "An incendiary bottle for throwing.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 1.0,
@@ -1528,7 +1528,7 @@
     {
       "name": "weapon_thrown_poisonbottle",
       "display_name": "Toxic Moonshine",
-      "description": "Unique Toxic Moonshine carrier.",
+      "description": "A toxic moonshine bottle for throwing.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 1.0,
@@ -1540,7 +1540,7 @@
     {
       "name": "weapon_thrown_throwing_knives",
       "display_name": "Throwing Knives",
-      "description": "A throwing-knife carrier.",
+      "description": "Knives for throwing.",
       "max_quantity": 20,
       "max_stack_size": 1,
       "weight": 0.5,

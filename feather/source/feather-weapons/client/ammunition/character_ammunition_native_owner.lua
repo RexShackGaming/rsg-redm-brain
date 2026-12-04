@@ -137,7 +137,7 @@ function WeaponCharacterAmmoNativeOwner.New(dependencies)
             if not WeaponNativeUtilityCatalog.DavyEnabled() or not WeaponNativeUtilityCollection then return nil,'native_davy_lantern_disabled' end
             return WeaponNativeUtilityCollection.New(utility,ped,identity,sealed)
         end
-        if Config.NativeAlphaRuntime~=true or GetConvarInt('feather_native_utility',0)~=1
+        if Config.NativeAlphaRuntime~=true or GetConvarInt('feather_native_utility',1)~=1
             or not owned or owned.cleaned or owned.ped~=ped
             or type(identity)~='table' or type(d.utility)~='function' then return nil,'native_utility_owner_unavailable' end
         for _,key in ipairs({'characterId','sessionId','epoch'}) do
@@ -162,11 +162,11 @@ function WeaponCharacterAmmoNativeOwner.New(dependencies)
         if camera and not WeaponNativeUtilityCatalog.CameraEnabled() then return nil,'native_camera_disabled' end
         if binoculars and not WeaponNativeUtilityCatalog.BinocularsEnabled() then return nil,'native_binoculars_disabled' end
         if davy and not WeaponNativeUtilityCatalog.DavyEnabled() then return nil,'native_davy_lantern_disabled' end
-        if reinforced and GetConvarInt('feather_native_lasso_reinforced',0)~=1 then return nil,'native_reinforced_lasso_disabled' end
+        if reinforced and GetConvarInt('feather_native_lasso_reinforced',1)~=1 then return nil,'native_reinforced_lasso_disabled' end
         owned.utilityAttempted=true
         local value,why=d.utility(ped,owned.identity,function(check)
-            return lease==owned and not owned.cleaned and GetConvarInt('feather_native_utility',0)==1
-                and (not reinforced or GetConvarInt('feather_native_lasso_reinforced',0)==1)
+            return lease==owned and not owned.cleaned and GetConvarInt('feather_native_utility',1)==1
+                and (not reinforced or GetConvarInt('feather_native_lasso_reinforced',1)==1)
                 and (not davy or WeaponNativeUtilityCatalog.DavyEnabled())
                 and (not binoculars or WeaponNativeUtilityCatalog.BinocularsEnabled())
                 and (not camera or WeaponNativeUtilityCatalog.CameraEnabled())

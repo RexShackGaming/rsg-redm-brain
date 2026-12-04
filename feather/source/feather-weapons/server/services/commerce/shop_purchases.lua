@@ -17,6 +17,10 @@ end
 local function Current(ticket,order)
     if not ticket or GetGameTimer() >= ticket.deadline or not Equal(ticket.order,order)
         or not IssuanceService.PurchaseAvailable() then return false end
+    local definition=WeaponDefinitionCatalog.weapons[ticket.spec.definitionId]
+    if definition and definition.slot=='utility' then
+        if not IssuanceService.PurchaseDefinition(ticket.spec.itemName) then return false end
+    end
     local c=ticket.context
     if not CoreAdapter.IsSessionCurrent(c.targetSource,c.sessionId,c.characterId)
         or (WeaponNativeEquipmentBindings and WeaponNativeEquipmentBindings.IsStopping(c.targetSource)) then return false end

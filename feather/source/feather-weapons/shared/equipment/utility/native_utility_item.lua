@@ -142,7 +142,7 @@ function U.ValidateLassoApproval(approval,catalog,bound)
         equipment={[slot]=copy(row)}},catalog,bound)
 end
 function U.AssignedSnapshot(snapshot,catalog,bound)
-    if WeaponNativeLassoPolicy and type(GetConvarInt)=='function' and GetConvarInt('feather_native_lasso_reinforced',0)==1 then
+    if WeaponNativeLassoPolicy and type(GetConvarInt)=='function' and GetConvarInt('feather_native_lasso_reinforced',1)==1 then
         return U.LassoAssigned(snapshot,catalog,bound)
     end
     return U.Assigned(snapshot,catalog.weapons.utility_lasso,bound)
@@ -175,7 +175,8 @@ function U.Prepare(snapshot,def,bound,intent)
     local row=intent.action=='equip' and snapshot.candidate or assigned and assigned.row
     if type(row)~='table' then return nil,'utility_owned_candidate_required' end
     if intent.action=='equip' then
-        if family and assigned then return nil,'one_equipped_lasso_required' end
+        if family and assigned and (intent.slot~=assigned.equipmentSlot or def.family~='lasso'
+            or row.id==assigned.row.id) then return nil,'one_equipped_lasso_required' end
         if intent.itemId~=row.id or (intent.selectedItemId~=nil and intent.selectedItemId~=row.id) then return nil,'utility_candidate_changed' end
         local projected,reason=U.Project(row,def,bound)
         if not projected then return nil,reason end
@@ -184,6 +185,7 @@ function U.Prepare(snapshot,def,bound,intent)
         return nil,'utility_selected_assignment_changed'
     end
     return {characterId=bound.characterId,action=intent.action,slot=intent.slot,utility=true,lassoFamily=family or nil,
+        replacing=intent.action=='equip' and family and assigned and true or nil,
         utilityId=row.id,utilityRevision=row.revision,before=copy(row.metadata),expected=copy(snapshot.expected),
         lifecycleSnapshot=copy(snapshot.equipment),brokenEquipmentContract=snapshot.brokenEquipmentContract,
         brokenPromotionContract=snapshot.brokenPromotionContract}

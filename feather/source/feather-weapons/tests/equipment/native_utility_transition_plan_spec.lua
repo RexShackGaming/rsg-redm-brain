@@ -24,3 +24,21 @@ intent={action='unequip',slot='weapon_utility',selectedItemId=200}
 assert(U.Prepare(snapshot,def,bound,intent))
 intent.selectedItemId=201; assert(not U.Prepare(snapshot,def,bound,intent))
 print('staged utility transition plan PASS: coherent full snapshots, exact candidate/assignment, immutable before-image, no reservation or writes')
+
+dofile('shared/equipment/utility/native_utility_policy.lua')
+dofile('shared/equipment/utility/native_lasso_policy.lua')
+Config.NativeAlphaRuntime=true;Config.CharacterAmmunitionEnabled=true
+Config.CharacterAmmoTransportEnabled=true;Config.NativeAlphaLifecycleWearEnabled=true
+GetConvarInt=function(name,default)
+ if name=='feather_native_utility' or name=='feather_native_lasso_reinforced' then return 1 end
+ return default
+end
+local reinforced=WeaponDefinitionCatalog.weapons.utility_lasso_reinforced
+snapshot.candidate=copy(row);snapshot.candidate.id=201;snapshot.candidate.itemName='weapon_lasso_reinforced'
+snapshot.candidate.metadata.weaponDefinitionId=reinforced.id;snapshot.candidate.metadata.serialNumber='R'
+local replacing=assert(U.Prepare(snapshot,reinforced,bound,{action='equip',slot='weapon_utility',itemId=201}))
+assert(replacing.replacing==true and replacing.utilityId==201 and replacing.expected.weapon_utility.itemId==200)
+assert(snapshot.utilityEquipment.equipment.utility.id==200 and snapshot.candidate.metadata.serialNumber=='R')
+assert(not U.Prepare(snapshot,reinforced,bound,{action='equip',slot='weapon_utility_secondary',itemId=201}),
+ 'replacement must target the incumbent slot, never a second equipped Lasso')
+print('Lasso replacement plan PASS: authorized candidate, incumbent snapshot and one occupied slot')

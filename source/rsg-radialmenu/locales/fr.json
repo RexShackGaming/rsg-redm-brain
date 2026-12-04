@@ -4,6 +4,7 @@
     "emergency_cooldown": "Vous devez attendre avant d'appuyer à nouveau sur le bouton d'urgence",
     "emergency_sent": "Alerte d'urgence envoyée",
     "emergency_alert": "%s %s %s a appuyé sur son bouton d'urgence !",
+    "emergency_blip": "Urgence médecin",
     "prefix_officer": "Officier",
     "prefix_medic": "Médecin",
     "menu_work": "Travail",

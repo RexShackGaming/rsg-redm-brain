@@ -41,6 +41,45 @@ for _,key in ipairs({'knife','machete','hammer','cleaver','hatchet'}) do
  assert(m.provenance.type=='purchase' and m.provenance.reference==request.orderId and #m.serialNumber>0)
 end
 assert(not IssuanceService.PurchaseDefinition('weapon_thrown_tomahawk'))
+
+dofile('shared/equipment/utility/native_utility_policy.lua')
+dofile('shared/equipment/utility/native_lasso_policy.lua')
+dofile('shared/equipment/utility/native_utility_catalog.lua')
+dofile('shared/equipment/utility/native_utility_item.lua')
+local originalConvar=GetConvarInt
+GetConvarInt=function(name,default)
+ if name=='feather_native_utility' or name=='feather_native_lasso_reinforced' then return 1 end
+ return default
+end
+for _,entry in ipairs({{'utility_lasso','weapon_lasso'},{'utility_lasso_reinforced','weapon_lasso_reinforced'}}) do
+ local purchase=IssuanceService.PreparePurchase(context,{orderId=request.orderId,itemName=entry[2],currency='dollars',total=200})
+ assert(purchase.ok,purchase.error and purchase.error.message)
+ local metadata=purchase.value.metadata
+ assert(metadata.weaponDefinitionId==entry[1] and metadata.ammo==nil and metadata.maintenance==nil)
+ assert(metadata.condition==100 and metadata.provenance.type=='purchase' and metadata.provenance.reference==request.orderId)
+end
+assert(not IssuanceService.PurchaseDefinition('weapon_kit_binoculars'),'other utilities remain outside commerce admission')
+for _,name in ipairs({'native_davy_lantern_policy','native_binoculars_policy','native_camera_policy',
+ 'native_advanced_camera_policy','native_improved_binoculars_policy','native_metal_detector_policy','native_fishing_rod_policy'}) do dofile('shared/equipment/utility/'..name..'.lua') end
+GetConvarInt=function() return 1 end
+for _,entry in ipairs({{'utility_binoculars_improved','weapon_kit_binoculars_improved'},
+ {'utility_camera_advanced','weapon_kit_camera_advanced'},{'utility_camera','weapon_kit_camera'},
+ {'utility_binoculars','weapon_kit_binoculars'},{'utility_davy_lantern','weapon_melee_davy_lantern'},
+ {'utility_metal_detector','weapon_kit_metal_detector'},{'utility_fishing_rod','weapon_fishingrod'}}) do
+ local purchase=IssuanceService.PreparePurchase(context,{orderId=request.orderId,itemName=entry[2],currency='dollars',total=1000})
+ assert(purchase.ok,purchase.error and purchase.error.message)
+ assert(purchase.value.metadata.weaponDefinitionId==entry[1] and purchase.value.metadata.ammo==nil)
+ assert(purchase.value.metadata.condition==100 and purchase.value.metadata.provenance.type=='purchase')
+end
+assert(not WeaponNativeUtilityCatalog.PurchaseProfile({id='utility_unknown'}),'unknown utility cannot enter commerce')
+GetConvarInt=originalConvar
+assert(IssuanceService.PurchaseDefinition('weapon_lasso'),'unset utility switches default on')
+GetConvarInt=function() return 0 end
+assert(not IssuanceService.PurchaseDefinition('weapon_lasso'),'disabled utility support refuses purchases')
+assert(not IssuanceService.PurchaseDefinition('weapon_lasso_reinforced'))
+assert(not IssuanceService.PurchaseDefinition('weapon_kit_binoculars_improved'))
+assert(not IssuanceService.PurchaseDefinition('weapon_kit_camera_advanced'))
+GetConvarInt=originalConvar
 dofile('shared/equipment/throwables/native_throwable_policy.lua');dofile('shared/equipment/throwables/native_throwable_item.lua')
 Config.NativeThrowableUnitsEnabled=true
 local tomahawk=IssuanceService.PreparePurchase(context,{orderId=request.orderId,itemName='weapon_thrown_tomahawk',currency='dollars',total=100})

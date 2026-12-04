@@ -104,6 +104,17 @@ function WeaponCharacterAmmoCatalog.Build(catalog,policy)
             or policy[p.id]~=p.capacity or nativeOwners[p.nativeAmmoName] then return nil,'unsupported_poison_knife_policy' end
         result.names[p.id]=p.nativeAmmoName;result.limits[p.id]=p.capacity
     end
+    if WeaponNativeThrowablePolicy and WeaponNativeThrowablePolicy.QuantityEnabled() then
+        for _,profile in ipairs(WeaponNativeThrowablePolicy.ExtendedProfiles()) do
+            local id=profile.ammunitionId
+            if policy[id]~=nil then
+                local accepted=WeaponNativeThrowablePolicy.QuantityProfile(catalog,profile.definitionId)
+                if not accepted or policy[id]~=profile.capacity or nativeOwners[profile.nativeAmmoName] then return nil,'unsupported_extended_throwable_policy' end
+                result.names[id]=profile.nativeAmmoName;result.limits[id]=profile.capacity;nativeOwners[profile.nativeAmmoName]=id
+                result.extendedThrowableContract=1
+            end
+        end
+    end
     for id in pairs(policy) do if result.limits[id]==nil then return nil,'unknown_policy_type' end end
     return result
 end

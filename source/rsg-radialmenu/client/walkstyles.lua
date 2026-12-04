@@ -7,8 +7,13 @@ local applied = {} -- [serverId] = { ped = handle, key = walkstyle }
 local function applyWalkstyle(ped, key)
     local ws = key and Config.Walkstyles[key]
     if not ws or not ped or ped == 0 or not DoesEntityExist(ped) then return false end
-    Citizen.InvokeNative(0x923583741DC87BCE, ped, ws[1]) -- _SET_PED_DESIRED_LOCO_FOR_MODEL
-    Citizen.InvokeNative(0x89F5E7ADECCCB49C, ped, ws[2]) -- _SET_PED_DESIRED_LOCO_MOTION_TYPE
+    -- always clear first so the previous style never stacks with the new one, and so
+    -- 'normal' returns the ped to its own archetype (full walk/run speed) instead of the
+    -- slower generic 'default' NPC archetype
+    Citizen.InvokeNative(0x4FD80C3DD84B817B, ped) -- _CLEAR_PED_DESIRED_LOCO_FOR_MODEL
+    Citizen.InvokeNative(0x58F7DB5BD8FA2288, ped) -- _CLEAR_PED_DESIRED_LOCO_MOTION_TYPE
+    if ws[1] then Citizen.InvokeNative(0x923583741DC87BCE, ped, ws[1]) end -- _SET_PED_DESIRED_LOCO_FOR_MODEL
+    if ws[2] then Citizen.InvokeNative(0x89F5E7ADECCCB49C, ped, ws[2]) end -- _SET_PED_DESIRED_LOCO_MOTION_TYPE
     return true
 end
 

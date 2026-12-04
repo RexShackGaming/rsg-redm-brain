@@ -1,12 +1,38 @@
 -- Default-off first throwable policy: no grant, slot mutation,
 -- native setter, pickup credit, item escrow or alternate ammunition ledger.
 WeaponNativeThrowablePolicy={}
+-- Prior native capacity/lifecycle acceptance is reused; pickup conversions are
+-- deliberately uncredited until separately confirmed in the quantity runtime.
+local extended={
+ {'throwable_tomahawk_ancient','ammo_tomahawk_ancient','WEAPON_THROWN_TOMAHAWK_ANCIENT','AMMO_TOMAHAWK_ANCIENT',1},
+ {'throwable_bolas','ammo_bolas_regular','WEAPON_THROWN_BOLAS','AMMO_BOLAS',3},
+ {'throwable_bolas_hawkmoth','ammo_bolas_hawkmoth','WEAPON_THROWN_BOLAS_HAWKMOTH','AMMO_BOLAS_HAWKMOTH',3},
+ {'throwable_bolas_ironspiked','ammo_bolas_ironspiked','WEAPON_THROWN_BOLAS_IRONSPIKED','AMMO_BOLAS_IRONSPIKED',3},
+ {'throwable_bolas_intertwined','ammo_bolas_intertwined','WEAPON_THROWN_BOLAS_INTERTWINED','AMMO_BOLAS_INTERTWINED',3},
+ {'throwable_dynamite','ammo_dynamite','WEAPON_THROWN_DYNAMITE','AMMO_DYNAMITE',8},
+ {'throwable_molotov','ammo_molotov','WEAPON_THROWN_MOLOTOV','AMMO_MOLOTOV',8},
+ {'throwable_poisonbottle','ammo_poisonbottle','WEAPON_THROWN_POISONBOTTLE','AMMO_POISONBOTTLE',8},
+}
+function WeaponNativeThrowablePolicy.ExtendedProfiles()
+    local result={}
+    for i,row in ipairs(extended) do result[i]={definitionId=row[1],ammunitionId=row[2],nativeWeaponName=row[3],nativeAmmoName=row[4],capacity=row[5]} end
+    return result
+end
 function WeaponNativeThrowablePolicy.KnivesEnabled()
     return WeaponNativeThrowablePolicy.QuantityEnabled() and type(GetConvarInt)=='function'
         and GetConvarInt('feather_throwing_knife_quantities',1)==1 or false
 end
 function WeaponNativeThrowablePolicy.QuantityProfile(catalog,id)
     if id==nil or id=='throwable_tomahawk' then return WeaponNativeThrowablePolicy.Resolve(catalog) end
+    for _,profile in ipairs(extended) do if id==profile[1] then
+        if not WeaponNativeThrowablePolicy.QuantityEnabled() then return nil,'throwable_quantities_disabled' end
+        local w=catalog and catalog.weapons and catalog.weapons[id]
+        local a=catalog and catalog.ammunition and catalog.ammunition[profile[2]]
+        if not w or w.id~=id or w.slot~='throwable' or w.nativeWeaponName~=profile[3] or w.ammunitionType~=profile[2]
+            or not a or a.id~=profile[2] or a.itemName~=a.id or a.nativeAmmoName~=profile[4] or a.maxTotal~=profile[5] then
+            return nil,'unsupported_extended_throwable_profile' end
+        return {definition=w,ammunition=a,recoveryVerified=false}
+    end end
     if id~='throwable_throwing_knives' or not WeaponNativeThrowablePolicy.KnivesEnabled() then return nil,'knife_quantities_disabled' end
     local w=catalog and catalog.weapons and catalog.weapons[id]
     local a=catalog and catalog.ammunition and catalog.ammunition.ammo_throwing_knives_regular

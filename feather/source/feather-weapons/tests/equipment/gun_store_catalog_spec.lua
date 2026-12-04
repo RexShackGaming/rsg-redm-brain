@@ -28,6 +28,39 @@ assert(items.weapon_shotgun_pump.unitPrice==1688)
 assert(items.ammo_revolver_regular.packSize==50 and items.ammo_rifle_regular.packSize==20)
 assert(items.ammo_repeater_regular.packSize==50 and items.ammo_shotgun_regular.packSize==25)
 assert(items.ammo_varmint.packSize==50 and items.gun_oil.unitPrice==25)
+dofile(root..'/shared/equipment/utility/native_utility_policy.lua')
+dofile(root..'/shared/equipment/utility/native_lasso_policy.lua')
+dofile(root..'/shared/equipment/utility/native_utility_catalog.lua')
+local originalConvar=GetConvarInt
+GetConvarInt=function(name,default)
+ if name=='feather_native_utility' or name=='feather_native_lasso_reinforced' then return 1 end
+ return default
+end
+local utilityShop=build();assert(utilityShop.ok,utilityShop.message)
+local utilityOffers={}
+for _,offer in ipairs(utilityShop.value.stores[1].offers) do utilityOffers[offer.itemName]=offer end
+assert(utilityOffers.weapon_lasso.unitPrice==200 and utilityOffers.weapon_lasso_reinforced.unitPrice==500)
+assert(utilityOffers.weapon_lasso.category=='utility' and utilityOffers.weapon_lasso.maximumQuantity==1)
+assert(utilityOffers.weapon_lasso_reinforced.category=='utility' and utilityOffers.weapon_lasso_reinforced.maximumQuantity==1)
+for _,name in ipairs({'native_davy_lantern_policy','native_binoculars_policy','native_camera_policy',
+ 'native_advanced_camera_policy','native_improved_binoculars_policy','native_metal_detector_policy','native_fishing_rod_policy'}) do dofile(root..'/shared/equipment/utility/'..name..'.lua') end
+GetConvarInt=function() return 1 end
+local expanded=build();assert(expanded.ok,expanded.message)
+local expandedOffers={};for _,offer in ipairs(expanded.value.stores[1].offers) do expandedOffers[offer.itemName]=offer end
+assert(expandedOffers.weapon_kit_binoculars_improved.unitPrice==1000)
+assert(expandedOffers.weapon_kit_camera_advanced.unitPrice==1500)
+assert(expandedOffers.weapon_kit_binoculars_improved.maximumQuantity==1 and expandedOffers.weapon_kit_camera_advanced.category=='utility')
+for name,price in pairs({weapon_kit_camera=1000,weapon_kit_binoculars=500,weapon_melee_davy_lantern=300,
+ weapon_fishingrod=200,weapon_kit_metal_detector=2500}) do
+ assert(expandedOffers[name].unitPrice==price and expandedOffers[name].category=='utility' and expandedOffers[name].maximumQuantity==1)
+end
+GetConvarInt=originalConvar
+assert(#build().value.stores[1].offers==120,'all accepted utilities are available with unset switches')
+local utilityGates={feather_native_utility=true,feather_native_lasso_reinforced=true,feather_native_davy_lantern=true,
+ feather_native_binoculars=true,feather_native_camera=true,feather_native_camera_advanced=true,
+ feather_native_binoculars_improved=true,feather_native_metal_detector=true,feather_native_fishing_rod=true}
+GetConvarInt=function(name,default) if utilityGates[name] then return 0 end;return default end
+assert(#build().value.stores[1].offers==111,'disabled utilities remain hidden')
 local config=copy(baseline);config.ammunition.ammo_revolver_regular.price=.62
 local changed=build(config);assert(changed.ok)
 for _,offer in ipairs(changed.value.stores[1].offers) do

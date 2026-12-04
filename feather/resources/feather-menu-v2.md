@@ -1,8 +1,8 @@
 # feather-menu-v2
 
-Version 2.0.0-alpha.11. A focused, reactive menu system for Feather Framework and standalone RedM resources
+Version 2.0.0-alpha.12. A focused, reactive menu system for Feather Framework and standalone RedM resources
 
-Current version: **2.0.0-alpha.11**. Keeps empty numeric drafts finite and restores invalid values on commit. Build RedM menus from your resource's client-side Lua. Feather Menu v2 draws the menu, manages input and focus, and tells your code when the player changes something. Your resource decides what those changes mean. **Status:** Contract 1 alpha, with the required element set and accepted dro
+Current version: **2.0.0-alpha.12**. Aligns row controls and adds themed numeric steppers while preserving native numeric bounds and invalid-draft handling. Build RedM menus from your resource's client-side Lua. Feather Menu v2 draws the menu, manages input and focus, and tells your code when the player changes something. Your resource decides what those changes mean. **Status:** Contract 1 alpha,
 
 Source: https://github.com/FeatherFramework/feather-menu-v2
 

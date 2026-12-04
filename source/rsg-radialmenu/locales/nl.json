@@ -4,6 +4,7 @@
     "emergency_cooldown": "Je moet wachten voordat je de noodknop opnieuw indrukt",
     "emergency_sent": "Noodmelding verzonden",
     "emergency_alert": "%s %s %s heeft op de noodknop gedrukt!",
+    "emergency_blip": "Noodgeval dokter",
     "prefix_officer": "Agent",
     "prefix_medic": "Dokter",
     "menu_work": "Werk",

@@ -174,9 +174,7 @@ CreateThread(function()
     end
 end)
 
-AddEventHandler('onResourceStop', function(res)
-    if res == GetCurrentResourceName() and inRadialMenu then SetNuiFocus(false, false) end
-end)
+
 
 ---------------------------------------------------------------------
 -- NUI callbacks
@@ -216,7 +214,7 @@ RegisterNetEvent('rsg-radialmenu:client:noPlayers', function()
     RSGCore.Functions.Notify({ title = locale('notify_title'), description = locale('no_one_nearby'), type = 'error', duration = 5000 })
 end)
 
-local function sendEmergency(allowedJobs, prefix)
+local function sendEmergency(allowedJobs, prefix, toMedics)
     local pd = RSGCore.Functions.GetPlayerData()
     if not pd.job or not allowedJobs[pd.job.name] then return end
 
@@ -227,8 +225,13 @@ local function sendEmergency(allowedJobs, prefix)
     end
     lastEmergency = now
 
-    local msg = locale('emergency_alert', locale(prefix), pd.charinfo.firstname, pd.charinfo.lastname)
-    TriggerServerEvent('rsg-lawman:server:lawmanAlert', msg)
+    if toMedics then
+        -- the server checks the job, builds the message and sends it to on-duty medics
+        TriggerServerEvent('rsg-radialmenu:server:medicEmergency')
+    else
+        local msg = locale('emergency_alert', locale(prefix), pd.charinfo.firstname, pd.charinfo.lastname)
+        TriggerServerEvent('rsg-lawman:server:lawmanAlert', msg)
+    end
     RSGCore.Functions.Notify({ title = locale('notify_title'), description = locale('emergency_sent'), type = 'success', duration = 5000 })
 end
 
@@ -237,8 +240,30 @@ RegisterNetEvent('rsg-radialmenu:client:SendLawmanEmergencyAlert', function()
 end)
 
 RegisterNetEvent('rsg-radialmenu:client:SendMedicEmergencyAlert', function()
-    sendEmergency(Config.MedicJobs, 'prefix_medic')
+    sendEmergency(Config.MedicJobs, 'prefix_medic', true)
+end)
+
+-- received by on-duty medics when another medic presses the emergency button
+local emergencyBlips = {}
+
+RegisterNetEvent('rsg-radialmenu:client:medicEmergency', function(coords, text)
+    if type(coords) ~= 'vector3' or type(text) ~= 'string' then return end
+    RSGCore.Functions.Notify({ title = locale('notify_title'), description = text, type = 'error', duration = 10000 })
+    local blip = BlipAddForCoords(1664425300, coords.x, coords.y, coords.z) -- same blip style as rsg-medic alerts
+    SetBlipSprite(blip, `blip_ambient_companion`, true)
+    SetBlipLabel(blip, locale('emergency_blip'))
+    emergencyBlips[blip] = true
+    SetTimeout(Config.EmergencyBlipTime * 1000, function()
+        emergencyBlips[blip] = nil
+        if DoesBlipExist(blip) then RemoveBlip(blip) end
+    end)
 end)
 
 exports('AddOption', AddOption)
 exports('RemoveOption', RemoveOption)
+
+AddEventHandler('onResourceStop', function(res)
+    if res ~= GetCurrentResourceName() then return end
+    if inRadialMenu then SetNuiFocus(false, false) end
+    for blip in pairs(emergencyBlips) do if DoesBlipExist(blip) then RemoveBlip(blip) end end
+end)

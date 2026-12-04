@@ -192,7 +192,7 @@ function WeaponNativeThrowableItem.AssignedQuantity(snapshot,catalog,identity,li
     local pools,why=WeaponCharacterAmmunition.Validate(snapshot.pools,limits)
     if not pools then return nil,why end
     return {contract=3,identity=copy(identity),ledgerRevision=snapshot.revision,
-        ammunitionId=ammoId,fundedQuantity=pools[ammoId],units={},pickupCredits=true}
+        ammunitionId=ammoId,fundedQuantity=pools[ammoId],units={},pickupCredits=profile.recoveryVerified~=false}
 end
 
 function WeaponNativeThrowableItem.PrepareUnits(snapshot,catalog,identity,intent)
