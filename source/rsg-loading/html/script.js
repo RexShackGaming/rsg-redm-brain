@@ -1,3 +1,8 @@
+/*
+ * Copyright (C) 2026 RexShackGaming
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Free software under the GNU GPL v3 or later, WITHOUT ANY WARRANTY. See LICENSE.
+ */
 const progressFill = document.getElementById('progressFill');
 const percentText = document.getElementById('percentText');
 const statusText = document.getElementById('statusText');
@@ -5,16 +10,15 @@ const tipText = document.getElementById('tipText');
 const clockEl = document.getElementById('clock');
 const brandTitle = document.getElementById('brandTitle');
 const brandSubtitle = document.getElementById('brandSubtitle');
-const footerResourceName = document.getElementById('footerResourceName');
+const footerName = document.getElementById('footerName');
 
 // UI text comes from the locale files in ../locales/<lang>.json (language set by Config.Locale in config.lua).
 let locale = { status_ready: '', tips: [] };
 let finished = false;
 const timers = [];
 const every = (fn, ms) => { const id = setInterval(fn, ms); timers.push(id); return id; };
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
 
-let tipIndex = 0;
-let tipInterval = null;
 let tipDelay = 5000;
 
 function applyLocale(data) {
@@ -23,15 +27,12 @@ function applyLocale(data) {
   brandTitle.textContent = locale.brand_title;
   brandSubtitle.textContent = locale.brand_subtitle;
   statusText.textContent = locale.status_loading;
-  footerResourceName.textContent = locale.footer_resource_name;
+  footerName.textContent = locale.footer_name;
 
-  if (locale.tips.length) {
-    tipText.textContent = locale.tips[0];
-  }
-
-  if (tipInterval) clearInterval(tipInterval);
+  tipText.textContent = locale.tips[0] || '';
   if (locale.tips.length < 2) return;
-  tipInterval = every(() => {
+  let tipIndex = 0;
+  every(() => {
     tipIndex = (tipIndex + 1) % locale.tips.length;
     tipText.style.opacity = 0;
     setTimeout(() => {
@@ -41,15 +42,13 @@ function applyLocale(data) {
   }, tipDelay);
 }
 
-tipText.style.transition = 'opacity 0.25s ease';
-
 // Background image(s) — "background_image" in config.json (or a theme's background) may be a
 // single path/URL or a list for a slideshow. Images that fail to load are skipped.
 function applyBackground(cfg) {
   const bg = document.getElementById('bg-image');
   if (!bg || !cfg) return;
   if (typeof cfg.background_dim === 'number') {
-    bg.style.setProperty('--bg-dim', Math.max(0, Math.min(1, cfg.background_dim)));
+    bg.style.setProperty('--bg-dim', clamp01(cfg.background_dim));
   }
   const raw = cfg.background_image;
   const list = (Array.isArray(raw) ? raw : Object.values(raw && typeof raw === 'object' ? raw : { 1: raw }))
@@ -92,7 +91,6 @@ function applyExtras(cfg, L) {
 
   const info = (window.nuiHandoverData || {}).rsgLoading;
   if (info) {
-    document.getElementById('serverName').textContent = info.serverName || '';
     document.getElementById('playerCount').textContent = fmt(L.ui_players, info.players, info.maxPlayers);
     document.getElementById('serverInfo').classList.remove('hidden');
   }
@@ -106,11 +104,12 @@ function applyExtras(cfg, L) {
   const music = document.getElementById('music');
   if (cfg.music && music) {
     music.src = cfg.music;
-    music.volume = Math.max(0, Math.min(1, typeof cfg.music_volume === 'number' ? cfg.music_volume : 0.25));
-    music.play().catch(() => {});
+    music.volume = clamp01(typeof cfg.music_volume === 'number' ? cfg.music_volume : 0.25);
     const hint = document.getElementById('musicHint');
     hint.textContent = L.ui_music_hint || '';
-    hint.classList.remove('hidden');
+    // only show the SPACE hint if there is something to play
+    music.addEventListener('canplay', () => hint.classList.remove('hidden'), { once: true });
+    music.play().catch(() => {});
     window.addEventListener('keydown', (e) => {
       if (e.code !== 'Space') return;
       if (music.paused) music.play().catch(() => {}); else music.pause();
@@ -137,7 +136,7 @@ function numbered(dict, prefix) {
   return out;
 }
 
-// Load the selected ox_lib locale, with any missing keys filled from en.json.
+// Load the selected locale, with any missing keys filled from en.json.
 function loadLocale(lang) {
   const code = String(lang || 'en').toLowerCase();
   const reqs = [getJSON('../locales/en.json')];
@@ -150,9 +149,11 @@ Promise.all([getJSON('config.json'), loadLuaConfig()]).then(([cfg, luaCfg]) => {
     tipDelay = cfg.tip_interval_seconds * 1000;
   }
   // Safety net: auto-close if the game never signals completion. 0 = disabled.
-  const autoClose = typeof cfg.auto_close_seconds === 'number' ? cfg.auto_close_seconds : 120;
+  const autoClose = typeof cfg.auto_close_seconds === 'number' ? cfg.auto_close_seconds : 0;
   if (autoClose > 0) setTimeout(finishLoading, autoClose * 1000);
   loadLocale(luaCfg.Locale).then((L) => {
+    // the screen may already have closed while files were loading; don't start timers or music then
+    if (finished) return;
     const lang = String(luaCfg.Locale || 'en');
     document.documentElement.lang = lang;
     document.title = L.ui_page_title || '';
@@ -161,7 +162,8 @@ Promise.all([getJSON('config.json'), loadLuaConfig()]).then(([cfg, luaCfg]) => {
       brand_subtitle: L.ui_brand_subtitle || '',
       status_loading: L.ui_status_loading || '',
       status_ready: L.ui_status_ready || '',
-      footer_resource_name: L.ui_footer_resource_name || '',
+      // server name from the handover; the locale text is the fallback (Config.ServerInfo = false, browser preview)
+      footer_name: ((window.nuiHandoverData || {}).rsgLoading || {}).serverName || L.ui_footer_name || '',
       tips: numbered(L, 'ui_tip_')
     };
     const picked = pickTheme(luaCfg);
@@ -209,9 +211,9 @@ function parseLuaConfig(src) {
       toks.push({ t: 'str', v: out }); i = j + 1; continue;
     }
     const lb = src.slice(i).match(/^\[(=*)\[/);
-    if (lb) { const end = src.indexOf(']' + lb[1] + ']', i); toks.push({ t: 'str', v: src.slice(i + lb[0].length, end).replace(/^\n/, '') }); i = end + lb[1].length + 2; continue; }
+    if (lb) { let end = src.indexOf(']' + lb[1] + ']', i); if (end < 0) end = src.length; toks.push({ t: 'str', v: src.slice(i + lb[0].length, end).replace(/^\n/, '') }); i = end + lb[1].length + 2; continue; }
     const num = src.slice(i).match(/^-?(0x[0-9a-fA-F]+|\d+\.?\d*(e[+-]?\d+)?)/);
-    if (num && (c === '-' ? /[\d]/.test(src[i + 1]) : true) && /[\d-]/.test(c)) { toks.push({ t: 'num', v: Number(num[0]) }); i += num[0].length; continue; }
+    if (num) { toks.push({ t: 'num', v: Number(num[0]) }); i += num[0].length; continue; }
     const id = src.slice(i).match(/^[A-Za-z_][A-Za-z0-9_]*/);
     if (id) { toks.push({ t: 'id', v: id[0] }); i += id[0].length; continue; }
     toks.push({ t: 'p', v: c }); i++;
@@ -339,7 +341,7 @@ function startParticles(kind, density) {
   const layer = document.getElementById('particles');
   if (!layer) return;
   let mult = typeof density === 'number' ? Math.max(0.1, Math.min(1, density)) : 1;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) mult = Math.min(mult, 0.3);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) mult = Math.min(mult, 0.3);
   if (kind === 'fireworks') return startFireworks(layer, mult);
   const glyph = { snow: '❄', bats: '🦇', petals: '✿', leaves: '❦', fireflies: '●' }[kind];
   if (!glyph) return;
@@ -362,6 +364,7 @@ function startParticles(kind, density) {
 function startFireworks(layer, mult = 1) {
   const colors = ['#ffd86b', '#ff5e8a', '#6bd5ff', '#b98bff', '#7dff9a', '#ffffff', '#ff9e4a'];
   function burst() {
+    if (finished) return;
     const x = 10 + Math.random() * 80;   // vw
     const y = 10 + Math.random() * 45;   // vh (upper half of screen)
     const color = colors[Math.floor(Math.random() * colors.length)];
@@ -370,9 +373,11 @@ function startFireworks(layer, mult = 1) {
     rocket.style.left = x + 'vw';
     rocket.style.setProperty('--fw-rise', (100 - y) + 'vh');
     rocket.style.background = color;
+    rocket.style.color = color; // glow uses currentColor
     layer.appendChild(rocket);
     setTimeout(() => {
       rocket.remove();
+      if (finished) return;
       const sparks = Math.max(8, Math.round((26 + Math.floor(Math.random() * 18)) * mult));
       const radius = 70 + Math.random() * 90;
       for (let n = 0; n < sparks; n++) {
@@ -410,21 +415,23 @@ every(updateClock, 1000 * 30);
 
 // Fallback simulated progress in case loadProgress events never fire
 // (e.g. previewing this loading screen outside of RedM).
-let simulated = 0;
+const SIM_START_DELAY = 3000; // give real progress a chance to arrive first
+const startedAt = Date.now();
+let progress = 0;
 let receivedRealProgress = false;
 const simInterval = every(() => {
   if (receivedRealProgress || finished) {
     clearInterval(simInterval);
     return;
   }
-  simulated = Math.min(simulated + Math.random() * 4, 96);
-  setProgress(simulated);
+  if (Date.now() - startedAt < SIM_START_DELAY) return;
+  setProgress(Math.min(progress + Math.random() * 4, 96));
 }, 200);
 
 function setProgress(pct) {
-  pct = Math.max(0, Math.min(100, pct));
-  progressFill.style.width = pct + '%';
-  percentText.textContent = Math.floor(pct) + '%';
+  progress = Math.max(progress, Math.min(100, pct)); // the bar never goes backwards
+  progressFill.style.width = progress + '%';
+  percentText.textContent = Math.floor(progress) + '%';
 }
 
 window.addEventListener('message', (event) => {
@@ -441,7 +448,7 @@ window.addEventListener('message', (event) => {
     finishLoading();
   }
 
-  if (typeof data.statusText === 'string') {
+  if (typeof data.statusText === 'string' && !finished) {
     statusText.textContent = data.statusText;
   }
 });
@@ -451,7 +458,7 @@ function finishLoading() {
   finished = true;
   timers.forEach(clearInterval);
   setProgress(100);
-  statusText.textContent = locale.status_ready;
+  if (locale.status_ready) statusText.textContent = locale.status_ready;
   fadeOutMusic();
   setTimeout(() => {
     const layer = document.getElementById('particles');
@@ -460,6 +467,6 @@ function finishLoading() {
       window.invokeNative('shutdownLoadingScreenNui');
     }
     document.getElementById('root').classList.add('hidden');
-  }, 400);
+  }, 1200); // long enough to read the ready text
 }
 

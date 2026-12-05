@@ -71,9 +71,11 @@ end
 
 local deleteCooldown = {}
 local selecting = {} -- [src] = true while a character login is in progress (blocks double-clicks)
+local loadingSlots = {} -- [src] = true while a slot list is being built (blocks request spam)
 AddEventHandler('playerDropped', function()
     deleteCooldown[source] = nil
     selecting[source] = nil
+    loadingSlots[source] = nil
 end)
 
 local function OwnsCharacter(license, citizenid)
@@ -94,15 +96,25 @@ end
 RegisterNetEvent('rsg-character:server:RequestCharacterSlots', function()
     local src = source
     if RSGCore.Functions.GetPlayer(src) then return end -- character select is only for logged-out players
+    if loadingSlots[src] then return end -- the pending request answers
+    loadingSlots[src] = true
     CreatorSessions[src] = nil
     RSG.SetPrivateBucket(src)
 
+    local function Reply()
+        local ok, err = pcall(SendSlots, src)
+        loadingSlots[src] = nil
+        if not ok then
+            print(('^1[rsg-character] could not load character slots for %s: %s^7'):format(src, tostring(err)))
+        end
+    end
+
     if RSGCore.Functions.GetIdentifier(src, 'license') then
-        SendSlots(src)
+        Reply()
     else
         -- identifiers can lag a moment behind the first request on connect
         SetTimeout(1500, function()
-            if GetPlayerName(src) then SendSlots(src) end
+            if GetPlayerName(src) then Reply() else loadingSlots[src] = nil end
         end)
     end
 end)

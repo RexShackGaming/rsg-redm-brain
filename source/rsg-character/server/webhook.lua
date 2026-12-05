@@ -10,8 +10,9 @@ local function processQueue()
 
     local job = table.remove(queue, 1)
     PerformHttpRequest(job.url, function(statusCode, _, headers)
-        if statusCode == 429 and headers and headers['Retry-After'] then
-            local retryAfter = tonumber(headers['Retry-After']) or 1
+        local retryHeader = headers and (headers['Retry-After'] or headers['retry-after'])
+        if statusCode == 429 and retryHeader then
+            local retryAfter = tonumber(retryHeader) or 1
             table.insert(queue, 1, job)
             SetTimeout(math.floor((retryAfter * 1000) + 250), function()
                 sending = false

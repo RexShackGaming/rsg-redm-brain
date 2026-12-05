@@ -13,12 +13,6 @@
         "beard_color": "Baardkleur",
         "makeup": "Make-up",
         "appearance": "Uiterlijk",
-        "slim": "Slank",
-        "sporty": "Sportief",
-        "medium": "Gemiddeld",
-        "fat": "Dik",
-        "strong": "Sterk",
-        "face_width": "Gezichtsbreedte",
         "skin_tone": "Huidskleur",
         "eyes": "Ogen",
         "eyelids": "Oogleden",
@@ -32,12 +26,10 @@
         "chin": "Kin",
         "defects": "Gebreken",
         "hair": "Haar",
-        "beard": "Baard",
         "type": "Type",
         "visibility": "Zichtbaarheid",
         "color_palette": "Kleurenpalet ",
         "color_firstrate": "Primaire kleur",
-        "eyebrow": "Wenkbrauwen",
         "nose_curvature": "Neuskromming",
         "up_down": "OMHOOG / OMLAAG",
         "left_right": "links / rechts",
@@ -67,10 +59,8 @@
         "eyeliners": "Eyeliners",
         "eyeliners_id": "Kleur eyeliner",
         "eyeliners_c1": "Hoofdkleur eyeliner",
-        "save": "Opslaan",
         "options": "Opties",
         "align": "top-left",
-        "style": "Stijl ",
         "color": "Kleur ",
         "size": "Grootte",
         "width": "Breedte ",
@@ -324,7 +314,12 @@
             "female": "Vrouw"
         },
         "loading": "Je personage wordt gemaakt...",
-        "play_loading": "Je personage wordt geladen..."
+        "play_loading": "Je personage wordt geladen...",
+        "slot": "Plek %s van %s",
+        "hints": {
+            "browse": "Bladeren",
+            "select": "Kiezen"
+        }
     },
     "spawn": {
         "title": "Waar wil je spawnen?",
@@ -353,9 +348,13 @@
             "reset": "Resetten",
             "reset_title": "Camera naar standaard resetten"
         },
-        "total": "TOTAAL",
         "cancel": "Annuleren",
-        "confirm": "Bevestigen"
+        "confirm": "Bevestigen",
+        "day": "Dag",
+        "month": "Maand",
+        "year": "Jaar",
+        "required": "Dit veld is verplicht",
+        "date_range": "De datum moet tussen %s en %s liggen"
     },
     "clothing_validation": {
         "title": "Fout",
@@ -513,6 +512,7 @@
         "declined": "Het outfit is niet geaccepteerd.",
         "failed": "Het outfit kon niet worden gedeeld (ander lichaamstype of garderobe vol).",
         "done_sender": "Outfit gedeeld.",
-        "done_target": "Outfit toegevoegd aan je garderobe."
+        "done_target": "Outfit toegevoegd aan je garderobe.",
+        "cooldown": "Wacht even voordat je nog een outfit deelt."
     }
 }

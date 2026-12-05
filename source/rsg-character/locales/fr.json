@@ -13,12 +13,6 @@
         "beard_color": "Couleur de barbe",
         "makeup": "Maquillage",
         "appearance": "Apparence",
-        "slim": "Mince",
-        "sporty": "Sportif",
-        "medium": "Moyen",
-        "fat": "Gros",
-        "strong": "Costaud",
-        "face_width": "Largeur du visage",
         "skin_tone": "Teint",
         "eyes": "Yeux",
         "eyelids": "Paupières",
@@ -32,12 +26,10 @@
         "chin": "Menton",
         "defects": "Défauts",
         "hair": "Cheveux",
-        "beard": "Barbe",
         "type": "Type",
         "visibility": "Visibilité",
         "color_palette": "Palette de couleurs ",
         "color_firstrate": "Couleur principale",
-        "eyebrow": "Sourcils",
         "nose_curvature": "Courbure du nez",
         "up_down": "HAUT / BAS",
         "left_right": "gauche / droite",
@@ -67,10 +59,8 @@
         "eyeliners": "Eye-liners",
         "eyeliners_id": "Couleur de l'eye-liner",
         "eyeliners_c1": "Couleur principale de l'eye-liner",
-        "save": "Enregistrer",
         "options": "Options",
         "align": "top-left",
-        "style": "Style ",
         "color": "Couleur ",
         "size": "Taille",
         "width": "Largeur ",
@@ -324,7 +314,12 @@
             "female": "Femme"
         },
         "loading": "Création de ton personnage...",
-        "play_loading": "Chargement de ton personnage..."
+        "play_loading": "Chargement de ton personnage...",
+        "slot": "Emplacement %s sur %s",
+        "hints": {
+            "browse": "Parcourir",
+            "select": "Choisir"
+        }
     },
     "spawn": {
         "title": "Où veux-tu apparaître ?",
@@ -353,9 +348,13 @@
             "reset": "Réinitialiser",
             "reset_title": "Réinitialiser la caméra"
         },
-        "total": "TOTAL",
         "cancel": "Annuler",
-        "confirm": "Confirmer"
+        "confirm": "Confirmer",
+        "day": "Jour",
+        "month": "Mois",
+        "year": "Année",
+        "required": "Ce champ est obligatoire",
+        "date_range": "La date doit être comprise entre %s et %s"
     },
     "clothing_validation": {
         "title": "Erreur",
@@ -513,6 +512,7 @@
         "declined": "La tenue n'a pas été acceptée.",
         "failed": "La tenue n'a pas pu être partagée (morphologie différente ou garde-robe pleine).",
         "done_sender": "Tenue partagée.",
-        "done_target": "Tenue ajoutée à ta garde-robe."
+        "done_target": "Tenue ajoutée à ta garde-robe.",
+        "cooldown": "Veuillez patienter avant de partager une autre tenue."
     }
 }

@@ -60,36 +60,16 @@ local BodyFunctions = {
 }
 
 local FaceFunctions = {
-    ["eyes"] = function()
-        OpenEyesMenu()
-    end,
-    ["eyelids"] = function()
-        OpenEyelidsMenu()
-    end,
-    ["eyebrows"] = function()
-        OpenEyebrowsMenu()
-    end,
-    ["nose"] = function()
-        OpenNoseMenu()
-    end,
-    ["mouth"] = function()
-        OpenMouthMenu()
-    end,
-    ["cheekbones"] = function()
-        OpenCheekbonesMenu()
-    end,
-    ["jaw"] = function()
-        OpenJawMenu()
-    end,
-    ["ears"] = function()
-        OpenEarsMenu()
-    end,
-    ["chin"] = function()
-        OpenChinMenu()
-    end,
-    ["defects"] = function()
-        OpenDefectsMenu()
-    end
+    ["eyes"] = function() OpenEyesMenu() end,
+    ["eyelids"] = function() OpenEyelidsMenu() end,
+    ["eyebrows"] = function() OpenEyebrowsMenu() end,
+    ["nose"] = function() OpenNoseMenu() end,
+    ["mouth"] = function() OpenMouthMenu() end,
+    ["cheekbones"] = function() OpenCheekbonesMenu() end,
+    ["jaw"] = function() OpenJawMenu() end,
+    ["ears"] = function() OpenEarsMenu() end,
+    ["chin"] = function() OpenChinMenu() end,
+    ["defects"] = function() OpenDefectsMenu() end
 }
 
 local HairFunctions = {
@@ -98,54 +78,6 @@ local HairFunctions = {
     end,
     ["beard"] = function(target, data)
         LoadBeard(target, data)
-    end
-}
-
-local EyesFunctions = {
-    ["eyes_color"] = function(target, data)
-        LoadEyes(target, data)
-    end,
-    ["eyes_depth"] = function(target, data)
-        LoadFeatures(target, data)
-    end,
-    ["eyes_angle"] = function(target, data)
-        LoadFeatures(target, data)
-    end,
-    ["eyes_distance"] = function(target, data)
-        LoadFeatures(target, data)
-    end
-}
-
-local EyelidsFunctions = {
-    ["eyelid_height"] = function(target, data)
-        LoadFeatures(target, data)
-    end,
-    ["eyelid_width"] = function(target, data)
-        LoadFeatures(target, data)
-    end
-}
-
-local EyebrowsFunctions = {
-    ["eyebrows_t"] = function(target, data)
-        LoadOverlays(target, data)
-    end,
-    ["eyebrows_op"] = function(target, data)
-        LoadOverlays(target, data)
-    end,
-    ["eyebrows_id"] = function(target, data)
-        LoadOverlays(target, data)
-    end,
-    ["eyebrows_c1"] = function(target, data)
-        LoadOverlays(target, data)
-    end,
-    ["eyebrow_height"] = function(target, data)
-        LoadFeatures(target, data)
-    end,
-    ["eyebrow_width"] = function(target, data)
-        LoadFeatures(target, data)
-    end,
-    ["eyebrow_depth"] = function(target, data)
-        LoadFeatures(target, data)
     end
 }
 
@@ -342,6 +274,8 @@ function StartCreator()
     end
 end
 
+local finishing = false -- blocks a double click on Start while the server is answering
+
 function FirstMenu()
     UI.HideLoadingScreen()
     UI.CloseAll()
@@ -466,7 +400,8 @@ function FirstMenu()
                         required = true,
                         icon = 'user-pen',
                         label = locale('creator.firstname.input.label'),
-                        placeholder = locale('creator.firstname.input.placeholder')
+                        placeholder = locale('creator.firstname.input.placeholder'),
+                        default = Firstname
                     },
                 })
                 if not dialog then return false end
@@ -490,7 +425,8 @@ function FirstMenu()
                         required = true,
                         icon = 'user-pen',
                         label = locale('creator.lastname.input.label'),
-                        placeholder = locale('creator.lastname.input.placeholder')
+                        placeholder = locale('creator.lastname.input.placeholder'),
+                        default = Lastname
                     },
                 })
                 if not dialog then return false end
@@ -521,6 +457,7 @@ function FirstMenu()
                         icon = 'user-shield',
                         label = locale('creator.nationality.input.label'),
                         placeholder = locale('creator.nationality.input.placeholder'),
+                        default = Nationality,
                         options = nationalityOptions,
                     },
                 })
@@ -561,6 +498,7 @@ function FirstMenu()
                 RefreshStartButton(menu)
             end
             if data.current.value == 'save' then
+                if finishing then return end
                 if not AllRequiredFieldsFilled() then
                     RSGCore.Functions.Notify({ title = locale('missing_character_info.title'), description = locale('missing_character_info.description'), type = 'error', duration = 7000 })
                     return
@@ -575,7 +513,10 @@ function FirstMenu()
                     Lastname = charinfo.lastname or ''
                     FotoMugshots()
                 elseif Firstname and Lastname and Nationality and Selectedsex and Birthdate and Cid then
-                    if not RSGCore.Functions.AwaitCallback('rsg-character:server:isNameAvailable', nil, Firstname, Lastname) then
+                    finishing = true
+                    local available = RSGCore.Functions.AwaitCallback('rsg-character:server:isNameAvailable', nil, Firstname, Lastname)
+                    finishing = false
+                    if not available then
                         RSGCore.Functions.Notify({ title = locale('name_taken.title'), description = locale('name_taken.description'), type = 'error', duration = 7000 })
                         return
                     end
@@ -614,26 +555,50 @@ function MainMenu()
     end)
 end
 
+local function Slider(label, category, default, min, max, hop)
+    return { label = label, value = CreatorCache[category] or default, category = category, desc = "", type = "slider", min = min, max = max, hop = hop }
+end
+
+-- face shape slider: -100 .. 100 in steps of 5
+local function FeatureSlider(label, category)
+    return Slider(label, category, 0, -100, 100, 5)
+end
+
+-- every plain slider page: store the value, then apply(category) only when it changed
+local function OpenSliderMenu(name, title, elements, onBack, apply)
+    UI.Open('default', GetCurrentResourceName(), name,
+        { title = title, subtext = RSG.Texts.Options, align = RSG.Texts.align, elements = elements, itemHeight = "4vh" },
+        function() end,
+        function() onBack() end,
+        function(data)
+            local category = data.current.category
+            if CreatorCache[category] ~= data.current.value then
+                CreatorCache[category] = data.current.value
+                apply(category)
+            end
+        end)
+end
+
+local function ApplyFeatures()
+    LoadFeatures(PlayerPedId(), CreatorCache)
+end
+
+local function ApplyOverlayData()
+    LoadOverlays(PlayerPedId(), CreatorCache)
+end
+
 function OpenBodyMenu()
     UI.CloseAll()
-    local elements = {
-        { label = RSG.Texts.Face,     value = CreatorCache["head"] or 1,       category = "head",       desc = "", type = "slider", min = 1,    max = 120,                         hop = 6 },
-        { label = RSG.Texts.Width,    value = CreatorCache["face_width"] or 0, category = "face_width", desc = "", type = "slider", min = -100, max = 100,                         hop = 5 },
-        { label = RSG.Texts.SkinTone, value = CreatorCache["skin_tone"] or 1,  category = "skin_tone",  desc = "", type = "slider", min = 1,    max = 6 },
-        { label = RSG.Texts.Size,     value = CreatorCache["body_size"] or 1,  category = "body_size",  desc = "", type = "slider", min = 1,    max = #Data.Appearance.body_size },
-        { label = RSG.Texts.Waist,    value = CreatorCache["body_waist"] or 1, category = "body_waist", desc = "", type = "slider", min = 1,    max = #Data.Appearance.body_waist },
-        { label = RSG.Texts.Chest,    value = CreatorCache["chest_size"] or 1, category = "chest_size", desc = "", type = "slider", min = 1,    max = #Data.Appearance.chest_size },
-        { label = RSG.Texts.Height,   value = CreatorCache["height"] or 100,   category = "height",     desc = "", type = "slider", min = 95,   max = 105 }
-    }
-    UI.Open('default', GetCurrentResourceName(), 'body_character_creator_menu',
-        {title = RSG.Texts.Appearance, subtext = RSG.Texts.Options, align = RSG.Texts.align, elements = elements, itemHeight = "4vh"}, function(data, menu)
-    end, function(data, menu)
-        MainMenu()
-    end, function(data, menu)
-        if CreatorCache[data.current.category] ~= data.current.value then
-            CreatorCache[data.current.category] = data.current.value
-            BodyFunctions[data.current.category](PlayerPedId(), CreatorCache)
-        end
+    OpenSliderMenu('body_character_creator_menu', RSG.Texts.Appearance, {
+        Slider(RSG.Texts.Face, "head", 1, 1, 120, 6),
+        Slider(RSG.Texts.Width, "face_width", 0, -100, 100, 5),
+        Slider(RSG.Texts.SkinTone, "skin_tone", 1, 1, 6),
+        Slider(RSG.Texts.Size, "body_size", 1, 1, #Data.Appearance.body_size),
+        Slider(RSG.Texts.Waist, "body_waist", 1, 1, #Data.Appearance.body_waist),
+        Slider(RSG.Texts.Chest, "chest_size", 1, 1, #Data.Appearance.chest_size),
+        Slider(RSG.Texts.Height, "height", 100, 95, 105),
+    }, MainMenu, function(category)
+        BodyFunctions[category](PlayerPedId(), CreatorCache)
     end)
 end
 
@@ -662,97 +627,33 @@ end
 function OpenHairMenu()
     UI.CloseAll()
     local elements = {}
-    if IsPedMale(PlayerPedId()) then
-        local a = 1
-        if CreatorCache["hair"] == nil or type(CreatorCache["hair"]) ~= "table" then
-            CreatorCache["hair"] = {}
-            CreatorCache["hair"].model = 0
-            CreatorCache["hair"].texture = 1
+    local isMale = IsPedMale(PlayerPedId())
+    local gender = isMale and "male" or "female"
+    local id = 0
+
+    -- one style slider and one colour slider per category
+    local function AddPair(category, styleLabel, colorLabel)
+        if type(CreatorCache[category]) ~= "table" then
+            CreatorCache[category] = { model = 0, texture = 1 }
         end
-        if CreatorCache["beard"] == nil or type(CreatorCache["beard"]) ~= "table" then
-            CreatorCache["beard"] = {}
-            CreatorCache["beard"].model = 0
-            CreatorCache["beard"].texture = 1
-        end
+        local current = CreatorCache[category]
+        id = id + 1
         elements[#elements + 1] = {
-            label = RSG.Texts.HairStyle,
-            value = CreatorCache["hair"].model or 0,
-            category = "hair",
-            desc = "",
-            type = "slider",
-            min = 0,
-            max = #hairs_list["male"]["hair"],
-            change_type = "model",
-            id = a,
+            label = styleLabel, value = current.model or 0, category = category, desc = "", type = "slider",
+            min = 0, max = #hairs_list[gender][category], change_type = "model", id = id,
         }
-        a = a + 1
+        id = id + 1
         elements[#elements + 1] = {
-            label = RSG.Texts.HairColor,
-            value = CreatorCache["hair"].texture or 1,
-            category = "hair",
-            desc = "",
-            type = "slider",
-            min = 1,
-            max = GetMaxTexturesForModel("hair", CreatorCache["hair"].model or 1, false),
-            change_type = "texture",
-            id = a,
+            label = colorLabel, value = current.texture or 1, category = category, desc = "", type = "slider",
+            min = 1, max = GetMaxTexturesForModel(category, current.model or 1, false), change_type = "texture", id = id,
         }
-        a = a + 1
-        elements[#elements + 1] = {
-            label = RSG.Texts.BeardStyle,
-            value = CreatorCache["beard"].model or 0,
-            category = "beard",
-            desc = "",
-            type = "slider",
-            min = 0,
-            max = #hairs_list["male"]["beard"],
-            change_type = "model",
-            id = a,
-        }
-        a = a + 1
-        elements[#elements + 1] = {
-            label = RSG.Texts.BeardColor,
-            value = CreatorCache["beard"].texture or 1,
-            category = "beard",
-            desc = "",
-            type = "slider",
-            min = 1,
-            max = GetMaxTexturesForModel("beard", CreatorCache["beard"].model or 1, false),
-            change_type = "texture",
-            id = a,
-        }
-        a = a + 1
+    end
+
+    if isMale then
+        AddPair("hair", RSG.Texts.HairStyle, RSG.Texts.HairColor)
+        AddPair("beard", RSG.Texts.BeardStyle, RSG.Texts.BeardColor)
     else
-        local a = 1
-        if CreatorCache["hair"] == nil or type(CreatorCache["hair"]) ~= "table" then
-            CreatorCache["hair"] = {}
-            CreatorCache["hair"].model = 0
-            CreatorCache["hair"].texture = 1
-        end
-        elements[#elements + 1] = {
-            label = RSG.Texts.Hair,
-            value = CreatorCache["hair"].model or 0,
-            category = "hair",
-            desc = "",
-            type = "slider",
-            min = 0,
-            max = #hairs_list["female"]["hair"],
-            change_type = "model",
-            id = a,
-        }
-        a = a + 1
-        elements[#elements + 1] = {
-            label = RSG.Texts.HairColor,
-            value = CreatorCache["hair"].texture or 1,
-            category = "hair",
-            desc = "",
-            type = "slider",
-            min = 1,
-            max = GetMaxTexturesForModel("hair", CreatorCache["hair"].model or 1),
-            change_type = "texture",
-            id = a,
-        }
-        a = a + 1
+        AddPair("hair", RSG.Texts.Hair, RSG.Texts.HairColor)
     end
     UI.Open('default', GetCurrentResourceName(), 'hair_main_character_creator_menu',
         {title = RSG.Texts.Hair_beard, subtext = RSG.Texts.Options, align = RSG.Texts.align, elements = elements, itemHeight = "4vh"}, function(data, menu)
@@ -776,14 +677,9 @@ function OpenHairMenu()
                 end
                 HairFunctions[data.current.category](PlayerPedId(), CreatorCache)
             end
-         elseif data.current.change_type == "texture" then
+        elseif data.current.change_type == "texture" then
             if CreatorCache[data.current.category].texture ~= data.current.value then
                 CreatorCache[data.current.category].texture = data.current.value
-                HairFunctions[data.current.category](PlayerPedId(), CreatorCache)
-            end
-        else
-            if CreatorCache[data.current.category] ~= data.current.value then
-                CreatorCache[data.current.category] = data.current.value
                 HairFunctions[data.current.category](PlayerPedId(), CreatorCache)
             end
         end
@@ -792,85 +688,57 @@ end
 
 function OpenEyesMenu()
     UI.CloseAll()
-    local elements = {
-        {label = RSG.Texts.Color,    value = CreatorCache["eyes_color"] or 1,    category = "eyes_color",    desc = "", type = "slider", min = 1,max = 18},
-        {label = RSG.Texts.Depth,    value = CreatorCache["eyes_depth"] or 0,    category = "eyes_depth",    desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Angle,    value = CreatorCache["eyes_angle"] or 0,    category = "eyes_angle",    desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Distance, value = CreatorCache["eyes_distance"] or 0, category = "eyes_distance", desc = "", type = "slider", min = -100, max = 100, hop = 5}
-    }
-    UI.Open('default', GetCurrentResourceName(), 'eyes_character_creator_menu',
-    {title = RSG.Texts.Eyes, subtext = RSG.Texts.Options, align = RSG.Texts.align, elements = elements, itemHeight = "4vh"}, function(data, menu)
-    end, function(data, menu)
-        OpenFaceMenu()
-    end, function(data, menu)
-        if CreatorCache[data.current.category] ~= data.current.value then
-            CreatorCache[data.current.category] = data.current.value
-            EyesFunctions[data.current.category](PlayerPedId(), CreatorCache)
+    OpenSliderMenu('eyes_character_creator_menu', RSG.Texts.Eyes, {
+        Slider(RSG.Texts.Color, "eyes_color", 1, 1, 18),
+        FeatureSlider(RSG.Texts.Depth, "eyes_depth"),
+        FeatureSlider(RSG.Texts.Angle, "eyes_angle"),
+        FeatureSlider(RSG.Texts.Distance, "eyes_distance"),
+    }, OpenFaceMenu, function(category)
+        if category == "eyes_color" then
+            LoadEyes(PlayerPedId(), CreatorCache)
+        else
+            ApplyFeatures()
         end
     end)
 end
 
 function OpenEyelidsMenu()
     UI.CloseAll()
-    local elements = {
-        {label = RSG.Texts.Height, value = CreatorCache["eyelid_height"] or 0, category = "eyelid_height", desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Width,  value = CreatorCache["eyelid_width"] or 0,  category = "eyelid_width",  desc = "", type = "slider", min = -100, max = 100, hop = 5}
-    }
-    UI.Open('default', GetCurrentResourceName(), 'eyelid_character_creator_menu',
-        {title = RSG.Texts.Eyelids, subtext = RSG.Texts.Options, align = RSG.Texts.align, elements = elements, itemHeight = "4vh"}, function(data, menu)
-    end, function(data, menu)
-        OpenFaceMenu()
-    end, function(data, menu)
-        if CreatorCache[data.current.category] ~= data.current.value then
-            CreatorCache[data.current.category] = data.current.value
-            EyelidsFunctions[data.current.category](PlayerPedId(), CreatorCache)
-        end
-    end)
+    OpenSliderMenu('eyelid_character_creator_menu', RSG.Texts.Eyelids, {
+        FeatureSlider(RSG.Texts.Height, "eyelid_height"),
+        FeatureSlider(RSG.Texts.Width, "eyelid_width"),
+    }, OpenFaceMenu, ApplyFeatures)
 end
 
 function OpenEyebrowsMenu()
     UI.CloseAll()
-    local elements = {
-        {label = RSG.Texts.Height,         value = CreatorCache["eyebrow_height"] or 0, category = "eyebrow_height", desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Width,          value = CreatorCache["eyebrow_width"] or 0,  category = "eyebrow_width",  desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Depth,          value = CreatorCache["eyebrow_depth"] or 0,  category = "eyebrow_depth",  desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Type,           value = CreatorCache["eyebrows_t"] or 1,     category = "eyebrows_t",     desc = "", type = "slider", min = 1, max = 15},
-        {label = RSG.Texts.Visibility,     value = CreatorCache["eyebrows_op"] or 100,  category = "eyebrows_op",    desc = "", type = "slider", min = 0, max = 100,    hop = 5},
-        {label = RSG.Texts.ColorPalette,   value = CreatorCache["eyebrows_id"] or 10,   category = "eyebrows_id",    desc = "", type = "slider", min = 1, max = 25},
-        {label = RSG.Texts.ColorFirstrate, value = CreatorCache["eyebrows_c1"] or 0,    category = "eyebrows_c1",    desc = "", type = "slider", min = 0, max = 64}
-    }
-    UI.Open('default', GetCurrentResourceName(), 'eyebrows_character_creator_menu',
-        {title = RSG.Texts.Eyebrows, subtext = RSG.Texts.Options, align = RSG.Texts.align, elements = elements, itemHeight = "4vh"}, function(data, menu)
-    end, function(data, menu)
-        OpenFaceMenu()
-    end, function(data, menu)
-        if CreatorCache[data.current.category] ~= data.current.value then
-            CreatorCache[data.current.category] = data.current.value
-            EyebrowsFunctions[data.current.category](PlayerPedId(), CreatorCache)
+    OpenSliderMenu('eyebrows_character_creator_menu', RSG.Texts.Eyebrows, {
+        FeatureSlider(RSG.Texts.Height, "eyebrow_height"),
+        FeatureSlider(RSG.Texts.Width, "eyebrow_width"),
+        FeatureSlider(RSG.Texts.Depth, "eyebrow_depth"),
+        Slider(RSG.Texts.Type, "eyebrows_t", 1, 1, 15),
+        Slider(RSG.Texts.Visibility, "eyebrows_op", 100, 0, 100, 5),
+        Slider(RSG.Texts.ColorPalette, "eyebrows_id", 10, 1, 25),
+        Slider(RSG.Texts.ColorFirstrate, "eyebrows_c1", 0, 0, 64),
+    }, OpenFaceMenu, function(category)
+        if category:find("^eyebrows_") then
+            ApplyOverlayData()
+        else
+            ApplyFeatures()
         end
     end)
 end
 
 function OpenNoseMenu()
     UI.CloseAll()
-    local elements = {
-        {label = RSG.Texts.Width,         value = CreatorCache["nose_width"] or 0,        category = "nose_width",        desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Size,          value = CreatorCache["nose_size"] or 0,         category = "nose_size",         desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Height,        value = CreatorCache["nose_height"] or 0,       category = "nose_height",       desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Angle,         value = CreatorCache["nose_angle"] or 0,        category = "nose_angle",        desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.NoseCurvature, value = CreatorCache["nose_curvature"] or 0,    category = "nose_curvature",    desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Distance,      value = CreatorCache["nostrils_distance"] or 0, category = "nostrils_distance", desc = "", type = "slider", min = -100, max = 100, hop = 5}
-    }
-    UI.Open('default', GetCurrentResourceName(), 'nose_character_creator_menu',
-        {title = RSG.Texts.Nose, subtext = RSG.Texts.Options, align = RSG.Texts.align, elements = elements, itemHeight = "4vh"}, function(data, menu)
-    end, function(data, menu)
-        OpenFaceMenu()
-    end, function(data, menu)
-        if CreatorCache[data.current.category] ~= data.current.value then
-            CreatorCache[data.current.category] = data.current.value
-            LoadFeatures(PlayerPedId(), CreatorCache)
-        end
-    end)
+    OpenSliderMenu('nose_character_creator_menu', RSG.Texts.Nose, {
+        FeatureSlider(RSG.Texts.Width, "nose_width"),
+        FeatureSlider(RSG.Texts.Size, "nose_size"),
+        FeatureSlider(RSG.Texts.Height, "nose_height"),
+        FeatureSlider(RSG.Texts.Angle, "nose_angle"),
+        FeatureSlider(RSG.Texts.NoseCurvature, "nose_curvature"),
+        FeatureSlider(RSG.Texts.Distance, "nostrils_distance"),
+    }, OpenFaceMenu, ApplyFeatures)
 end
 
 function OpenMouthMenu()
@@ -884,168 +752,102 @@ function OpenMouthMenu()
 
     TaskPlayAnim(PlayerPedId(), "FACE_HUMAN@GEN_MALE@BASE", "Face_Dentistry_Loop", 1090519040, -4, -1, 17, 0, 0, 0, 0, 0, 0)
 
-    local elements = {
-        {label = RSG.Texts.Teeth,          value = CreatorCache["teeth"] or 1,      category = "teeth",      desc = "", type = "slider", min = 1, max = 7},
-        {label = RSG.Texts.Width,          value = CreatorCache["mouth_width"] or 0,      category = "mouth_width",      desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Depth,          value = CreatorCache["mouth_depth"] or 0,      category = "mouth_depth",      desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.UP_DOWN,        value = CreatorCache["mouth_x_pos"] or 0,      category = "mouth_x_pos",      desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.left_right,     value = CreatorCache["mouth_y_pos"] or 0,      category = "mouth_y_pos",      desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.UpperLipHeight, value = CreatorCache["upper_lip_height"] or 0, category = "upper_lip_height", desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.UpperLipWidth,  value = CreatorCache["upper_lip_width"] or 0,  category = "upper_lip_width",  desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.UpperLipDepth,  value = CreatorCache["upper_lip_depth"] or 0,  category = "upper_lip_depth",  desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.LowerLipHeight, value = CreatorCache["lower_lip_height"] or 0, category = "lower_lip_height", desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.LowerLipWidth,  value = CreatorCache["lower_lip_width"] or 0,  category = "lower_lip_width",  desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.LowerLipDepth,  value = CreatorCache["lower_lip_depth"] or 0,  category = "lower_lip_depth",  desc = "", type = "slider", min = -100, max = 100, hop = 5}
-    }
-    UI.Open('default', GetCurrentResourceName(), 'mouth_character_creator_menu',
-        {title = RSG.Texts.Mouth, subtext = RSG.Texts.Options, align = RSG.Texts.align, elements = elements, itemHeight = "4vh"}, function(data, menu)
-    end, function(data, menu)
+    OpenSliderMenu('mouth_character_creator_menu', RSG.Texts.Mouth, {
+        Slider(RSG.Texts.Teeth, "teeth", 1, 1, 7),
+        FeatureSlider(RSG.Texts.Width, "mouth_width"),
+        FeatureSlider(RSG.Texts.Depth, "mouth_depth"),
+        FeatureSlider(RSG.Texts.UP_DOWN, "mouth_x_pos"),
+        FeatureSlider(RSG.Texts.left_right, "mouth_y_pos"),
+        FeatureSlider(RSG.Texts.UpperLipHeight, "upper_lip_height"),
+        FeatureSlider(RSG.Texts.UpperLipWidth, "upper_lip_width"),
+        FeatureSlider(RSG.Texts.UpperLipDepth, "upper_lip_depth"),
+        FeatureSlider(RSG.Texts.LowerLipHeight, "lower_lip_height"),
+        FeatureSlider(RSG.Texts.LowerLipWidth, "lower_lip_width"),
+        FeatureSlider(RSG.Texts.LowerLipDepth, "lower_lip_depth"),
+    }, function()
         ClearPedTasks(PlayerPedId())
         OpenFaceMenu()
-    end, function(data, menu)
-        if CreatorCache[data.current.category] ~= data.current.value then
-            CreatorCache[data.current.category] = data.current.value
-            LoadFeatures(PlayerPedId(), CreatorCache)
-        end
-    end)
+    end, ApplyFeatures)
 end
 
 function OpenCheekbonesMenu()
     UI.CloseAll()
-    local elements = {
-        {label = RSG.Texts.Height, value = CreatorCache["cheekbones_height"] or 0, category = "cheekbones_height", desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Width,  value = CreatorCache["cheekbones_width"] or 0,  category = "cheekbones_width",  desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Depth,  value = CreatorCache["cheekbones_depth"] or 0,  category = "cheekbones_depth",  desc = "", type = "slider", min = -100, max = 100, hop = 5}
-    }
-    UI.Open('default', GetCurrentResourceName(), 'cheekbones_character_creator_menu',
-        {title = locale('texts.cheekbones'), subtext = RSG.Texts.Options, align = RSG.Texts.align, elements = elements, itemHeight = "4vh"}, function(data, menu)
-    end, function(data, menu)
-        OpenFaceMenu()
-    end, function(data, menu)
-        if CreatorCache[data.current.category] ~= data.current.value then
-            CreatorCache[data.current.category] = data.current.value
-            LoadFeatures(PlayerPedId(), CreatorCache)
-        end
-    end)
+    OpenSliderMenu('cheekbones_character_creator_menu', RSG.Texts.Cheekbones, {
+        FeatureSlider(RSG.Texts.Height, "cheekbones_height"),
+        FeatureSlider(RSG.Texts.Width, "cheekbones_width"),
+        FeatureSlider(RSG.Texts.Depth, "cheekbones_depth"),
+    }, OpenFaceMenu, ApplyFeatures)
 end
 
 function OpenJawMenu()
     UI.CloseAll()
-    local elements = {
-        {label = RSG.Texts.Height, value = CreatorCache["jaw_height"] or 0, category = "jaw_height", desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Width,  value = CreatorCache["jaw_width"] or 0,  category = "jaw_width",  desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Depth,  value = CreatorCache["jaw_depth"] or 0,  category = "jaw_depth",  desc = "", type = "slider", min = -100, max = 100, hop = 5}
-    }
-    UI.Open('default', GetCurrentResourceName(), 'jaw_character_creator_menu',
-        {title = RSG.Texts.Jaw, subtext = RSG.Texts.Options, align = RSG.Texts.align, elements = elements}, function(data, menu)
-    end, function(data, menu)
-        OpenFaceMenu()
-    end, function(data, menu)
-        if CreatorCache[data.current.category] ~= data.current.value then
-            CreatorCache[data.current.category] = data.current.value
-            LoadFeatures(PlayerPedId(), CreatorCache)
-        end
-    end)
+    OpenSliderMenu('jaw_character_creator_menu', RSG.Texts.Jaw, {
+        FeatureSlider(RSG.Texts.Height, "jaw_height"),
+        FeatureSlider(RSG.Texts.Width, "jaw_width"),
+        FeatureSlider(RSG.Texts.Depth, "jaw_depth"),
+    }, OpenFaceMenu, ApplyFeatures)
 end
 
 function OpenEarsMenu()
     UI.CloseAll()
-    local elements = {
-        {label = RSG.Texts.Width,  value = CreatorCache["ears_width"] or 0,   category = "ears_width",   desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Angle,  value = CreatorCache["ears_angle"] or 0,   category = "ears_angle",   desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Height, value = CreatorCache["ears_height"] or 0,  category = "ears_height",  desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Size,   value = CreatorCache["earlobe_size"] or 0, category = "earlobe_size", desc = "", type = "slider", min = -100, max = 100, hop = 5}
-    }
-    UI.Open('default', GetCurrentResourceName(), 'ears_character_creator_menu',
-        {title = RSG.Texts.Ears, subtext = RSG.Texts.Options, align = RSG.Texts.align, elements = elements, itemHeight = "4vh"}, function(data, menu)
-    end, function(data, menu)
-        OpenFaceMenu()
-    end, function(data, menu)
-        if CreatorCache[data.current.category] ~= data.current.value then
-            CreatorCache[data.current.category] = data.current.value
-            LoadFeatures(PlayerPedId(), CreatorCache)
-        end
-    end)
+    OpenSliderMenu('ears_character_creator_menu', RSG.Texts.Ears, {
+        FeatureSlider(RSG.Texts.Width, "ears_width"),
+        FeatureSlider(RSG.Texts.Angle, "ears_angle"),
+        FeatureSlider(RSG.Texts.Height, "ears_height"),
+        FeatureSlider(RSG.Texts.Size, "ears_size"),
+    }, OpenFaceMenu, ApplyFeatures)
 end
 
 function OpenChinMenu()
     UI.CloseAll()
-    local elements = {
-        {label = RSG.Texts.Height, value = CreatorCache["chin_height"] or 0, category = "chin_height", desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Width,  value = CreatorCache["chin_width"] or 0,  category = "chin_width",  desc = "", type = "slider", min = -100, max = 100, hop = 5},
-        {label = RSG.Texts.Depth,  value = CreatorCache["chin_depth"] or 0,  category = "chin_depth",  desc = "", type = "slider", min = -100, max = 100, hop = 5}}
-    UI.Open('default', GetCurrentResourceName(), 'chin_character_creator_menu',
-        {title = RSG.Texts.Chin, subtext = RSG.Texts.Options, align = RSG.Texts.align, elements = elements, itemHeight = "4vh"}, function(data, menu)
-    end, function(data, menu)
-        OpenFaceMenu()
-    end, function(data, menu)
-        if CreatorCache[data.current.category] ~= data.current.value then
-            CreatorCache[data.current.category] = data.current.value
-            LoadFeatures(PlayerPedId(), CreatorCache)
-        end
-    end)
+    OpenSliderMenu('chin_character_creator_menu', RSG.Texts.Chin, {
+        FeatureSlider(RSG.Texts.Height, "chin_height"),
+        FeatureSlider(RSG.Texts.Width, "chin_width"),
+        FeatureSlider(RSG.Texts.Depth, "chin_depth"),
+    }, OpenFaceMenu, ApplyFeatures)
 end
 
 function OpenDefectsMenu()
     UI.CloseAll()
-    local elements = {
-        {label = RSG.Texts.Scars,    value = CreatorCache["scars_t"] or 1,     category = "scars_t",     desc = "", type = "slider", min = 1, max = 16,  options = nil},
-        {label = RSG.Texts.Clarity,  value = CreatorCache["scars_op"] or 50,    category = "scars_op",    desc = "", type = "slider", min = 0, max = 100, hop = 5},
-        {label = RSG.Texts.Older,    value = CreatorCache["ageing_t"] or 1,    category = "ageing_t",    desc = "", type = "slider", min = 1, max = 24,  options = nil},
-        {label = RSG.Texts.Clarity,  value = CreatorCache["ageing_op"] or 50,   category = "ageing_op",   desc = "", type = "slider", min = 0, max = 100, hop = 5},
-        {label = RSG.Texts.Freckles, value = CreatorCache["freckles_t"] or 1,  category = "freckles_t",  desc = "", type = "slider", min = 1, max = 15,  options = nil},
-        {label = RSG.Texts.Clarity,  value = CreatorCache["freckles_op"] or 50, category = "freckles_op", desc = "", type = "slider", min = 0, max = 100, hop = 5},
-        {label = RSG.Texts.Moles,    value = CreatorCache["moles_t"] or 1,     category = "moles_t",     desc = "", type = "slider", min = 1, max = 16,  options = nil},
-        {label = RSG.Texts.Clarity,  value = CreatorCache["moles_op"] or 50,    category = "moles_op",    desc = "", type = "slider", min = 0, max = 100, hop = 5},
-        {label = RSG.Texts.Spots,    value = CreatorCache["spots_t"] or 1,     category = "spots_t",     desc = "", type = "slider", min = 1, max = 16,  options = nil},
-        {label = RSG.Texts.Clarity,  value = CreatorCache["spots_op"] or 50,    category = "spots_op",    desc = "", type = "slider", min = 0, max = 100, hop = 5}
-    }
-    UI.Open('default', GetCurrentResourceName(), 'defects_character_creator_menu',
-        {title = RSG.Texts.Disadvantages, subtext = RSG.Texts.Options, align = RSG.Texts.align, elements = elements, itemHeight = "4vh"}, function(data, menu)
-    end, function(data, menu)
-        OpenFaceMenu()
-    end, function(data, menu)
-        if CreatorCache[data.current.category] ~= data.current.value then
-            CreatorCache[data.current.category] = data.current.value
-            LoadOverlays(PlayerPedId(), CreatorCache)
-        end
-    end)
+    OpenSliderMenu('defects_character_creator_menu', RSG.Texts.Disadvantages, {
+        Slider(RSG.Texts.Scars, "scars_t", 1, 1, 16),
+        Slider(RSG.Texts.Clarity, "scars_op", 50, 0, 100, 5),
+        Slider(RSG.Texts.Older, "ageing_t", 1, 1, 24),
+        Slider(RSG.Texts.Clarity, "ageing_op", 50, 0, 100, 5),
+        Slider(RSG.Texts.Freckles, "freckles_t", 1, 1, 15),
+        Slider(RSG.Texts.Clarity, "freckles_op", 50, 0, 100, 5),
+        Slider(RSG.Texts.Moles, "moles_t", 1, 1, 16),
+        Slider(RSG.Texts.Clarity, "moles_op", 50, 0, 100, 5),
+        Slider(RSG.Texts.Spots, "spots_t", 1, 1, 16),
+        Slider(RSG.Texts.Clarity, "spots_op", 50, 0, 100, 5),
+    }, OpenFaceMenu, ApplyOverlayData)
 end
 
 function OpenMakeupMenu()
     UI.CloseAll()
     local elements = {
-        {label = RSG.Texts.Shadow,           value = CreatorCache["shadows_t"] or 1,    category = "shadows_t",    desc = "", type = "slider", min = 1, max = 5},
-        {label = RSG.Texts.Clarity,          value = CreatorCache["shadows_op"] or 0,   category = "shadows_op",   desc = "", type = "slider", min = 0, max = 100, hop = 5},
-        {label = RSG.Texts.ColorShadow,      value = CreatorCache["shadows_id"] or 1,   category = "shadows_id",   desc = "", type = "slider", min = 1, max = 25},
-        {label = RSG.Texts.ColorFirst_Class, value = CreatorCache["shadows_c1"] or 0,   category = "shadows_c1",   desc = "", type = "slider", min = 0, max = 64},
-        {label = RSG.Texts.Blushing_Cheek,   value = CreatorCache["blush_t"] or 1,      category = "blush_t",      desc = "", type = "slider", min = 1, max = 4},
-        {label = RSG.Texts.Clarity,          value = CreatorCache["blush_op"] or 0,     category = "blush_op",     desc = "", type = "slider", min = 0, max = 100, hop = 5},
-        {label = RSG.Texts.blush_id,         value = CreatorCache["blush_id"] or 1,     category = "blush_id",     desc = "", type = "slider", min = 1, max = 25},
-        {label = RSG.Texts.blush_c1,         value = CreatorCache["blush_c1"] or 0,     category = "blush_c1",     desc = "", type = "slider", min = 0, max = 64},
-        {label = RSG.Texts.Lipstick,         value = CreatorCache["lipsticks_t"] or 1,  category = "lipsticks_t",  desc = "", type = "slider", min = 1, max = 7},
-        {label = RSG.Texts.Clarity,          value = CreatorCache["lipsticks_op"] or 0, category = "lipsticks_op", desc = "", type = "slider", min = 0, max = 100, hop = 5},
-        {label = RSG.Texts.ColorLipstick,    value = CreatorCache["lipsticks_id"] or 1, category = "lipsticks_id", desc = "", type = "slider", min = 1, max = 25},
-        {label = RSG.Texts.lipsticks_c1,     value = CreatorCache["lipsticks_c1"] or 0, category = "lipsticks_c1", desc = "", type = "slider", min = 0, max = 64},
-        {label = RSG.Texts.lipsticks_c2,     value = CreatorCache["lipsticks_c2"] or 0, category = "lipsticks_c2", desc = "", type = "slider", min = 0, max = 64},
-        {label = RSG.Texts.Eyeliners,        value = CreatorCache["eyeliners_t"] or 1,  category = "eyeliners_t",  desc = "", type = "slider", min = 1, max = 15},
-        {label = RSG.Texts.Clarity,          value = CreatorCache["eyeliners_op"] or 0, category = "eyeliners_op", desc = "", type = "slider", min = 0, max = 100, hop = 5},
-        {label = RSG.Texts.eyeliners_id,     value = CreatorCache["eyeliners_id"] or 1, category = "eyeliners_id", desc = "", type = "slider", min = 1, max = 25},
-        {label = RSG.Texts.eyeliners_c1,     value = CreatorCache["eyeliners_c1"] or 0, category = "eyeliners_c1", desc = "", type = "slider", min = 0, max = 64}
+        Slider(RSG.Texts.Shadow, "shadows_t", 1, 1, 5),
+        Slider(RSG.Texts.Clarity, "shadows_op", 0, 0, 100, 5),
+        Slider(RSG.Texts.ColorShadow, "shadows_id", 1, 1, 25),
+        Slider(RSG.Texts.ColorFirst_Class, "shadows_c1", 0, 0, 64),
+        Slider(RSG.Texts.Blushing_Cheek, "blush_t", 1, 1, 4),
+        Slider(RSG.Texts.Clarity, "blush_op", 0, 0, 100, 5),
+        Slider(RSG.Texts.blush_id, "blush_id", 1, 1, 25),
+        Slider(RSG.Texts.blush_c1, "blush_c1", 0, 0, 64),
+        Slider(RSG.Texts.Lipstick, "lipsticks_t", 1, 1, 7),
+        Slider(RSG.Texts.Clarity, "lipsticks_op", 0, 0, 100, 5),
+        Slider(RSG.Texts.ColorLipstick, "lipsticks_id", 1, 1, 25),
+        Slider(RSG.Texts.lipsticks_c1, "lipsticks_c1", 0, 0, 64),
+        Slider(RSG.Texts.lipsticks_c2, "lipsticks_c2", 0, 0, 64),
+        Slider(RSG.Texts.Eyeliners, "eyeliners_t", 1, 1, 15),
+        Slider(RSG.Texts.Clarity, "eyeliners_op", 0, 0, 100, 5),
+        Slider(RSG.Texts.eyeliners_id, "eyeliners_id", 1, 1, 25),
+        Slider(RSG.Texts.eyeliners_c1, "eyeliners_c1", 0, 0, 64),
     }
     for _, el in ipairs(elements) do
         el.group = el.category:match("^(.-)_%w+$")
     end
-    UI.Open('default', GetCurrentResourceName(), 'makeup_character_creator_menu',
-        {title = RSG.Texts.Make_up, subtext = RSG.Texts.Options, align = RSG.Texts.align, elements = elements, itemHeight = "4vh"}, function(data, menu)
-    end, function(data, menu)
-        MainMenu()
-    end, function(data, menu)
-        if CreatorCache[data.current.category] ~= data.current.value then
-            CreatorCache[data.current.category] = data.current.value
-            LoadOverlays(PlayerPedId(), CreatorCache)
-        end
-    end)
+    OpenSliderMenu('makeup_character_creator_menu', RSG.Texts.Make_up, elements, MainMenu, ApplyOverlayData)
 end
 
 exports('GetComponentId', function(name)
@@ -1061,7 +863,8 @@ exports('GetBodyCurrentComponentHash', function(name)
     if name == "hair" or name == "beard" then
         local info = LoadedComponents[name]
 
-        if not info then return end
+        if type(info) ~= "table" then return end
+        if info.hash then return info.hash end -- saved skins store the hash directly
 
         local texture = info.texture
         local model = info.model

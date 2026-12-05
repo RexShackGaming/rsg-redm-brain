@@ -52,7 +52,6 @@ local state = {
     onSelect = nil,
     onClose = nil,
     onChange = nil,
-    onRowAction = nil,
     open = false,
     hideCameraBar = false,
 }
@@ -92,14 +91,6 @@ local function buildMenuObject()
         sendMenu()
     end
 
-    function menu.addNewElement(element)
-        table.insert(state.elements, element)
-    end
-
-    function menu.removeElementByIndex(index)
-        table.remove(state.elements, index)
-    end
-
     function menu.close()
         UI.CloseAll()
     end
@@ -107,7 +98,7 @@ local function buildMenuObject()
     return menu
 end
 
-function UI.Open(_type, _resource, _name, menuData, onSelect, onClose, onChange, onRowAction)
+function UI.Open(_type, _resource, _name, menuData, onSelect, onClose, onChange)
     state.elements = menuData and menuData.elements or {}
     state.title = menuData and menuData.title or ""
     state.subtitle = menuData and menuData.subtext or ""
@@ -115,14 +106,22 @@ function UI.Open(_type, _resource, _name, menuData, onSelect, onClose, onChange,
     state.onSelect = onSelect
     state.onClose = onClose
     state.onChange = onChange
-    state.onRowAction = onRowAction
     state.open = true
 
     sendMenu()
     UI.SetFocus(true)
 end
 
+-- answer any dialog that is still waiting, so its caller never hangs
+local function CancelPending()
+    local dialog, alert = dialogPromise, alertPromise
+    dialogPromise, alertPromise = nil, nil
+    if dialog then dialog:resolve(false) end
+    if alert then alert:resolve("cancel") end
+end
+
 function UI.CloseAll()
+    CancelPending()
     state.open = false
     state.elements = {}
     SendNUIMessage({ action = "closeAll" })
@@ -130,6 +129,7 @@ function UI.CloseAll()
 end
 
 function UI.inputDialog(header, fields)
+    CancelPending()
     dialogPromise = promise.new()
     SendNUIMessage({ action = "dialog", header = header, fields = fields })
     UI.SetFocus(true)
@@ -143,6 +143,7 @@ end
 
 function UI.alertDialog(opts)
     opts = opts or {}
+    CancelPending()
     alertPromise = promise.new()
     SendNUIMessage({ action = "alert", header = opts.header, cancel = opts.cancel ~= false })
     UI.SetFocus(true)
@@ -183,6 +184,8 @@ function UI.ShowCharacterInfo(data)
         job = data.job,
         birthdate = data.birthdate,
         nationality = data.nationality,
+        slot = data.slot,
+        total = data.total,
         cash = data.cash,
         desc = data.desc,
     })
@@ -231,9 +234,22 @@ local function BuildLocaleStrings()
             reset = locale('ui.camera.reset'),
             resetTitle = locale('ui.camera.reset_title'),
         },
-        total = locale('ui.total'),
+        day = locale('ui.day'),
+        month = locale('ui.month'),
+        year = locale('ui.year'),
+        required = locale('ui.required'),
+        dateRange = locale('ui.date_range'),
         cancel = locale('ui.cancel'),
         confirm = locale('ui.confirm'),
+        charSelect = {
+            title = locale('charselect.title'),
+            slot = locale('charselect.slot'),
+            browse = locale('charselect.hints.browse'),
+            play = locale('charselect.hints.select'),
+            delete = locale('charselect.info.delete'),
+            -- keys only reach the game while the NUI keeps input
+            showKeys = RSG.AllowPushToTalkWhileOpen == true,
+        },
         charInfo = {
             job = locale('charselect.info.job'),
             birthdate = locale('charselect.info.birthdate'),
@@ -264,16 +280,6 @@ RegisterNUICallback("select", function(data, cb)
     end
 end)
 
-RegisterNUICallback("rowAction", function(data, cb)
-    cb("ok")
-    if not state.open then return end
-    local element = state.elements[data.index + 1]
-    if not element then return end
-    if state.onRowAction then
-        state.onRowAction({ current = element }, buildMenuObject())
-    end
-end)
-
 RegisterNUICallback("sliderChange", function(data, cb)
     cb("ok")
     if not state.open then return end
@@ -292,7 +298,6 @@ RegisterNUICallback("back", function(data, cb)
         state.onClose({}, buildMenuObject())
     end
 end)
-
 
 RegisterNUICallback("cameraMoveStart", function(data, cb)
     cb("ok")

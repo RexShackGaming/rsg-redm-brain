@@ -131,12 +131,24 @@ function ValidateClothesData(newClothes, isMale)
                 return false, locale('clothing_validation.invalid_category', tostring(categoryName))
             end
         end
+        -- the older model/texture format has no hash: resolve it here, so it is validated and priced
+        -- like everything else (an entry without a hash would otherwise be free and unchecked)
+        local model = tonumber(item.model)
+        if not item.hash and model and model ~= 0 then
+            local list = clothingG[categoryName] or hairs_list[genderKey][categoryName]
+            local entry = list[model] and list[model][tonumber(item.texture) or 1]
+            if not entry or not entry.hash then
+                return false, locale('clothing_validation.invalid_item', tostring(categoryName))
+            end
+            item.hash = tonumber(entry.hash)
+        end
         if item.hash then
             local hash = tonumber(item.hash)
             local categoryHashes = validHashes[genderKey] and validHashes[genderKey][categoryName]
             if not hash or not categoryHashes or not categoryHashes[hash] then
                 return false, locale('clothing_validation.invalid_hash', tostring(categoryName))
             end
+            item.model, item.texture = nil, nil -- only the validated hash may be applied
         end
     end
     return true

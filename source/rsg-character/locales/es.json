@@ -13,12 +13,6 @@
         "beard_color": "Color de barba",
         "makeup": "Maquillaje",
         "appearance": "Apariencia",
-        "slim": "Delgado",
-        "sporty": "Atlético",
-        "medium": "Medio",
-        "fat": "Gordo",
-        "strong": "Fuerte",
-        "face_width": "Ancho de cara",
         "skin_tone": "Tono de piel",
         "eyes": "Ojos",
         "eyelids": "Párpados",
@@ -32,12 +26,10 @@
         "chin": "Barbilla",
         "defects": "Defectos",
         "hair": "Pelo",
-        "beard": "Barba",
         "type": "Tipo",
         "visibility": "Visibilidad",
         "color_palette": "Paleta de colores ",
         "color_firstrate": "Color principal",
-        "eyebrow": "Cejas",
         "nose_curvature": "Curvatura de la nariz",
         "up_down": "ARRIBA / ABAJO",
         "left_right": "izquierda / derecha",
@@ -67,10 +59,8 @@
         "eyeliners": "Delineadores",
         "eyeliners_id": "Color del delineador",
         "eyeliners_c1": "Color principal del delineador",
-        "save": "Guardar",
         "options": "Opciones",
         "align": "top-left",
-        "style": "Estilo ",
         "color": "Color ",
         "size": "Tamaño",
         "width": "Anchura ",
@@ -324,7 +314,12 @@
             "female": "Mujer"
         },
         "loading": "Creando tu personaje...",
-        "play_loading": "Cargando tu personaje..."
+        "play_loading": "Cargando tu personaje...",
+        "slot": "Ranura %s de %s",
+        "hints": {
+            "browse": "Explorar",
+            "select": "Seleccionar"
+        }
     },
     "spawn": {
         "title": "¿Dónde quieres aparecer?",
@@ -353,9 +348,13 @@
             "reset": "Restablecer",
             "reset_title": "Restablecer cámara"
         },
-        "total": "TOTAL",
         "cancel": "Cancelar",
-        "confirm": "Confirmar"
+        "confirm": "Confirmar",
+        "day": "Día",
+        "month": "Mes",
+        "year": "Año",
+        "required": "Este campo es obligatorio",
+        "date_range": "La fecha debe estar entre %s y %s"
     },
     "clothing_validation": {
         "title": "Error",
@@ -513,6 +512,7 @@
         "declined": "No se aceptó el conjunto.",
         "failed": "No se pudo compartir el conjunto (distinto tipo de cuerpo o armario lleno).",
         "done_sender": "Conjunto compartido.",
-        "done_target": "Conjunto añadido a tu armario."
+        "done_target": "Conjunto añadido a tu armario.",
+        "cooldown": "Espera antes de compartir otro conjunto."
     }
 }

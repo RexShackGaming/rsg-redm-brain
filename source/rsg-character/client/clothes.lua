@@ -110,8 +110,6 @@ local CurrentPrice = 0
 local CurentCoords = {}
 local playerHeading = nil
 local RoomPrompts = GetRandomIntInRange(0, 0xffffff)
-local Divider = "<img style='margin-top: 10px;margin-bottom: 10px; margin-left: -10px;'src='nui://rsg-character/img/divider_line.png'>"
-local image = "<img style='max-height:250px;max-width:250px;float: center;'src='nui://rsg-character/img/%s.png'>"
 
 local hashToCache = require 'client.hashtocache'
 
@@ -126,24 +124,16 @@ CreateThread(function()
     end
 end)
 
-function GetDescriptionLayout(value, price)
-    local desc = image:format(value.img) .. "<br><br>" .. value.desc .. "<br><br>" .. Divider ..
-        "<br><span style='font-family:crock; float:left; font-size: 22px;'>" ..
-        RSG.Label.total .. " </span><span style='font-family:crock;float:right; font-size: 22px;'>$" ..
-        (price or CurrentPrice) .. "</span><br>" .. Divider
-    return desc
-end
-
 function OpenClothingMenu()
     UI.CloseAll()
     local elements = {}
 
     for v, k in pairsByKeys(RSG.MenuElements) do
-        elements[#elements + 1] = { label = k.label or v, value = v, category = v, desc = image:format(v) .. "<br><br>" .. Divider .. "<br> " .. locale('clothing_menu.category_desc'), }
+        elements[#elements + 1] = { label = k.label or v, value = v, category = v, desc = locale('clothing_menu.category_desc') }
     end
     elements[#elements + 1] = { label = locale('clothing_menu.remove_all.label'), value = "remove_all", desc = locale('clothing_menu.remove_all.desc'), danger = true }
     if not (IsInCharCreation or Skinkosong) then
-        local descLayout = GetDescriptionLayout({ img = "menu_icon_tick", desc = locale('clothing_menu.confirm_purhcase') })
+        local descLayout = ('%s %s: $%s'):format(locale('clothing_menu.confirm_purhcase'), RSG.Label.total, CurrentPrice)
         elements[#elements + 1] = { label = RSG.Label.save, value = "save", desc = descLayout }
     end
     UI.Open('default', GetCurrentResourceName(), 'clothing_store_menu',
@@ -167,35 +157,25 @@ function OpenClothingMenu()
                     return OpenClothingMenu()
                 end
                 menu.close()
-                DestroyClothingCamera()
                 local alert = UI.alertDialog({
                     header = locale('save_outfit_1'),
                     centered = true,
                     cancel = true,
                 })
-                if alert == 'confirm' then
-                    local input = UI.inputDialog(locale('save_outfit_2_header'), {
-                        {
-                            type = 'input',
-                            label = locale('save_outfit_2_input_label'),
-                            required = true,
-                        },
-                    })
-                    local ClothesHash = ConvertCacheToHash(ClothesCache)
-                    -- gender and price are decided by the server
-                    TriggerServerEvent('rsg-character:server:saveOutfit', ClothesHash, nil, input and input[1])
-                    if next(CurentCoords) == nil then
-                        CurentCoords = RSG.Zones1[1]
-                    end
-                    TeleportAndFade(CurentCoords.quitcoords, true)
-                    Wait(1000)
-                    ExecuteCommand('loadskin')
-                else
-                    local str = Citizen.InvokeNative(0xFA925AC00EB830B9, 10, "LITERAL_STRING", locale('clothing_menu.category_desc'), Citizen.ResultAsLong())
-                    Citizen.InvokeNative(0xFA233F8FE190514C, str)
-                    Wait(100)
-                    GenerateMenu()
-                end
+                -- cancelled: back to the menu with the current selection intact
+                if alert ~= 'confirm' then return OpenClothingMenu() end
+                local input = UI.inputDialog(locale('save_outfit_2_header'), {
+                    {
+                        type = 'input',
+                        label = locale('save_outfit_2_input_label'),
+                        required = true,
+                    },
+                })
+                local ClothesHash = ConvertCacheToHash(ClothesCache)
+                DestroyClothingCamera()
+                -- gender and price are decided by the server
+                TriggerServerEvent('rsg-character:server:saveOutfit', ClothesHash, nil, input and input[1])
+                LeaveClothingStore()
             end
         end, function(data, menu)
             if (IsInCharCreation or Skinkosong) then
@@ -204,14 +184,19 @@ function OpenClothingMenu()
             else
                 menu.close()
                 DestroyClothingCamera()
-                if next(CurentCoords) == nil then
-                    CurentCoords = RSG.Zones1[1]
-                end
-                TeleportAndFade(CurentCoords.quitcoords, true)
-                Wait(1000)
-                ExecuteCommand('loadskin')
+                LeaveClothingStore()
             end
         end)
+end
+
+-- out of the fitting room, then reload the appearance the server has saved
+function LeaveClothingStore()
+    if next(CurentCoords) == nil then
+        CurentCoords = RSG.Zones1[1]
+    end
+    TeleportAndFade(CurentCoords.quitcoords, true)
+    Wait(1000)
+    ExecuteCommand('loadskin')
 end
 
 function OpenCategory(menu_catagory)
@@ -338,7 +323,8 @@ AddEventHandler('rsg-character:client:ApplyClothes', function(ClothesComponents,
         end
         SetEntityAlpha(_Target, 0)
         local ok, err = pcall(function()
-            ClothesCache = ClothesComponents
+            -- preview peds (character select) must not overwrite the player's own cache
+            if _Target == PlayerPedId() then ClothesCache = ClothesComponents end
             local appliedCategories = {}
             for k, v in pairs(ClothesComponents) do
                 if v ~= nil and v ~= 0 then appliedCategories[k] = true end
@@ -388,6 +374,7 @@ AddEventHandler('rsg-character:client:ApplyClothes', function(ClothesComponents,
 end)
 
 function DestroyClothingCamera()
+    if not ClothingCamera then return end
     OldClothesCache = {}
     SetCamActive(ClothingCamera, false)
     RenderScriptCams(false, true, 500, true, true)
@@ -543,7 +530,7 @@ function Outfits()
         }
     end
     UI.Open('default', GetCurrentResourceName(), 'outfits_menu',
-        {title = RSG.Label.clothes, subtext = RSG.Label.choose, align = 'top-left', elements = elements, itemHeight = "4vh"},
+        {title = RSG.Label.clothes, subtext = RSG.Label.choose, align = 'top-left', elements = elements, itemHeight = "4vh", hideCameraBar = true},
         function(data)
             OutfitsManage(data.current.value, data.current.isDefault)
         end, function(_, menu)
@@ -563,7 +550,7 @@ function OutfitsManage(outfitId, isDefault)
         elements[#elements + 1] = {label = RSG.Label.delete, value = "DeleteOutfit", desc = RSG.Label.delete_desc, danger = true}
     end
     UI.Open('default', GetCurrentResourceName(), 'outfits_menu_manage',
-        {title = RSG.Label.clothes, subtext = RSG.Label.options, align = 'top-left', elements = elements, itemHeight = "4vh"}, function(data, menu)
+        {title = RSG.Label.clothes, subtext = RSG.Label.options, align = 'top-left', elements = elements, itemHeight = "4vh", hideCameraBar = true}, function(data, menu)
         menu.close()
         if data.current.value == 'SetOutfits' then
             local clothes = RSGCore.Functions.AwaitCallback('rsg-character:server:wearOutfit', nil, outfitId)
@@ -606,6 +593,8 @@ exports('GetClothesCurrentComponentHash', function(name)
     if entry == nil then
         return 0
     end
+    if type(entry) ~= 'table' then return 0 end
+    if entry.hash then return entry.hash end
     local genderTable = IsPedMale(PlayerPedId()) and clothing["male"] or clothing["female"]
     local categoryTable = genderTable[name]
     local modelTable = categoryTable and categoryTable[entry.model]
@@ -665,6 +654,7 @@ function OpenCloakroom()
 end
 
 CreateThread(function()
+    if #RSG.Cloakroom == 0 then return end -- no cloakroom spots configured: nothing to poll
     OpenCloakroom()
     while true do
         local sleep = true
@@ -707,13 +697,16 @@ CreateThread(function()
 end)
 
 AddEventHandler('onResourceStop', function(resource)
-    if resource ~= GetCurrentResourceName() or not RSG.WardrobeTarget then return end
+    if resource ~= GetCurrentResourceName() then return end
+    if CloakPrompt then PromptDelete(CloakPrompt) end
+    if not RSG.WardrobeTarget then return end
     if GetResourceState('rsg-target') == 'started' then
         exports['rsg-target']:removeModel(RSG.WardrobeTarget.models, 'rsg_character_wardrobe')
     end
 end)
 
 function GenerateMenu()
+    CurrentPrice = 0 -- don't carry the total over from the last visit
     TeleportAndFade(CurentCoords.fittingcoords, false)
     TriggerServerEvent('rsg-character:server:SetPlayerBucket', 0, true)
     local ClothesComponents = RSGCore.Functions.AwaitCallback('rsg-character:server:LoadClothes') or {}

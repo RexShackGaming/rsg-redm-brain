@@ -23,6 +23,9 @@
 
     const charInfoPanel = document.getElementById("char-info-panel");
     const charInfoName = document.getElementById("char-info-name");
+    const charInfoSlot = document.getElementById("char-info-slot");
+    const charSelectHeader = document.getElementById("char-select-header");
+    const charSelectHints = document.getElementById("char-select-hints");
     const charInfoRows = document.getElementById("char-info-rows");
     const charInfoJobLabel = document.getElementById("char-info-job-label");
     const charInfoJob = document.getElementById("char-info-job");
@@ -59,9 +62,9 @@
     const camZoomLabel = document.getElementById("cam-zoom-label");
     const camResetBtn = document.getElementById("cam-reset");
     const camResetLabel = document.getElementById("cam-reset-label");
-    const descTotalLabel = document.getElementById("desc-total-label");
 
     let currentElements = [];
+    const strings = { day: "", month: "", year: "", required: "", dateRange: "%s - %s", slot: "%s / %s" };
 
     let charInfoPlayLabel = "Play";
     let charInfoCreateLabel = "Create";
@@ -83,7 +86,16 @@
             if (camResetLabel && typeof s.camera.reset === "string") camResetLabel.textContent = s.camera.reset;
             if (camResetBtn && typeof s.camera.resetTitle === "string") camResetBtn.title = s.camera.resetTitle;
         }
-        if (descTotalLabel && typeof s.total === "string") descTotalLabel.textContent = s.total;
+        ["day", "month", "year", "required", "dateRange"].forEach((k) => { if (typeof s[k] === "string") strings[k] = s[k]; });
+        if (s.charSelect) {
+            const text = (id, value) => { if (typeof value === "string") document.getElementById(id).textContent = value; };
+            text("char-select-title", s.charSelect.title);
+            text("hint-browse", s.charSelect.browse);
+            text("hint-play", s.charSelect.play);
+            text("hint-delete", s.charSelect.delete);
+            if (typeof s.charSelect.slot === "string") strings.slot = s.charSelect.slot;
+            charSelectHints.dataset.keys = s.charSelect.showKeys ? "1" : "";
+        }
         if (s.charInfo) {
             if (charInfoJobLabel && typeof s.charInfo.job === "string") charInfoJobLabel.textContent = s.charInfo.job;
             if (charInfoBirthdateLabel && typeof s.charInfo.birthdate === "string") charInfoBirthdateLabel.textContent = s.charInfo.birthdate;
@@ -166,9 +178,8 @@
 
     function stripTags(html) {
         if (!html) return "";
-        const tmp = document.createElement("div");
-        tmp.innerHTML = html;
-        return tmp.textContent || tmp.innerText || "";
+        // parsed in an inert document: nothing in the string is loaded or run
+        return new DOMParser().parseFromString(String(html), "text/html").body.textContent || "";
     }
 
     function buildListRow(el, index) {
@@ -177,7 +188,6 @@
 
         const icon = document.createElement("div");
         icon.className = "row-icon";
-        if (el.icon) icon.style.backgroundImage = `url("${encodeURI(el.icon).replace(/"/g, '%22')}")`;
         row.appendChild(icon);
 
         const body = document.createElement("div");
@@ -197,37 +207,11 @@
         }
         row.appendChild(body);
 
-        if (el.badge) {
-            const badge = document.createElement("div");
-            badge.className = "row-badge";
-            badge.textContent = el.badge;
-            row.appendChild(badge);
-        }
-
-        if (el.action) {
-            const actionBtn = document.createElement("div");
-            actionBtn.className = "row-action-btn";
-            actionBtn.title = el.action.title || "";
-            actionBtn.innerHTML = rowActionIcon(el.action.icon);
-            actionBtn.addEventListener("click", (e) => {
-                e.stopPropagation();
-                post("rowAction", { index });
-            });
-            row.appendChild(actionBtn);
-        }
-
         if (!el.disabled) {
             row.addEventListener("click", () => post("select", { index }));
         }
 
         return row;
-    }
-
-    function rowActionIcon(icon) {
-        if (icon === "trash") {
-            return '<svg viewBox="0 0 24 24"><path d="M9 3a1 1 0 0 0-1 1v1H4v2h1.1l1.2 12.1A2 2 0 0 0 8.29 21h7.42a2 2 0 0 0 1.99-1.9L18.9 7H20V5h-4V4a1 1 0 0 0-1-1H9zm1 2h4v0h-4v0zM7.11 7h9.78l-1.15 11.9H8.26L7.11 7zM10 9v8h1.5V9H10zm2.5 0v8H14V9h-1.5z"/></svg>';
-        }
-        return "";
     }
 
     function buildSliderRow(el, index) {
@@ -308,6 +292,11 @@
 
     function showCharInfo(msg) {
         charInfoName.textContent = msg.name || "";
+        const position = [msg.slot, msg.total];
+        charInfoSlot.textContent = msg.slot ? strings.slot.replace(/%s/g, () => position.shift()) : "";
+        show(charSelectHeader);
+        if (charSelectHints.dataset.keys) show(charSelectHints);
+        document.getElementById("hint-delete-box").classList.toggle("hidden", !!msg.empty || !charInfoCanDelete);
         charInfoPanel.classList.toggle("empty-slot", !!msg.empty);
 
         if (msg.empty) {
@@ -335,8 +324,14 @@
         show(charInfoPanel);
     }
 
-    function hideCharInfo() {
+    function hideCharSelect() {
         hide(charInfoPanel);
+        hide(charSelectHeader);
+        hide(charSelectHints);
+    }
+
+    function hideCharInfo() {
+        hideCharSelect();
         if (menuPanel.classList.contains("hidden")
             && dialogModal.classList.contains("hidden")
             && alertModal.classList.contains("hidden")) {
@@ -360,7 +355,7 @@
         hide(menuPanel);
         hide(dialogModal);
         hide(alertModal);
-        hide(charInfoPanel);
+        hideCharSelect();
         hide(app);
     }
 
@@ -435,7 +430,6 @@
                 const maxY = parseInt(maxDate.slice(0, 4), 10);
                 const def = /^\d{4}-\d{2}-\d{2}$/.test(f.default || "") ? f.default : minDate;
                 const date = { y: +def.slice(0, 4), m: +def.slice(5, 7), d: +def.slice(8, 10) };
-                const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
                 const pad = (n) => String(n).padStart(2, "0");
                 const daysIn = (y, m) => new Date(y, m, 0).getDate();
                 const row = document.createElement("div");
@@ -446,11 +440,10 @@
                     date.y = Math.min(maxY, Math.max(minY, date.y));
                     date.d = Math.min(date.d, daysIn(date.y, date.m));
                     parts.d.textContent = String(date.d);
-                    parts.m.textContent = months[date.m - 1];
+                    parts.m.textContent = pad(date.m);
                     parts.y.value = String(date.y);
                     hidden.value = `${date.y}-${pad(date.m)}-${pad(date.d)}`;
-                    const err = wrap.querySelector(".field-error");
-                    if (err) err.remove();
+                    clearFieldError(wrap);
                 };
 
                 const step = (key, dir) => {
@@ -515,9 +508,9 @@
                     parts[key] = val;
                 };
 
-                makePart("d", "Day", false);
-                makePart("m", "Month", false);
-                makePart("y", "Year", true);
+                makePart("d", strings.day, false);
+                makePart("m", strings.month, false);
+                makePart("y", strings.year, true);
                 render();
                 wrap.appendChild(row);
                 wrap.appendChild(hidden);
@@ -546,29 +539,38 @@
         }
     }
 
+    function clearFieldError(wrap) {
+        const err = wrap.querySelector(".field-error");
+        if (err) err.remove();
+    }
+
+    function showFieldError(wrap, text) {
+        clearFieldError(wrap);
+        const err = document.createElement("div");
+        err.className = "field-error";
+        err.textContent = text;
+        wrap.appendChild(err);
+    }
+
     dialogSubmit.addEventListener("click", () => {
         const inputs = Array.from(dialogFields.querySelectorAll("[data-index]"))
             .sort((a, b) => Number(a.dataset.index) - Number(b.dataset.index));
         const values = inputs.map((inp) => inp.value);
-        const missing = dialogFieldDefs.some((f, i) => f.required && !values[i]);
-        if (missing) return;
-        const outOfRange = dialogFieldDefs.some((f, i) => f.type === "date" && values[i] &&
-            ((f.min && values[i] < f.min) || (f.max && values[i] > f.max)));
-        if (outOfRange) {
-            dialogFieldDefs.forEach((f, i) => {
-                if (f.type !== "date" || !values[i]) return;
-                if ((f.min && values[i] < f.min) || (f.max && values[i] > f.max)) {
-                    const wrap = inputs[i].parentElement;
-                    if (!wrap.querySelector(".field-error")) {
-                        const err = document.createElement("div");
-                        err.className = "field-error";
-                        err.textContent = `Date must be between ${f.min || "..."} and ${f.max || "..."}`;
-                        wrap.appendChild(err);
-                    }
-                }
-            });
-            return;
-        }
+        let valid = true;
+        dialogFieldDefs.forEach((f, i) => {
+            const wrap = inputs[i].parentElement;
+            const value = values[i].trim();
+            clearFieldError(wrap);
+            if (f.required && !value) {
+                showFieldError(wrap, strings.required);
+                valid = false;
+            } else if (f.type === "date" && value && ((f.min && value < f.min) || (f.max && value > f.max))) {
+                const range = [f.min || "...", f.max || "..."];
+                showFieldError(wrap, strings.dateRange.replace(/%s/g, () => range.shift()));
+                valid = false;
+            }
+        });
+        if (!valid) return;
         hideOverlayOrApp(dialogModal);
         post("dialogSubmit", { values });
     });
@@ -602,7 +604,7 @@
 
         (msg.elements || []).forEach((el) => {
             const card = document.createElement("div");
-            card.className = "spawn-card";
+            card.className = el.image ? "spawn-card" : "spawn-card no-image";
             card.tabIndex = 0;
 
             const img = document.createElement("div");
@@ -610,17 +612,21 @@
             if (el.image) img.style.backgroundImage = `url("${encodeURI(el.image).replace(/"/g, '%22')}")`;
             card.appendChild(img);
 
+            const body = document.createElement("div");
+            body.className = "spawn-card-body";
+            card.appendChild(body);
+
             const label = document.createElement("div");
             label.className = "spawn-card-label";
             label.textContent = el.label || "";
-            card.appendChild(label);
+            body.appendChild(label);
 
             const desc = stripTags(el.desc);
             if (desc) {
                 const descEl = document.createElement("div");
                 descEl.className = "spawn-card-desc";
                 descEl.textContent = desc;
-                card.appendChild(descEl);
+                body.appendChild(descEl);
             }
 
             const select = () => post("spawnSelect", { value: el.value });
@@ -699,12 +705,19 @@
     btnBack.addEventListener("click", () => post("back", {}));
 
     document.addEventListener("keydown", (ev) => {
+        const dialogOpen = !dialogModal.classList.contains("hidden");
+        const alertOpen = !alertModal.classList.contains("hidden");
         if (ev.key === "Escape") {
-            if (!dialogModal.classList.contains("hidden")) {
-                hideOverlayOrApp(dialogModal); post("dialogCancel", {});
-            } else if (!alertModal.classList.contains("hidden")) {
-                hideOverlayOrApp(alertModal); post("alertCancel", {});
+            if (dialogOpen) {
+                dialogCancel.click();
+            } else if (alertOpen) {
+                alertCancel.click();
+            } else if (!app.classList.contains("hidden") && !menuPanel.classList.contains("hidden")) {
+                post("back", {});
             }
+        } else if (ev.key === "Enter" && !ev.repeat && dialogOpen && ev.target.tagName === "INPUT") {
+            ev.preventDefault();
+            dialogSubmit.click();
         }
     });
 

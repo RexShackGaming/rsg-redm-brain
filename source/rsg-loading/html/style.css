@@ -1,3 +1,8 @@
+/*
+ * Copyright (C) 2026 RexShackGaming
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Free software under the GNU GPL v3 or later, WITHOUT ANY WARRANTY. See LICENSE.
+ */
 :root {
   --rdr-black: #000000;
   --rdr-panel: #0a0a0a;
@@ -24,7 +29,7 @@ html, body {
   color: var(--rdr-text);
 }
 
-/* Background image placeholder - swap with your own art */
+/* Fallback gradient behind the background image */
 #bg-texture {
   position: fixed;
   inset: 0;
@@ -75,8 +80,6 @@ html, body {
   align-items: center;
   justify-content: center;
 }
-
-#root.hidden { display: none; }
 
 #center {
   position: relative;
@@ -200,6 +203,7 @@ html, body {
   font-style: italic;
   color: var(--rdr-muted);
   min-height: 16px;
+  transition: opacity 0.25s ease;
 }
 
 .footer {
@@ -215,7 +219,7 @@ html, body {
   font-size: 11px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: var(--rdr-gold-dim);
+  color: var(--rdr-muted);
 }
 
 .footer-sep { color: var(--rdr-gold-dim); }
@@ -363,12 +367,27 @@ body.seasonal .brand-subtitle { color: var(--theme-accent); }
   font-size: 10.5px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: var(--rdr-gold-dim);
+  color: var(--rdr-muted);
 }
 
 #bg-image.fading { opacity: 0; }
 
-@media (max-width: 1100px) { .news { display: none; } }
+/* Narrow screens: news moves under the main panel and shows the first item only */
+@media (max-width: 1200px) {
+  .news {
+    top: auto;
+    right: auto;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 460px;
+    max-width: 90vw;
+    padding: 12px 24px;
+  }
+  .news-title { margin-bottom: 2px; }
+  .news-list li:not(:first-child) { display: none; }
+}
+/* not enough height to fit it under the panel */
+@media (max-width: 1200px) and (max-height: 650px) { .news { display: none; } }
 
 .footer, .server-info, .music-hint { text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, 0.9); }
-.footer, .music-hint { color: var(--rdr-muted); }

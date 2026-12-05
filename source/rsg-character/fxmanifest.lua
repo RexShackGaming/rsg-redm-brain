@@ -4,7 +4,8 @@ game 'rdr3'
 lua54 'yes'
 
 description 'rsg-character'
-version '3.5.0'
+license 'GPL-3.0-or-later'
+version '3.6.1'
 
 shared_scripts {
     '@rsg-core/shared/require.lua',
@@ -31,7 +32,6 @@ server_scripts {
 
 files {
     'client/hashtocache.lua',
-    'img/*.png',
     'data/features.lua',
     'data/overlays.lua',
     'data/clothing.lua',
@@ -41,7 +41,7 @@ files {
     'html/index.html',
     'html/css/*.css',
     'html/js/*.js',
-    'html/img/spawn/*.jpg',
+    'html/img/spawn/*.webp',
 }
 
 dependencies {

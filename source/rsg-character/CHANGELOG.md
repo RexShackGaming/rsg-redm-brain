@@ -2,6 +2,55 @@
 
 All notable changes to rsg-character. Newest first. Versions follow `fxmanifest.lua`.
 
+## 3.6.1
+
+### Changed
+- Redesigned the character select screen: title header, slot counter, cleaner details card with a highlighted cash row and primary action button, key hints bar, and white name labels over the characters.
+
+## 3.6.0
+
+### Security
+- Free clothing: items sent as `model`/`texture` without a `hash` skipped validation and pricing. They are now resolved to a hash, validated and charged.
+- A double-fired create or first save could duplicate a character, starter items or the Default outfit.
+- Outfit sharing offers could be stacked; they now also require the same routing bucket.
+- Spamming the character slot request no longer floods the database.
+
+### Fixed
+- Ear size slider had no effect.
+- Errors on resource stop when no clothing camera existed; creator peds and prompts left behind after a restart.
+- Character select previews overwrote the player's clothing cache.
+- `GetClothesCurrentComponentHash` and `GetBodyCurrentComponentHash` with hash-format saves.
+- Database setup on MySQL (`ADD COLUMN IF NOT EXISTS` is MariaDB only).
+- Possible hang after the creator mugshot scene; overlapping character select scenes and dialogs.
+- Webhook rate limit header is also read in lower case.
+- Dialog error messages were never shown, and the year box overflowed the date dialog.
+
+### Changed
+- Cancelling the clothing "save?" prompt keeps the current selection.
+- Name and nationality dialogs are pre-filled with the current value; a double click on Start is ignored.
+- Dialogs show missing required fields; Enter submits and Escape goes back.
+- Date picker text is translated (months shown as numbers). Outfit share cooldown is now reported.
+- Save, wear and delete outfit have separate cooldowns.
+- Less idle polling.
+
+### Removed
+- Unused NUI description panel, row badges and row actions, unused `RSG.Texts` entries and locale keys, `img/` icons, duplicated creator menu code.
+
+## 3.5.3
+
+### Changed
+- Redesigned spawn selection tiles: taller full-image cards that scale with screen size, name and action strip over the photo, hover zoom, and a placeholder for tiles without an image (Last Location).
+
+## 3.5.2
+
+### Changed
+- Spawn selection card images are now WebP (`html/img/spawn/*.webp`). `RSG.SpawnLocations` and `fxmanifest.lua` updated to match. Custom `.jpg` spawn images need converting, or their pattern adding to `fxmanifest.lua`.
+
+## 3.5.1
+
+### Changed
+- At session start the game loading screen is told to finish (`endLoading`) 1.5 seconds before it is closed, so it can show its ready state and fade its music.
+
 ## 3.5.0
 
 ### Changed

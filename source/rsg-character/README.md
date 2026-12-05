@@ -1,6 +1,6 @@
 # rsg-character
 
-**Version 3.5.0**
+**Version 3.6.1**
 
 Character selection, character creation, clothing stores, wardrobe and spawn selection for **RSG-Core** (RedM).
 
@@ -12,6 +12,7 @@ Character selection, character creation, clothing stores, wardrobe and spawn sel
 
 ### Character Select
 - In-world select screen: your characters' peds line up at a configurable location, with the camera framing every slot automatically.
+- Title header, slot counter, details card for the highlighted character and a key hints bar (hints show when `RSG.AllowPushToTalkWhileOpen` is on).
 - Multiple character slots per player license (default **4**, configurable).
 - Extra slots can be granted from the database (`/addslot`, store webhooks) as well as by ACE permission.
 - Create, play and delete characters. Deleting asks for the character's first name and hides the character for a grace period (default 7 days) before removing it and its skin and outfits; staff can restore it with `/restorechar`.
@@ -128,9 +129,9 @@ Everything is in `shared/config.lua`.
 
 ### Adding a spawn location
 ```lua
-{ label = 'Strawberry', coords = vector4(-1790.0, -390.0, 160.3, 0.0), image = 'img/spawn/strawberry.jpg' },
+{ label = 'Strawberry', coords = vector4(-1790.0, -390.0, 160.3, 0.0), image = 'img/spawn/strawberry.webp' },
 ```
-Put the image in `html/img/spawn/`. To translate the label, add a key under `spawn_locations` in every locale file and use `locale('spawn_locations.strawberry')`. A missing image just leaves the card blank.
+Put the image in `html/img/spawn/` as a `.webp` file (the only spawn image type listed in `fxmanifest.lua`; add another pattern there to use a different format). To translate the label, add a key under `spawn_locations` in every locale file and use `locale('spawn_locations.strawberry')`. A card with no image shows a placeholder emblem.
 
 ### Adding a clothing store
 Add an entry to `RSG.Zones1` (stand in the spot and grab coords in-game):
@@ -238,4 +239,5 @@ See [CHANGELOG.md](CHANGELOG.md) for the full history. Latest: **3.4.0** - safer
 If you enjoy this script, you can support development here: https://buymeacoffee.com/rexshack
 
 ## License
-See [LICENSE](LICENSE).
+
+GNU General Public License v3.0 or later (GPL-3.0-or-later). See [LICENSE](LICENSE).

@@ -16,6 +16,7 @@ local sceneActive = false
 local sceneInputPaused = false
 local pendingDeleteLoading = false
 local focusIndex = 1
+local sceneId = 0 -- bumped on every scene teardown so old loops and half-built scenes stop
 
 local activeEntry = nil
 local lastShownKey = nil
@@ -51,6 +52,7 @@ local function ClearPeds()
 end
 
 local function EndScene()
+    sceneId = sceneId + 1
     sceneActive = false
     LocalPlayer.state.inCharacterSelect = false
     ClearOverrideWeather()
@@ -223,24 +225,13 @@ local function DrawText3D(coords, text, big)
     SetTextScale(scale, scale)
     SetTextFontForCurrentCommand(25)
     if big then
-        SetTextColor(120, 255, 140, 230)
+        SetTextColor(255, 255, 255, 240)
     else
-        SetTextColor(255, 255, 255, 200)
+        SetTextColor(190, 190, 190, 170)
     end
     SetTextCentre(1)
     DisplayText(str, sx, sy)
 end
-
-local function DrawHeaderText()
-    local titleStr = CreateVarString(10, "LITERAL_STRING", locale('charselect.title'), Citizen.ResultAsLong())
-    SetTextScale(0.55, 0.55)
-    SetTextFontForCurrentCommand(25)
-    SetTextColor(255, 255, 255, 220)
-    SetTextCentre(1)
-    DisplayText(titleStr, 0.5, 0.06)
-
-end
-
 
 local function GetCursorScreenCoords()
     local x, y = GetControlNormal(0, INPUT_CURSOR_X), GetControlNormal(0, INPUT_CURSOR_Y)
@@ -419,9 +410,16 @@ local function UpdateCharInfoBox(entry)
         return
     end
 
+    local position
+    for i, p in ipairs(spawnedPeds) do
+        if p == entry then position = i break end
+    end
+
     local slot = entry.slot
     if slot.exists then
         UI.ShowCharacterInfo({
+            slot = position,
+            total = #spawnedPeds,
             empty = false,
             name = SlotDisplayName(slot),
             job = (slot.job and slot.job.label) or locale('charselect.info.unemployed'),
@@ -432,6 +430,8 @@ local function UpdateCharInfoBox(entry)
     else
         pendingGender = 1
         UI.ShowCharacterInfo({
+            slot = position,
+            total = #spawnedPeds,
             empty = true,
             name = locale('charselect.empty.label'),
             desc = locale('charselect.empty.desc'),
@@ -453,15 +453,15 @@ local function RunSceneLoop(loc)
     local sweepCoords = vector3(loc.coords.x, loc.coords.y, loc.coords.z)
     local sweepTimer = 100
 
+    local myScene = sceneId
     CreateThread(function()
-        while sceneActive do
+        while sceneActive and myScene == sceneId do
             Wait(0)
             SetMouseCursorActiveThisFrame()
             -- keep it sunny/midday every frame so nothing darkens the lineup
             Citizen.InvokeNative(0x59174F1AFE095B5A, `SUNNY`, true, true, true, 0.0, false)
             NetworkClockTimeOverride(12, 0, 0, 0, true)
             DrawLightWithRange(lightCoords.x, lightCoords.y, lightCoords.z, 255, 250, 235, 20.0, 60.0)
-            DrawHeaderText()
 
             sweepTimer = sweepTimer - 1
             if sweepTimer <= 0 then
@@ -530,6 +530,7 @@ end
 
 local function RunCharSelectScene(slots)
     EndScene()
+    local myScene = sceneId
 
     local loc = RSG.CharSelectLocation
     if not loc or not loc.coords then
@@ -565,8 +566,10 @@ local function RunCharSelectScene(slots)
     Citizen.InvokeNative(0x193DFC0526830FD6, 0.0)
 
     for i, slot in ipairs(slots) do
+        if myScene ~= sceneId then return end -- a newer scene took over while this one was loading
         SpawnSlotPed(slot, i, #slots, loc, camX, camY)
     end
+    if myScene ~= sceneId then return end
 
     if #spawnedPeds == 0 then
         LockPlayer(false)
@@ -623,6 +626,9 @@ local function StartCharSelect()
     FreezeEntityPosition(PlayerPedId(), true)
     SetEntityVisible(PlayerPedId(), false, false)
     Wait(500)
+    -- let the loading screen show "Ready" and fade its music before it is closed
+    SendLoadingScreenMessage(json.encode({ type = 'endLoading' }))
+    Wait(1500)
     ShutdownLoadingScreen()
     ShutdownLoadingScreenNui()
 

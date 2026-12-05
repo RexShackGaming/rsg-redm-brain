@@ -106,8 +106,5 @@ local function PopulateClothingCache(loadedClothes, isMale)
 end
 
 return {
-    BuildHashLookup = BuildHashLookup,
-    ConvertHashToCache = ConvertHashToCache,
-    InitializeAllCategories = InitializeAllCategories,
     PopulateClothingCache = PopulateClothingCache
 }

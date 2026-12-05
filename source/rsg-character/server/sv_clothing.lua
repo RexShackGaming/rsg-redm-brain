@@ -8,10 +8,15 @@ local function Notify(src, title, description)
     TriggerClientEvent('RSGCore:Client:Notify', src, { title = title, description = description, type = 'error', duration = 5000 })
 end
 
-local function OnCooldown(src, ms)
+local function OnCooldown(src, action, ms)
     local now = GetGameTimer()
-    if cooldowns[src] and now - cooldowns[src] < ms then return true end
-    cooldowns[src] = now
+    local mine = cooldowns[src]
+    if not mine then
+        mine = {}
+        cooldowns[src] = mine
+    end
+    if mine[action] and now - mine[action] < ms then return true end
+    mine[action] = now
     return false
 end
 
@@ -48,7 +53,7 @@ end
 
 RegisterNetEvent('rsg-character:server:saveOutfit', function(newClothes, _, outfitName)
     local src = source
-    if OnCooldown(src, 2000) then return end
+    if OnCooldown(src, 'save', 2000) then return end
     local Player = RSGCore.Functions.GetPlayer(src)
     if not Player then return end
     if not RSG.IsNearClothingStore(src, 10.0) then return end
@@ -65,14 +70,16 @@ RegisterNetEvent('rsg-character:server:saveOutfit', function(newClothes, _, outf
 
     local citizenid = Player.PlayerData.citizenid
     local current = MySQL.scalar.await('SELECT clothes FROM playerskins WHERE citizenid = ? ORDER BY id DESC LIMIT 1', { citizenid })
-    local price = CalculatePrice(newClothes, SafeDecode(current, {}), isMale)
+    local currentClothes = SafeDecode(current, {})
+    ValidateClothesData(currentClothes, isMale) -- fills in hashes on rows saved in the old model/texture format
+    local price = CalculatePrice(newClothes, currentClothes, isMale)
 
     if price > 0 and not Player.Functions.RemoveMoney('cash', price, 'rsg-character:buy-clothes') then
         Notify(src, locale('insufficient_funds.title'), locale('insufficient_funds.description'))
         return
     end
 
-    MySQL.update('UPDATE playerskins SET clothes = ? WHERE citizenid = ?', { encoded, citizenid })
+    MySQL.update.await('UPDATE playerskins SET clothes = ? WHERE citizenid = ?', { encoded, citizenid })
 
     -- every purchase is saved to the wardrobe; a blank/cancelled name gets an automatic one
     local count = MySQL.scalar.await('SELECT COUNT(*) FROM playeroutfit WHERE citizenid = ? AND is_default = 0', { citizenid }) or 0
@@ -108,7 +115,7 @@ end)
 -- Wear a saved outfit by id; returns the clothes to apply or nil.
 RSGCore.Functions.CreateCallback('rsg-character:server:wearOutfit', function(src, cb, id)
     id = tonumber(id)
-    if not id or OnCooldown(src, 1000) then return cb(nil) end
+    if not id or OnCooldown(src, 'wear', 1000) then return cb(nil) end
     local Player = RSGCore.Functions.GetPlayer(src)
     if not Player or not CanUseWardrobe(src) then return cb(nil) end
 
@@ -117,14 +124,14 @@ RSGCore.Functions.CreateCallback('rsg-character:server:wearOutfit', function(src
     local decoded = SafeDecode(clothes)
     -- re-validate: rows written by older versions or by hand must still be real clothing for this gender
     if not decoded or not ValidateClothesData(decoded, IsMale(Player)) then return cb(nil) end
-    MySQL.update('UPDATE playerskins SET clothes = ? WHERE citizenid = ?', { clothes, citizenid })
+    MySQL.update('UPDATE playerskins SET clothes = ? WHERE citizenid = ?', { json.encode(decoded), citizenid })
     cb(decoded)
 end)
 
 RegisterNetEvent('rsg-character:server:DeleteOutfit', function(id)
     local src = source
     id = tonumber(id)
-    if not id or OnCooldown(src, 1000) then return end
+    if not id or OnCooldown(src, 'delete', 1000) then return end
     local Player = RSGCore.Functions.GetPlayer(src)
     if not Player then return end
     -- the Default outfit from character creation can never be deleted
@@ -153,24 +160,28 @@ RegisterNetEvent('rsg-character:server:ShareOutfit', function(outfitId, targetSr
     if not outfitId or not targetSrc or targetSrc == src then return end
 
     local now = os.time()
-    if shareCooldown[src] and now - shareCooldown[src] < (cfg.Cooldown or 10) then return end
+    if shareCooldown[src] and now - shareCooldown[src] < (cfg.Cooldown or 10) then return ShareNotify(src, 'outfit_share.cooldown') end
 
     local Player = RSGCore.Functions.GetPlayer(src)
     local Target = RSGCore.Functions.GetPlayer(targetSrc)
     if not Player or not Target then return ShareNotify(src, 'outfit_share.no_player') end
     if sharePending[targetSrc] then return ShareNotify(src, 'outfit_share.busy') end
 
+    if GetPlayerRoutingBucket(src) ~= GetPlayerRoutingBucket(targetSrc) then return ShareNotify(src, 'outfit_share.too_far') end
     local dist = #(GetEntityCoords(GetPlayerPed(src)) - GetEntityCoords(GetPlayerPed(targetSrc)))
     if dist > (cfg.MaxDistance or 4.0) then return ShareNotify(src, 'outfit_share.too_far') end
+
+    -- reserve both sides before the first await so offers can't be stacked
+    shareCooldown[src] = now
+    sharePending[targetSrc] = true
 
     local row = MySQL.single.await('SELECT name, clothes FROM playeroutfit WHERE id = ? AND citizenid = ?', { outfitId, Player.PlayerData.citizenid })
     local decoded = row and SafeDecode(row.clothes)
     if not decoded or IsMale(Player) ~= IsMale(Target) or not ValidateClothesData(decoded, IsMale(Target)) then
+        sharePending[targetSrc] = nil
         return ShareNotify(src, 'outfit_share.failed')
     end
 
-    shareCooldown[src] = now
-    sharePending[targetSrc] = true
     ShareNotify(src, 'outfit_share.sent', 'inform')
 
     local senderName = ('%s %s'):format(Player.PlayerData.charinfo.firstname or '', Player.PlayerData.charinfo.lastname or '')
@@ -192,7 +203,7 @@ RegisterNetEvent('rsg-character:server:ShareOutfit', function(outfitId, targetSr
         return ShareNotify(targetSrc, 'outfit_share.failed')
     end
 
-    MySQL.insert.await('INSERT INTO playeroutfit (citizenid, name, clothes, is_default) VALUES (?, ?, ?, 0)', { targetCid, row.name, row.clothes })
+    MySQL.insert.await('INSERT INTO playeroutfit (citizenid, name, clothes, is_default) VALUES (?, ?, ?, 0)', { targetCid, row.name, json.encode(decoded) })
     TriggerEvent('rsg-character:server:outfitShared', src, targetSrc, outfitId)
     ShareNotify(src, 'outfit_share.done_sender', 'success')
     ShareNotify(targetSrc, 'outfit_share.done_target', 'success')
@@ -216,11 +227,10 @@ RSGCore.Functions.CreateCallback('rsg-character:server:getOutfits', function(src
     cb(rows)
 end)
 
--- Schema migration + backfill: adds is_default and gives existing characters a Default outfit
+-- Database setup, then a backfill that gives existing characters a Default outfit
 -- copied from what they are currently wearing. Safe to run on every start.
 MySQL.ready(function()
     if RSG.AutoDatabase and not RSG.EnsureDatabase() then return end
-    MySQL.query.await('ALTER TABLE playeroutfit ADD COLUMN IF NOT EXISTS is_default TINYINT(1) NOT NULL DEFAULT 0')
     local added = MySQL.update.await([[
         INSERT INTO playeroutfit (citizenid, name, clothes, is_default)
         SELECT s.citizenid, ?, s.clothes, 1 FROM playerskins s

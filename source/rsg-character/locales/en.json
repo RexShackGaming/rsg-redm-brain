@@ -13,12 +13,6 @@
         "beard_color": "Beard Color",
         "makeup": "Makeup",
         "appearance": "Appearance",
-        "slim": "Slim",
-        "sporty": "Sporty",
-        "medium": "Medium",
-        "fat": "Fat",
-        "strong": "Strong",
-        "face_width": "Face Width",
         "skin_tone": "Skin Tone",
         "eyes": "Eyes",
         "eyelids": "Eyelids",
@@ -32,12 +26,10 @@
         "chin": "Chin",
         "defects": "Defects",
         "hair": "Hair",
-        "beard": "Beard",
         "type": "Type",
         "visibility": "Visibility",
         "color_palette": "Color Palette ",
         "color_firstrate": "Color First-rate",
-        "eyebrow": "Eyebrows",
         "nose_curvature": "Nose Curvature",
         "up_down": "UP / DOWN",
         "left_right": "left / right",
@@ -67,10 +59,8 @@
         "eyeliners": "Eyeliners",
         "eyeliners_id": "Color Eyeliners",
         "eyeliners_c1": "Color main Eyeliners",
-        "save": "Save",
         "options": "Options",
         "align": "top-left",
-        "style": "Style ",
         "color": "Color ",
         "size": "Size",
         "width": "Width ",
@@ -324,7 +314,12 @@
             "female": "Female"
         },
         "loading": "Creating your character...",
-        "play_loading": "Loading your character..."
+        "play_loading": "Loading your character...",
+        "slot": "Slot %s of %s",
+        "hints": {
+            "browse": "Browse",
+            "select": "Select"
+        }
     },
     "spawn": {
         "title": "Where do you want to spawn?",
@@ -353,9 +348,13 @@
             "reset": "Reset",
             "reset_title": "Reset camera to default"
         },
-        "total": "TOTAL",
         "cancel": "Cancel",
-        "confirm": "Confirm"
+        "confirm": "Confirm",
+        "day": "Day",
+        "month": "Month",
+        "year": "Year",
+        "required": "This field is required",
+        "date_range": "Date must be between %s and %s"
     },
     "clothing_validation": {
         "title": "Error",
@@ -513,6 +512,7 @@
         "declined": "The outfit was not accepted.",
         "failed": "The outfit could not be shared (different body type or wardrobe full).",
         "done_sender": "Outfit shared.",
-        "done_target": "Outfit added to your wardrobe."
+        "done_target": "Outfit added to your wardrobe.",
+        "cooldown": "Please wait before sharing another outfit."
     }
 }

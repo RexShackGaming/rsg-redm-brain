@@ -1,3 +1,7 @@
+-- Copyright (C) 2026 RexShackGaming
+-- SPDX-License-Identifier: GPL-3.0-or-later
+-- Free software under the GNU GPL v3 or later, WITHOUT ANY WARRANTY. See LICENSE.
+
 --[[
     rsg-loading : config.lua
 
@@ -33,10 +37,6 @@ Config.Particles = true
 -- Particles are also reduced automatically when the OS has "reduce motion" turned on.
 Config.ParticleDensity = 1.0
 
--- Close the loading screen when the player has fully loaded in (RSGCore:Client:OnPlayerLoaded).
--- Safe to leave on even if your character script also closes it.
-Config.CloseOnPlayerLoaded = true
-
 -- Send live server info (player count / max players / server name) to the loading screen.
 Config.ServerInfo = true
 
@@ -52,7 +52,7 @@ Config.Themes = {
         seal       = '✿',
         divider    = '❀',
         particles  = 'petals',
-        background = 'images/easter.jpeg',   -- path inside html/ (or a URL), or a list { 'a.jpeg', 'b.jpeg' } for a slideshow. Blank = keep the normal background
+        background = 'images/easter.webp',   -- path inside html/ (or a URL), or a list { 'a.webp', 'b.webp' } for a slideshow. Blank = keep the normal background
         backgroundDim = 0.35,                -- 0 = full brightness, 1 = black
         colors = {
             accent   = '#f4c7e0',
@@ -73,7 +73,7 @@ Config.Themes = {
         seal       = '☠',
         divider    = '✝',
         particles  = 'bats',
-        background = 'images/halloween.jpeg',   -- path inside html/ (or a URL). Blank = keep the normal background
+        background = 'images/halloween.webp',   -- path inside html/ (or a URL). Blank = keep the normal background
         backgroundDim = 0.35,                -- 0 = full brightness, 1 = black
         colors = {
             accent   = '#ff7a1a',
@@ -94,7 +94,7 @@ Config.Themes = {
         seal       = '❄',
         divider    = '✦',
         particles  = 'snow',
-        background = 'images/christmas.jpeg',   -- path inside html/ (or a URL). Blank = keep the normal background
+        background = 'images/christmas.webp',   -- path inside html/ (or a URL). Blank = keep the normal background
         backgroundDim = 0.35,                -- 0 = full brightness, 1 = black
         colors = {
             accent   = '#e8f4ff',
@@ -115,7 +115,7 @@ Config.Themes = {
         seal       = '✷',
         divider    = '✧',
         particles  = 'fireworks',
-        background = 'images/newyear.jpeg', -- path inside html/ (or a URL). Blank = keep the normal background
+        background = 'images/newyear.webp', -- path inside html/ (or a URL). Blank = keep the normal background
         backgroundDim = 0.45,                -- 0 = full brightness, 1 = black
         colors = {
             accent   = '#ffd86b',
@@ -150,7 +150,7 @@ Config.Seasons = {
         seal          = '❄',
         divider       = '✦',
         particles     = 'snow',
-        background    = 'images/winter.jpeg',
+        background    = 'images/winter.webp',
         backgroundDim = 0.4,
         colors = {
             accent  = '#cfe3f5',
@@ -171,7 +171,7 @@ Config.Seasons = {
         seal          = '❀',
         divider       = '✿',
         particles     = 'petals',
-        background    = 'images/spring.jpeg',
+        background    = 'images/spring.webp',
         backgroundDim = 0.4,
         colors = {
             accent  = '#9ed67a',
@@ -192,7 +192,7 @@ Config.Seasons = {
         seal          = '☀',
         divider       = '✦',
         particles     = 'fireflies',
-        background    = 'images/summer.jpeg',
+        background    = 'images/summer.webp',
         backgroundDim = 0.4,
         colors = {
             accent  = '#ffb347',
@@ -213,7 +213,7 @@ Config.Seasons = {
         seal          = '❦',
         divider       = '✦',
         particles     = 'leaves',
-        background    = 'images/autumn.jpeg',
+        background    = 'images/autumn.webp',
         backgroundDim = 0.4,
         colors = {
             accent  = '#e0782a',

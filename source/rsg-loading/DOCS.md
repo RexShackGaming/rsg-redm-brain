@@ -1,4 +1,4 @@
-# rsg-loading — Technical Docs
+# rsg-loading 3.0.7 — Technical Docs
 
 ## Contents
 1. Architecture
@@ -20,12 +20,11 @@
 | `html/script.js` | Loads config + locale, picks a theme, drives progress, tips, particles and closing. |
 | `html/style.css` | House style (Roboto, monochrome panel); theme colours are CSS variables overridden at runtime. |
 | `locales/*.json` | All text; shared by the screen (`ui_*`, `theme_*`) and server console (`sv_*`). |
-| `client/client.lua` | On `RSGCore:Client:OnPlayerLoaded` (if `Config.CloseOnPlayerLoaded`) sends `endLoading` and calls `ShutdownLoadingScreenNui()`. |
 | `server/server.lua` | On `playerConnecting` (if `Config.ServerInfo`) calls `deferrals.handover({ rsgLoading = { players, maxPlayers, serverName } })`. The screen reads it from `window.nuiHandoverData`. Server name = `sv_projectName`, else `sv_hostname`, with `^n` colour codes removed. |
 | `html/fonts.css`, `html/fonts/` | Bundled Roboto (latin, latin-ext, greek; 400/500/700 + 400 italic). Japanese falls back to system fonts. |
 | `server/versionchecker.lua` | Compares `version` in fxmanifest with `rsg-versioncheckers/main/rsg-loading/version.txt`. |
 
-No database, no exports, no callbacks. `config.lua` is also loaded as a shared script so client/server Lua can read it.
+No database, no exports, no callbacks. `config.lua` is also loaded as a shared script so server Lua can read it.
 
 ## 2. Config sources
 
@@ -59,7 +58,9 @@ SendLoadingScreenMessage(json.encode({ type = 'endLoading' }))
 
 ## 5. Closing
 
-`finishLoading()` runs once: stops all timers, particles and the slideshow, fades out music, shows `ui_status_ready`, then calls `invokeNative('shutdownLoadingScreenNui')` after 400 ms. Triggered by `endLoading` (sent by `client/client.lua` on player loaded) or the `auto_close_seconds` timeout. A character-selection script may call `ShutdownLoadingScreenNui()` earlier; calling it twice is harmless.
+rsg-character sends `endLoading` at session start, then calls `ShutdownLoadingScreenNui()` 1.5 seconds later, and rsg-core calls it on `RSGCore:Client:OnPlayerLoaded`; rsg-loading has no client script of its own.
+
+`finishLoading()` runs once: stops all timers, particles and the slideshow, fades out music, shows `ui_status_ready`, then calls `invokeNative('shutdownLoadingScreenNui')` after 1200 ms. Triggered by an `endLoading` message (from any resource) or the `auto_close_seconds` timeout. Progress never moves backwards, and simulated progress starts only if no real progress arrives within 3 seconds.
 
 ## 6. Locales
 
@@ -74,21 +75,25 @@ The loading screen handles no money, items or player data. All text is inserted 
 | Problem | Fix |
 | --- | --- |
 | Screen never appears | Only one resource may declare `loadscreen`; remove others. |
-| Closes before character select | Raise or disable `auto_close_seconds`; close it from Lua instead. |
-| Never closes | Something must send `endLoading` or call `ShutdownLoadingScreenNui`; keep `auto_close_seconds` > 0. |
+| Closes before character select | Keep `auto_close_seconds` at `0` (default). |
+| Never closes | Something must call `ShutdownLoadingScreenNui` (rsg-character / rsg-core) or send `endLoading`; or set `auto_close_seconds` above 0. |
 | Theme not applied | Check `Config.Theme`, `enabled`, date format `MM-DD`, and that `config.lua` has no functions/expressions. |
 | Text blank | `Config.Locale` must match a file in `locales/`. |
 | No player count | `Config.ServerInfo = true`; the handover only exists when joining a real server, not in a browser preview. |
 | Music silent | Check the `music` path (inside `html/`), `music_volume` > 0, and that the file is `.ogg`/`.mp3`. SPACE toggles it; key input may not reach the screen on every client build. |
-| Slow first paint | Compress backgrounds (~200–400 KB JPEG at 1920×1080). |
+| Slow first paint | Compress backgrounds (~200–400 KB WebP at 1920×1080). |
 
 Support the Project : https://rexshack.tebex.store/
+
+## License
+
+rsg-loading is free software under the GNU General Public License v3 or later (GPL-3.0-or-later). See [LICENSE](LICENSE). The bundled Roboto font keeps its own licence (Apache 2.0).
 
 <!-- BEGIN AUTO-REFERENCE (generated from the code; re-run the generator instead of editing by hand) -->
 
 ## Technical reference
 
-Generated from the source of **rsg-loading 3.0.4**. Names, arguments and defaults below are read straight from the code.
+Generated from the source of **rsg-loading 3.0.7**. Names, arguments and defaults below are read straight from the code.
 
 ### Dependencies
 
@@ -102,7 +107,6 @@ Generated from the source of **rsg-loading 3.0.4**. Names, arguments and default
 | `Config.Theme` | `'auto'` | 'winter' / 'spring' / 'summer' / 'autumn' = force that season theme all year |
 | `Config.Particles` | `true` | Particle effects (snow, bats, petals, leaves, fireflies, fireworks). Set false to disable on all themes. |
 | `Config.ParticleDensity` | `1.0` | Particles are also reduced automatically when the OS has "reduce motion" turned on. |
-| `Config.CloseOnPlayerLoaded` | `true` | Safe to leave on even if your character script also closes it. |
 | `Config.ServerInfo` | `true` | Send live server info (player count / max players / server name) to the loading screen. |
 | `Config.Themes` | `table` |  |
 | `Config.MergeTips` | `true` | When true, seasonal tips are added to your normal tips. When false they replace them. |

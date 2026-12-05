@@ -13,12 +13,6 @@
         "beard_color": "Kolor brody",
         "makeup": "Makijaż",
         "appearance": "Wygląd",
-        "slim": "Szczupła",
-        "sporty": "Wysportowana",
-        "medium": "Średnia",
-        "fat": "Otyła",
-        "strong": "Silna",
-        "face_width": "Szerokość twarzy",
         "skin_tone": "Odcień skóry",
         "eyes": "Oczy",
         "eyelids": "Powieki",
@@ -32,12 +26,10 @@
         "chin": "Podbródek",
         "defects": "Defekty",
         "hair": "Włosy",
-        "beard": "Broda",
         "type": "Typ",
         "visibility": "Widoczność",
         "color_palette": "Paleta kolorów ",
         "color_firstrate": "Kolor główny",
-        "eyebrow": "Brwi",
         "nose_curvature": "Krzywizna nosa",
         "up_down": "GÓRA / DÓŁ",
         "left_right": "lewo / prawo",
@@ -67,10 +59,8 @@
         "eyeliners": "Eyelinery",
         "eyeliners_id": "Kolor eyelinera",
         "eyeliners_c1": "Główny kolor eyelinera",
-        "save": "Zapisz",
         "options": "Opcje",
         "align": "top-left",
-        "style": "Styl ",
         "color": "Kolor ",
         "size": "Rozmiar",
         "width": "Szerokość ",
@@ -324,7 +314,12 @@
             "female": "Kobieta"
         },
         "loading": "Tworzenie postaci...",
-        "play_loading": "Wczytywanie postaci..."
+        "play_loading": "Wczytywanie postaci...",
+        "slot": "Miejsce %s z %s",
+        "hints": {
+            "browse": "Przeglądaj",
+            "select": "Wybierz"
+        }
     },
     "spawn": {
         "title": "Gdzie chcesz się pojawić?",
@@ -353,9 +348,13 @@
             "reset": "Resetuj",
             "reset_title": "Przywróć domyślną kamerę"
         },
-        "total": "RAZEM",
         "cancel": "Anuluj",
-        "confirm": "Potwierdź"
+        "confirm": "Potwierdź",
+        "day": "Dzień",
+        "month": "Miesiąc",
+        "year": "Rok",
+        "required": "To pole jest wymagane",
+        "date_range": "Data musi mieścić się między %s a %s"
     },
     "clothing_validation": {
         "title": "Błąd",
@@ -513,6 +512,7 @@
         "declined": "Strój nie został zaakceptowany.",
         "failed": "Nie udało się udostępnić stroju (inny typ sylwetki lub pełna garderoba).",
         "done_sender": "Strój udostępniony.",
-        "done_target": "Strój dodany do Twojej garderoby."
+        "done_target": "Strój dodany do Twojej garderoby.",
+        "cooldown": "Poczekaj przed udostępnieniem kolejnego stroju."
     }
 }

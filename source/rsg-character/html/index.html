@@ -52,9 +52,15 @@
         <div id="menu-list" class="menu-list"></div>
     </div>
 
+    <div id="char-select-header" class="char-select-header hidden">
+        <div id="char-select-title" class="char-select-title"></div>
+        <div class="divider"><span>&#10022;</span></div>
+    </div>
+
     <div id="char-info-panel" class="panel char-info-panel hidden">
+        <div id="char-info-slot" class="char-info-slot"></div>
         <div id="char-info-name" class="char-info-name"></div>
-        <div class="ink-divider"></div>
+        <div class="divider"><span>&#10022;</span></div>
         <div id="char-info-rows" class="char-info-rows">
             <div class="char-info-row">
                 <span id="char-info-job-label" class="char-info-label"></span>
@@ -68,7 +74,7 @@
                 <span id="char-info-nationality-label" class="char-info-label"></span>
                 <span id="char-info-nationality" class="char-info-value"></span>
             </div>
-            <div class="char-info-row">
+            <div class="char-info-row is-cash">
                 <span id="char-info-cash-label" class="char-info-label"></span>
                 <span id="char-info-cash" class="char-info-value cash"></span>
             </div>
@@ -79,19 +85,15 @@
             <button id="char-info-gender-female" class="gender-btn" data-gender="female"></button>
         </div>
         <div class="char-info-actions">
-            <button id="char-info-play" class="wood-btn"></button>
-            <button id="char-info-delete" class="wood-btn muted-btn"></button>
+            <button id="char-info-play" class="wood-btn char-play-btn"></button>
+            <button id="char-info-delete" class="char-delete-btn"></button>
         </div>
     </div>
 
-    <div id="desc-panel" class="panel desc-panel hidden">
-        <img id="desc-img" src="" alt="">
-        <div id="desc-text" class="desc-text"></div>
-        <div class="divider"><span>&#10022;</span></div>
-        <div class="desc-price-row">
-            <span id="desc-total-label" class="desc-price-label"></span>
-            <span id="desc-price-value" class="desc-price-value">$0</span>
-        </div>
+    <div id="char-select-hints" class="char-select-hints hidden">
+        <div class="hint"><kbd>&#8592;</kbd><kbd>&#8594;</kbd><span id="hint-browse"></span></div>
+        <div class="hint"><kbd>Enter</kbd><span id="hint-play"></span></div>
+        <div id="hint-delete-box" class="hint"><kbd>Del</kbd><span id="hint-delete"></span></div>
     </div>
 
     <div id="dialog-modal" class="modal-overlay hidden">

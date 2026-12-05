@@ -248,13 +248,13 @@ RSG.Webhooks = {
 -- `image` is what shows on that location's card on the spawn-select screen
 -- (html/index.html's #spawn-select-cards, populated by client/spawn.lua) -
 -- an NUI-relative path, so drop a screenshot in html/img/spawn/ (create the
--- folder) and point this at e.g. 'img/spawn/valentine.png'. A missing/nil
+-- folder) and point this at e.g. 'img/spawn/valentine.webp'. A missing/nil
 -- image just leaves that card's image area blank, it won't error.
 RSG.SpawnLocations = {
-    { label = locale('spawn_locations.valentine'),   coords = vector4(-169.47, 629.38, 113.03, 236.72), image = 'img/spawn/valentine.jpg' },
-    { label = locale('spawn_locations.rhodes'),      coords = vector4(1263.6, -1305.7, 77.9, 210.0), image = 'img/spawn/rhodes.jpg' },
-    { label = locale('spawn_locations.saint_denis'), coords = vector4(2694.69, -1448.48, 45.27, 23.27), image = 'img/spawn/saint_denis.jpg' },
-    { label = locale('spawn_locations.blackwater'),  coords = vector4(-858.67, -1337.61, 44.49, 274.53), image = 'img/spawn/blackwater.jpg' },
+    { label = locale('spawn_locations.valentine'),   coords = vector4(-169.47, 629.38, 113.03, 236.72), image = 'img/spawn/valentine.webp' },
+    { label = locale('spawn_locations.rhodes'),      coords = vector4(1263.6, -1305.7, 77.9, 210.0), image = 'img/spawn/rhodes.webp' },
+    { label = locale('spawn_locations.saint_denis'), coords = vector4(2694.69, -1448.48, 45.27, 23.27), image = 'img/spawn/saint_denis.webp' },
+    { label = locale('spawn_locations.blackwater'),  coords = vector4(-858.67, -1337.61, 44.49, 274.53), image = 'img/spawn/blackwater.webp' },
 }
 
 RSG.SpawnChecks = {
@@ -296,12 +296,6 @@ RSG.Texts = {
     BeardColor = locale('texts.beard_color'),
     Makeup = locale('texts.makeup'),
     Appearance = locale('texts.appearance'),
-    Slim = locale('texts.slim'),
-    Sporty = locale('texts.sporty'),
-    Medium = locale('texts.medium'),
-    Fat = locale('texts.fat'),
-    Strong = locale('texts.strong'),
-    FaceWidth = locale('texts.face_width'),
     SkinTone = locale('texts.skin_tone'),
     Eyes = locale('texts.eyes'),
     Eyelids = locale('texts.eyelids'),
@@ -315,12 +309,10 @@ RSG.Texts = {
     Chin = locale('texts.chin'),
     Defects = locale('texts.defects'),
     Hair = locale('texts.hair'),
-    Beard = locale('texts.beard'),
     Type = locale('texts.type'),
     Visibility = locale('texts.visibility'),
     ColorPalette = locale('texts.color_palette'),
     ColorFirstrate = locale('texts.color_firstrate'),
-    Eyebrow = locale('texts.eyebrow'),
     NoseCurvature = locale('texts.nose_curvature'),
     UP_DOWN = locale('texts.up_down'),
     left_right = locale('texts.left_right'),
@@ -350,10 +342,8 @@ RSG.Texts = {
     Eyeliners = locale('texts.eyeliners'),
     eyeliners_id = locale('texts.eyeliners_id'),
     eyeliners_c1 = locale('texts.eyeliners_c1'),
-    save = locale('texts.save'),
     Options = locale('texts.options'),
     align = locale('texts.align'),
-    Style = locale('texts.style'),
     Color = locale('texts.color'),
     Size = locale('texts.size'),
     Width = locale('texts.width'),
@@ -364,12 +354,6 @@ RSG.Texts = {
     Distance = locale('texts.distance'),
     Angle = locale('texts.angle'),
     Clarity = locale('texts.clarity'),
-    Color1 = "<img src='nui://rsg-character/img/skin1.png' height='20'>",
-    Color2 = "<img src='nui://rsg-character/img/skin2.png' height='20'>",
-    Color3 = "<img src='nui://rsg-character/img/skin3.png' height='20'>",
-    Color4 = "<img src='nui://rsg-character/img/skin4.png' height='20'>",
-    Color5 = "<img src='nui://rsg-character/img/skin5.png' height='20'>",
-    Color6 = "<img src='nui://rsg-character/img/skin6.png' height='20'>",
     Creator = locale('texts.creator'),
 
     firsmenu = {

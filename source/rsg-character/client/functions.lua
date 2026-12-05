@@ -710,6 +710,14 @@ function SetCamFocusDistance(cam, focus)
     N_0x11f32bb61b756732(cam, focus)
 end
 
+-- wait for an anim scene to finish, but never hang the creator if it fails to play
+local function WaitForAnimScene(scene)
+    local deadline = GetGameTimer() + 20000
+    while not Citizen.InvokeNative(0xCBFC7725DE6CE2E0, scene) and GetGameTimer() < deadline do
+        Wait(0)
+    end
+end
+
 function FotoMugshots()
     PromptSetVisible(CameraPrompt, 0)
     PromptSetVisible(RotatePrompt, 0)
@@ -717,7 +725,7 @@ function FotoMugshots()
     local fullName = ('%s %s'):format(Firstname or '', Lastname or '')
     local animscenes = SetupScenes("Pl_Edit_to_Photo_" .. GetGender())
     StartAnimScene(animscenes)
-    repeat Wait(0) until Citizen.InvokeNative(0xCBFC7725DE6CE2E0, animscenes)
+    WaitForAnimScene(animscenes)
     local NewCam = CreateCamWithParams("DEFAULT_SCRIPTED_CAMERA", -560.55, -3782.15, 238.93, -5.73, 0.00, -96.05, 45, false, 0)
     SetCamFov(NewCam, 40.0)
     RenderScriptCams(true, false, 0, true, true, 0)
@@ -730,7 +738,7 @@ function FotoMugshots()
     DoScreenFadeIn(0)
     local animxcene1 = SetupScenes("PI_Show_Hands_" .. GetGender())
     StartAnimScene(animxcene1)
-    repeat Wait(0) until Citizen.InvokeNative(0xCBFC7725DE6CE2E0, animxcene1)
+    WaitForAnimScene(animxcene1)
     Wait(4000)
     AnimpostfxPlay("l_00078a17dm")
     Wait(2000)
@@ -1248,8 +1256,7 @@ CreateThread(function()
     local lastHealth, lastSent = nil, 0
     while true do
         Wait(500)
-        local playerData = RSGCore.Functions.GetPlayerData()
-        if playerData and playerData.citizenid then
+        if LocalPlayer.state.isLoggedIn then
             local ped = PlayerPedId()
             local health = GetEntityHealth(ped)
             local hurt = lastHealth ~= nil and health < lastHealth and health > 0
@@ -1261,5 +1268,16 @@ CreateThread(function()
         else
             lastHealth = nil
         end
+    end
+end)
+
+-- don't leave creator peds or prompts behind if the resource restarts mid-creation
+AddEventHandler('onResourceStop', function(resourceName)
+    if resourceName ~= GetCurrentResourceName() then return end
+    for _, ped in pairs({ FemalePed, MalePed, Sheriff, Deputy }) do
+        if ped and DoesEntityExist(ped) then DeleteEntity(ped) end
+    end
+    for _, prompt in pairs({ selectLeft, selectRight, selectEnter, CameraPrompt, RotatePrompt, ZoomPrompt }) do
+        PromptDelete(prompt)
     end
 end)

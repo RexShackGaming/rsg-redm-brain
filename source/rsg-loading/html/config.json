@@ -1,8 +1,8 @@
 {
-  "background_image": "images/background.jpeg",
+  "background_image": "images/background.webp",
   "background_dim": 0.45,
   "tip_interval_seconds": 5,
-  "auto_close_seconds": 120,
+  "auto_close_seconds": 0,
   "slideshow_seconds": 12,
   "music": "",
   "music_volume": 0.25,

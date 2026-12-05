@@ -136,7 +136,7 @@ end
 RegisterNetEvent('rsg-character:server:SaveSkin', function(skin, clothes)
     local src = source
     local session = CreatorSessions[src]
-    if not session then return end -- only valid at the end of a server-opened creator
+    if not session or session.saving then return end -- only valid once, at the end of a server-opened creator
     if session.isNew and not session.created then return end
 
     local Player = RSGCore.Functions.GetPlayer(src)
@@ -159,6 +159,7 @@ RegisterNetEvent('rsg-character:server:SaveSkin', function(skin, clothes)
         return
     end
 
+    session.saving = true -- set before the first await: blocks a duplicate save / duplicate Default outfit
     local citizenid = Player.PlayerData.citizenid
     local affected = MySQL.update.await('UPDATE playerskins SET skin = ?, clothes = ? WHERE citizenid = ?', { encodedSkin, encodedClothes, citizenid })
     if not affected or affected == 0 then
@@ -317,7 +318,7 @@ end)
 RegisterNetEvent('rsg-multicharacter:server:createCharacter', function(newData)
     local src = source
     local session = CreatorSessions[src]
-    if not session or not session.isNew or session.created then return end
+    if not session or not session.isNew or session.created or session.busy then return end
     if RSGCore.Functions.GetPlayer(src) then return end -- already logged in
     if type(newData) ~= 'table' then return end
 
@@ -333,6 +334,8 @@ RegisterNetEvent('rsg-multicharacter:server:createCharacter', function(newData)
         TriggerClientEvent('rsg-character:client:OpenCharSelect', src)
         return
     end
+
+    session.busy = true -- set before the first await: a second event must not create a second character
 
     local license = RSGCore.Functions.GetIdentifier(src, 'license')
     if not license then

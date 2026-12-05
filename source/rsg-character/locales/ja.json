@@ -13,12 +13,6 @@
         "beard_color": "ひげの色",
         "makeup": "メイク",
         "appearance": "外見",
-        "slim": "細身",
-        "sporty": "スポーティ",
-        "medium": "標準",
-        "fat": "太め",
-        "strong": "たくましい",
-        "face_width": "顔の幅",
         "skin_tone": "肌の色",
         "eyes": "目",
         "eyelids": "まぶた",
@@ -32,12 +26,10 @@
         "chin": "下あご",
         "defects": "欠点",
         "hair": "髪",
-        "beard": "ひげ",
         "type": "タイプ",
         "visibility": "表示",
         "color_palette": "カラーパレット ",
         "color_firstrate": "メインカラー",
-        "eyebrow": "眉",
         "nose_curvature": "鼻の曲がり",
         "up_down": "上 / 下",
         "left_right": "左 / 右",
@@ -67,10 +59,8 @@
         "eyeliners": "アイライナー",
         "eyeliners_id": "アイライナーの色",
         "eyeliners_c1": "アイライナーのメインカラー",
-        "save": "保存",
         "options": "オプション",
         "align": "top-left",
-        "style": "スタイル ",
         "color": "色 ",
         "size": "サイズ",
         "width": "幅 ",
@@ -324,7 +314,12 @@
             "female": "女性"
         },
         "loading": "キャラクターを作成中...",
-        "play_loading": "キャラクターを読み込み中..."
+        "play_loading": "キャラクターを読み込み中...",
+        "slot": "スロット %s / %s",
+        "hints": {
+            "browse": "切り替え",
+            "select": "決定"
+        }
     },
     "spawn": {
         "title": "どこにスポーンしますか？",
@@ -353,9 +348,13 @@
             "reset": "リセット",
             "reset_title": "カメラをデフォルトに戻す"
         },
-        "total": "合計",
         "cancel": "キャンセル",
-        "confirm": "確認"
+        "confirm": "確認",
+        "day": "日",
+        "month": "月",
+        "year": "年",
+        "required": "この項目は必須です",
+        "date_range": "日付は %s から %s の間で指定してください"
     },
     "clothing_validation": {
         "title": "エラー",
@@ -513,6 +512,7 @@
         "declined": "衣装は受け入れられませんでした。",
         "failed": "衣装を共有できませんでした（体型が異なる、またはワードローブが満杯）。",
         "done_sender": "衣装を共有しました。",
-        "done_target": "衣装がワードローブに追加されました。"
+        "done_target": "衣装がワードローブに追加されました。",
+        "cooldown": "別の衣装を共有するまで少しお待ちください。"
     }
 }

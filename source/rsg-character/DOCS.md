@@ -2,7 +2,7 @@
 
 This document explains how rsg-character works under the hood, so you can configure it confidently, troubleshoot problems and build other resources on top of it. For a quick install guide see [README.md](README.md).
 
-**Version:** 3.5.0 · **Framework:** RSG-Core · **Lua:** 5.4
+**Version:** 3.6.1 · **Framework:** RSG-Core · **Lua:** 5.4
 
 ---
 
@@ -55,7 +55,6 @@ rsg-character/
 │   └── versionchecker.lua
 ├── data/                 -- features, overlays, hair and clothing hash lists
 ├── html/                 -- NUI (index.html, css, js, spawn images)
-├── img/                  -- menu icons and skin tone swatches
 └── locales/              -- en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru
 ```
 
@@ -164,7 +163,7 @@ rsg-character assumes the client can't be trusted. Server-side protections:
 | Character delete | Needs `RSG.Delete.Enabled`, ownership, a 3 s cooldown and (with `ConfirmName`) the typed first name, re-checked on the server. Soft-deleted characters cannot be selected (`RSG.IsPendingDeletion`). |
 | Spawn choice | After character select the server remembers that a spawn menu was offered and the client asks `rsg-character:server:chooseSpawn` for the coordinates of its choice; a choice that was not offered, or a second answer, is refused. The client still moves its own ped, so this is a consistency check, not anti-teleport. |
 | Unique names | `RSG.NameExists` (indexed `rsg_character_names` table) is checked by the `isNameAvailable` callback (creator session only) and again in `createCharacter`. |
-| Outfit sharing | Server checks ownership, same body type, distance (re-checked after the prompt), per-player cooldown, one pending offer per receiver and the 30-outfit limit. The receiver must accept (client callback with timeout); the copy is re-validated with `ValidateClothesData`. |
+| Outfit sharing | Server checks ownership, same body type, same routing bucket, distance (re-checked after the prompt), per-player cooldown, one pending offer per receiver and the 30-outfit limit. The receiver must accept (client callback with timeout); the copy is re-validated with `ValidateClothesData`. |
 | Admin commands | Registered with rsg-core's permission level (`RSG.AdminCommands.Permission`); every action can be logged to the `admin_action` webhook. |
 | Outfit names | HTML/control characters are stripped, max 40 chars; the client also escapes names before showing them. |
 
@@ -439,7 +438,7 @@ Listed for auditing and anti-cheat rules. Every one validates `source`, argument
 | `rsg-multicharacter:server:createCharacter` (`data`) | Needs a server-opened creator session; name, nationality, birth date, uniqueness and `cid` re-validated. Event name kept for compatibility. |
 | `rsg-character:server:SaveSkin` (`skin`, `clothes`) | Needs a creator session; schema, size and clothing hashes validated; gender taken from the character record. |
 | `rsg-character:server:SetPlayerBucket` | Must be logged in and within 10 m of a store; only undoes buckets this resource set. |
-| `rsg-character:server:saveOutfit` (`clothes`, `_`, `name`) | Near a store, 2 s cooldown, clothes validated, price computed server-side. |
+| `rsg-character:server:saveOutfit` (`clothes`, `_`, `name`) | Near a store, 2 s cooldown, clothes validated (`model`/`texture` entries are resolved to a hash), price computed server-side. |
 | `rsg-character:server:DeleteOutfit` (`id`) | Own, non-default outfits only. |
 | `rsg-character:server:ShareOutfit` (`id`, `targetSrc`) | Ownership, distance, same body type, cooldown, receiver must accept. |
 
@@ -532,7 +531,7 @@ local id, reason = exports['rsg-character']:AddOutfit(citizenid, 'Sunday Best', 
 | `/logout` refuses | Dead, handcuffed, jailed or in a fight within `RSG.Logout.CombatCooldown` seconds. |
 | Console: playerskins unique key skipped | Duplicate rows exist and `RSG.DedupeSkins = false`. Remove duplicates or set it to `true` and restart. |
 | Wardrobe prop does nothing | rsg-target not started, or `WardrobeTarget.enabled = false`. |
-| Spawn card image blank | Image path wrong or missing from `html/img/spawn/`. |
+| Spawn card image blank | Image path wrong, file missing from `html/img/spawn/`, or not `.webp` (`fxmanifest.lua` only ships `html/img/spawn/*.webp`). |
 | Spawn at character select scene | Add/adjust `RSG.SpawnChecks`. |
 | No rain after selecting a character | Fixed: the select scene sets the rain level to 0.0 (`_SET_RAIN` 0x193DFC0526830FD6); `EndScene` now resets it to -1.0 so weather controls rain again. |
 
@@ -730,3 +729,7 @@ TriggerClientEvent('rsg-character:client:ReceiveCharacterSlots', source, slots)
 Language files in `locales/`: `de`, `el`, `en`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. Set the language with `setr rsg:locale "en"`.
 
 <!-- END AUTO-REFERENCE -->
+
+## License
+
+GNU General Public License v3.0 or later (GPL-3.0-or-later). See [LICENSE](LICENSE).

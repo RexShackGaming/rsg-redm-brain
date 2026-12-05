@@ -13,12 +13,6 @@
         "beard_color": "Cor da barba",
         "makeup": "Maquiagem",
         "appearance": "Aparência",
-        "slim": "Magro",
-        "sporty": "Atlético",
-        "medium": "Médio",
-        "fat": "Gordo",
-        "strong": "Forte",
-        "face_width": "Largura do rosto",
         "skin_tone": "Tom de pele",
         "eyes": "Olhos",
         "eyelids": "Pálpebras",
@@ -32,12 +26,10 @@
         "chin": "Queixo",
         "defects": "Defeitos",
         "hair": "Cabelo",
-        "beard": "Barba",
         "type": "Tipo",
         "visibility": "Visibilidade",
         "color_palette": "Paleta de cores ",
         "color_firstrate": "Cor principal",
-        "eyebrow": "Sobrancelhas",
         "nose_curvature": "Curvatura do nariz",
         "up_down": "CIMA / BAIXO",
         "left_right": "esquerda / direita",
@@ -67,10 +59,8 @@
         "eyeliners": "Delineadores",
         "eyeliners_id": "Cor do delineador",
         "eyeliners_c1": "Cor principal do delineador",
-        "save": "Salvar",
         "options": "Opções",
         "align": "top-left",
-        "style": "Estilo ",
         "color": "Cor ",
         "size": "Tamanho",
         "width": "Largura ",
@@ -324,7 +314,12 @@
             "female": "Feminino"
         },
         "loading": "Criando seu personagem...",
-        "play_loading": "Carregando seu personagem..."
+        "play_loading": "Carregando seu personagem...",
+        "slot": "Espaço %s de %s",
+        "hints": {
+            "browse": "Navegar",
+            "select": "Selecionar"
+        }
     },
     "spawn": {
         "title": "Onde você quer aparecer?",
@@ -353,9 +348,13 @@
             "reset": "Redefinir",
             "reset_title": "Redefinir câmera"
         },
-        "total": "TOTAL",
         "cancel": "Cancelar",
-        "confirm": "Confirmar"
+        "confirm": "Confirmar",
+        "day": "Dia",
+        "month": "Mês",
+        "year": "Ano",
+        "required": "Este campo é obrigatório",
+        "date_range": "A data deve estar entre %s e %s"
     },
     "clothing_validation": {
         "title": "Erro",
@@ -513,6 +512,7 @@
         "declined": "O look não foi aceito.",
         "failed": "Não foi possível compartilhar o look (tipo de corpo diferente ou guarda-roupa cheio).",
         "done_sender": "Look compartilhado.",
-        "done_target": "Look adicionado ao seu guarda-roupa."
+        "done_target": "Look adicionado ao seu guarda-roupa.",
+        "cooldown": "Aguarde antes de compartilhar outro traje."
     }
 }

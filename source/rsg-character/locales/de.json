@@ -13,12 +13,6 @@
         "beard_color": "Bartfarbe",
         "makeup": "Make-up",
         "appearance": "Aussehen",
-        "slim": "Schlank",
-        "sporty": "Sportlich",
-        "medium": "Mittel",
-        "fat": "Dick",
-        "strong": "Kräftig",
-        "face_width": "Gesichtsbreite",
         "skin_tone": "Hautton",
         "eyes": "Augen",
         "eyelids": "Augenlider",
@@ -32,12 +26,10 @@
         "chin": "Kinn",
         "defects": "Makel",
         "hair": "Haare",
-        "beard": "Bart",
         "type": "Typ",
         "visibility": "Sichtbarkeit",
         "color_palette": "Farbpalette ",
         "color_firstrate": "Primärfarbe",
-        "eyebrow": "Augenbrauen",
         "nose_curvature": "Nasenkrümmung",
         "up_down": "HOCH / RUNTER",
         "left_right": "links / rechts",
@@ -67,10 +59,8 @@
         "eyeliners": "Eyeliner",
         "eyeliners_id": "Eyeliner-Farbe",
         "eyeliners_c1": "Hauptfarbe Eyeliner",
-        "save": "Speichern",
         "options": "Optionen",
         "align": "top-left",
-        "style": "Stil ",
         "color": "Farbe ",
         "size": "Größe",
         "width": "Breite ",
@@ -324,7 +314,12 @@
             "female": "Weiblich"
         },
         "loading": "Dein Charakter wird erstellt...",
-        "play_loading": "Dein Charakter wird geladen..."
+        "play_loading": "Dein Charakter wird geladen...",
+        "slot": "Platz %s von %s",
+        "hints": {
+            "browse": "Blättern",
+            "select": "Auswählen"
+        }
     },
     "spawn": {
         "title": "Wo möchtest du erscheinen?",
@@ -353,9 +348,13 @@
             "reset": "Zurücksetzen",
             "reset_title": "Kamera auf Standard zurücksetzen"
         },
-        "total": "GESAMT",
         "cancel": "Abbrechen",
-        "confirm": "Bestätigen"
+        "confirm": "Bestätigen",
+        "day": "Tag",
+        "month": "Monat",
+        "year": "Jahr",
+        "required": "Dieses Feld ist erforderlich",
+        "date_range": "Das Datum muss zwischen %s und %s liegen"
     },
     "clothing_validation": {
         "title": "Fehler",
@@ -513,6 +512,7 @@
         "declined": "Das Outfit wurde nicht angenommen.",
         "failed": "Das Outfit konnte nicht geteilt werden (anderer Körpertyp oder Garderobe voll).",
         "done_sender": "Outfit geteilt.",
-        "done_target": "Outfit zu deiner Garderobe hinzugefügt."
+        "done_target": "Outfit zu deiner Garderobe hinzugefügt.",
+        "cooldown": "Bitte warte, bevor du ein weiteres Outfit teilst."
     }
 }

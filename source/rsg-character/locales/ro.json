@@ -13,12 +13,6 @@
         "beard_color": "Culoarea bărbii",
         "makeup": "Machiaj",
         "appearance": "Aspect",
-        "slim": "Slab",
-        "sporty": "Sportiv",
-        "medium": "Mediu",
-        "fat": "Gras",
-        "strong": "Puternic",
-        "face_width": "Lățimea feței",
         "skin_tone": "Nuanța pielii",
         "eyes": "Ochi",
         "eyelids": "Pleoape",
@@ -32,12 +26,10 @@
         "chin": "Bărbie",
         "defects": "Defecte",
         "hair": "Păr",
-        "beard": "Barbă",
         "type": "Tip",
         "visibility": "Vizibilitate",
         "color_palette": "Paletă de culori ",
         "color_firstrate": "Culoare principală",
-        "eyebrow": "Sprâncene",
         "nose_curvature": "Curbura nasului",
         "up_down": "SUS / JOS",
         "left_right": "stânga / dreapta",
@@ -67,10 +59,8 @@
         "eyeliners": "Tuș de ochi",
         "eyeliners_id": "Culoare tuș",
         "eyeliners_c1": "Culoare principală tuș",
-        "save": "Salvează",
         "options": "Opțiuni",
         "align": "top-left",
-        "style": "Stil ",
         "color": "Culoare ",
         "size": "Mărime",
         "width": "Lățime ",
@@ -324,7 +314,12 @@
             "female": "Femeie"
         },
         "loading": "Se creează personajul...",
-        "play_loading": "Se încarcă personajul..."
+        "play_loading": "Se încarcă personajul...",
+        "slot": "Loc %s din %s",
+        "hints": {
+            "browse": "Răsfoiește",
+            "select": "Alege"
+        }
     },
     "spawn": {
         "title": "Unde vrei să apari?",
@@ -353,9 +348,13 @@
             "reset": "Resetează",
             "reset_title": "Resetează camera"
         },
-        "total": "TOTAL",
         "cancel": "Anulează",
-        "confirm": "Confirmă"
+        "confirm": "Confirmă",
+        "day": "Zi",
+        "month": "Lună",
+        "year": "An",
+        "required": "Acest câmp este obligatoriu",
+        "date_range": "Data trebuie să fie între %s și %s"
     },
     "clothing_validation": {
         "title": "Eroare",
@@ -513,6 +512,7 @@
         "declined": "Ținuta nu a fost acceptată.",
         "failed": "Ținuta nu a putut fi partajată (alt tip de corp sau garderobă plină).",
         "done_sender": "Ținută partajată.",
-        "done_target": "Ținută adăugată în garderoba ta."
+        "done_target": "Ținută adăugată în garderoba ta.",
+        "cooldown": "Așteaptă înainte de a partaja altă ținută."
     }
 }

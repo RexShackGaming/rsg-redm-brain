@@ -83,7 +83,13 @@ local function Migrate()
         end
     end
 
-    pcall(MySQL.query.await, 'ALTER TABLE playeroutfit ADD COLUMN IF NOT EXISTS is_default TINYINT(1) NOT NULL DEFAULT 0')
+    -- checked first: "ADD COLUMN IF NOT EXISTS" is MariaDB only
+    local hasDefaultColumn = MySQL.scalar.await(
+        'SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ? LIMIT 1',
+        { 'playeroutfit', 'is_default' })
+    if not hasDefaultColumn then
+        MySQL.query.await('ALTER TABLE playeroutfit ADD COLUMN is_default TINYINT(1) NOT NULL DEFAULT 0')
+    end
     if not IndexExists('playeroutfit', 'citizen_default') then
         pcall(MySQL.query.await, 'ALTER TABLE playeroutfit ADD KEY `citizen_default` (`citizenid`, `is_default`)')
     end

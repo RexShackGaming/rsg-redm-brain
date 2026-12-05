@@ -1,8 +1,8 @@
 # rsg-character
 
-Version 3.5.0. rsg-character
+Version 3.6.1. rsg-character
 
-**Version 3.5.0** Character selection, character creation, clothing stores, wardrobe and spawn selection for **RSG-Core** (RedM). > Server owners and developers: see **[DOCS.md](DOCS.md)** for the full flow, database layout, security model, exports and how to extend the script.
+**Version 3.6.1** Character selection, character creation, clothing stores, wardrobe and spawn selection for **RSG-Core** (RedM). > Server owners and developers: see **[DOCS.md](DOCS.md)** for the full flow, database layout, security model, exports and how to extend the script.
 
 Source: https://github.com/Rexshack-RedM/rsg-character
 
@@ -40,7 +40,7 @@ Has NUI (`ui_page`).
 
 ## Public (table) functions
 
-**client/ui.lua:** `UI.SetFocus(enable)`, `menu.setElement(index, prop, value)`, `menu.refresh()`, `menu.addNewElement(element)`, `menu.removeElementByIndex(index)`, `menu.close()`, `UI.Open(_type, _resource, _name, menuData, onSelect, onClose, onChange, onRowAction)`, `UI.CloseAll()`, `UI.inputDialog(header, fields)`, `UI.alertDialog(opts)`, `UI.OpenSpawnSelect(opts)`, `UI.ShowCharacterInfo(data)`, `UI.HideCharacterInfo()`, `UI.ShowLoadingScreen(text)`, `UI.HideLoadingScreen()`
+**client/ui.lua:** `UI.SetFocus(enable)`, `menu.setElement(index, prop, value)`, `menu.refresh()`, `menu.close()`, `UI.Open(_type, _resource, _name, menuData, onSelect, onClose, onChange)`, `UI.CloseAll()`, `UI.inputDialog(header, fields)`, `UI.alertDialog(opts)`, `UI.OpenSpawnSelect(opts)`, `UI.ShowCharacterInfo(data)`, `UI.HideCharacterInfo()`, `UI.ShowLoadingScreen(text)`, `UI.HideLoadingScreen()`
 
 **server/sv_api.lua:** `RSG.GetGender(citizenid)`, `RSG.ResetAppearance(citizenid)`, `RSG.ChangeName(citizenid, firstname, lastname)`
 
