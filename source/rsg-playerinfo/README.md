@@ -65,7 +65,7 @@ ensure rsg-playerinfo
 | `Config.Bones.RestoreOnMedic` | `true` | rsg-medic full heal / revive restores all bones |
 | `Config.Bones.Debug` | `false` | Print the raw bone id of every hit to the F8 console |
 | `Config.Bones.SplintRecoveryPerMinute` | `0.5` | Condition a splinted bone regains per minute while online |
-| `Config.Treatment` | see config | Bandage / splint items (`bone_bandage`, `bone_splint`), durations, `RegisterItems`, `SplintEffectCap` |
+| `Config.Treatment` | see config | Bandage / splint items (`arnica_cream`, `bone_splint`), durations, `RegisterItems`, `SplintEffectCap` |
 | `Config.Doctor` | see config | Doctor jobs, duty, distance, `/examinebones` and `/treatbones` names, `UseItems` |
 | `Config.Pain` | see config | Screen flash / pain sound when a bone gets worse |
 | `Config.Logging` | see config | rsg-log entry when a bone becomes fractured / broken |
@@ -91,10 +91,10 @@ ensure rsg-playerinfo
 Injured bones now matter: cracked or worse legs slow you down, fractured legs stop sprinting, cracked legs stop jumping; injured arms make your aim sway while aiming, and a broken arm cannot reload. Effects clear when bones are healed (doctor, `/healbones`). Everything is tunable in `Config.Effects`.
 
 ## 🩹 Treatment
-- **Bone Bandage** (`bone_bandage`): instantly mends bruised bones.
+- **Arnica Cream** (`arnica_cream`): instantly mends bruised bones.
 - **Splint** (`bone_splint`): cracked, fractured and broken bones start healing slowly (`SplintRecoveryPerMinute`) and cause weaker effects (`SplintEffectCap`). A new hit to that bone knocks the splint off.
 - **Doctors** (`Config.Doctor.Jobs`, on duty): `/examinebones [id]` opens the patient's bone map, `/treatbones [id]` bandages and splints them (uses the doctor's items when `UseItems` is on). With no id the nearest patient is used.
-- Items are registered with rsg-core at start (`Config.Treatment.RegisterItems`). Add `bone_splint.png` (and `bandage.png` is reused) to your rsg-inventory images, or set `RegisterItems = false` and add the items to `rsg-core/shared/items.lua` yourself.
+- Items are registered with rsg-core at start (`Config.Treatment.RegisterItems`). Add `arnica_cream.webp` and `bone_splint.png` to your rsg-inventory images, or set `RegisterItems = false` and add the items to `rsg-core/shared/items.lua` yourself.
 - A bone that becomes worse shows a short screen flash and plays a pain sound (`Config.Pain`). New fractures and breaks are sent to rsg-log (`Config.Logging`).
 
 ## 🎮 How to use

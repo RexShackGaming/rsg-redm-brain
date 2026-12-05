@@ -553,7 +553,25 @@ Config = {
                 stress = 20,
                 alcohol = -15, -- hot drinks always use the coffee mug prop
             },
-            ['tea_mint'] = {
+            ['herbal_tea_mint'] = {
+                hunger = 0,
+                thirst = 25,
+                stress = 20,
+                alcohol = -10, -- hot drinks always use the coffee mug prop
+            },
+            ['herbal_tea_sage'] = {
+                hunger = 0,
+                thirst = 25,
+                stress = 20,
+                alcohol = -10, -- hot drinks always use the coffee mug prop
+            },
+            ['herbal_tea_thyme'] = {
+                hunger = 0,
+                thirst = 25,
+                stress = 20,
+                alcohol = -10, -- hot drinks always use the coffee mug prop
+            },
+                ['herbal_tea_yarrow'] = {
                 hunger = 0,
                 thirst = 25,
                 stress = 20,

@@ -98,7 +98,7 @@ Config.Effects = {
 Config.Treatment = {
     Enabled = true,
     RegisterItems = true,        -- register the two items with rsg-core at start. Set false if you add them to rsg-core/shared/items.lua yourself
-    Bandage = { item = 'bone_bandage', label = 'Bone Bandage', weight = 100, image = 'bandage.png', description = 'Wraps bruised bones.', duration = 4000 },
+    Cream   = { item = 'arnica_cream', label = 'Arnica Cream', weight = 100, image = 'arnica_cream.webp', description = 'Helps healing bruises.', duration = 4000 },
     Splint  = { item = 'bone_splint',  label = 'Splint',       weight = 300, image = 'bone_splint.png', description = 'Immobilises a cracked or broken bone so it can heal.', duration = 8000 },
     SplintEffectCap = 2,         -- a splinted bone counts as at most this severity for the gameplay effects (2 = cracked)
 }

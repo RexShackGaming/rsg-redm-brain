@@ -296,7 +296,7 @@ CreateThread(function()
     if not (cfg and cfg.Enabled) then return end
 
     if cfg.RegisterItems then
-        for _, def in ipairs({ cfg.Bandage, cfg.Splint }) do
+        for _, def in ipairs({ cfg.Cream, cfg.Splint }) do
             if not RSGCore.Shared.Items[def.item] then
                 exports['rsg-core']:AddItem(def.item, {
                     name = def.item, label = def.label, weight = def.weight, type = 'item',
@@ -307,7 +307,7 @@ CreateThread(function()
         end
     end
 
-    for kind, def in pairs({ bandage = cfg.Bandage, splint = cfg.Splint }) do
+    for kind, def in pairs({ bandage = cfg.Cream, splint = cfg.Splint }) do
         RSGCore.Functions.CreateUseableItem(def.item, function(source)
             local src = source
             local Player = RSGCore.Functions.GetPlayer(src)
@@ -333,7 +333,7 @@ RegisterNetEvent('rsg-playerinfo:server:treatDone', function(kind)
     if not RSGCore.Functions.GetPlayer(src) then return end
     if GetGameTimer() - t.started < t.duration - 500 then return end -- progress bar skipped
 
-    local def = kind == 'bandage' and Config.Treatment.Bandage or Config.Treatment.Splint
+    local def = kind == 'bandage' and Config.Treatment.Cream or Config.Treatment.Splint
     if not removeItem(src, def.item, 'rsg-playerinfo-' .. kind) then return end
     TriggerClientEvent('rsg-playerinfo:client:applyTreatment', src, kind)
 end)
@@ -440,7 +440,7 @@ RSGCore.Commands.Add(Config.Doctor.TreatCommand, locale('sv_treatbones_help'), d
 
         local items = {}
         if Config.Doctor.UseItems and Config.Treatment.Enabled then
-            if needBandage then items[#items + 1] = Config.Treatment.Bandage end
+            if needBandage then items[#items + 1] = Config.Treatment.Cream end
             if needSplint then items[#items + 1] = Config.Treatment.Splint end
             for _, def in ipairs(items) do
                 if not exports['rsg-inventory']:HasItem(src, def.item, 1) then

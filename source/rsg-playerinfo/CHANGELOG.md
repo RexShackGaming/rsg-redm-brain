@@ -2,6 +2,11 @@
 
 All notable changes to rsg-playerinfo. Newest first.
 
+## Unreleased
+
+### Changed
+- Bruise treatment item renamed from `bone_bandage` to `arnica_cream` (label "Arnica Cream").
+
 ## 3.1.1
 
 ### Documentation

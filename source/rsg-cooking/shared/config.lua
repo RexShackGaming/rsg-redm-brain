@@ -188,9 +188,6 @@ Config.Recipes = {
     { key = 'tea', category = 'Brewing', level = 1, time = 60, types = 'all',
       ingredients = { { item = 'teabag', amount = 1 }, { item = 'water', amount = 1 } },
       output = { item = 'tea', amount = 1 } },
-    { key = 'tea_mint', category = 'Brewing', level = 1, time = 60, types = 'all',
-      ingredients = { { item = 'herb_wild_mint', amount = 1 }, { item = 'water', amount = 1 } },
-      output = { item = 'tea_mint', amount = 1 } },
 
     ------------------------------------------
     -- bread (stove only - needs an oven)

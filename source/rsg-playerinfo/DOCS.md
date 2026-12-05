@@ -105,7 +105,7 @@ Reads `BoneTracker.get()` and the worst bone of each group in `Config.Effects.Le
 The loop idles at 500 ms when no effect is active. Everything is reset on heal, unload, death and resource stop. Effects are client-side and cosmetic like the bone state itself.
 
 ### Treatment, doctors, pain and logging
-- **Items** (`client/treatment.lua`, `server/server.lua`): using `bone_bandage` / `bone_splint` makes the server start the action (`rsg-playerinfo:client:useTreatment`), the client checks there is something to treat and shows the progress bar, then `rsg-playerinfo:server:treatDone` makes the server verify the elapsed time, consume the item and send `rsg-playerinfo:client:applyTreatment`. Cancelling keeps the item.
+- **Items** (`client/treatment.lua`, `server/server.lua`): using `arnica_cream` / `bone_splint` makes the server start the action (`rsg-playerinfo:client:useTreatment`), the client checks there is something to treat and shows the progress bar, then `rsg-playerinfo:server:treatDone` makes the server verify the elapsed time, consume the item and send `rsg-playerinfo:client:applyTreatment`. Cancelling keeps the item.
 - **Splints**: stored per bone in `metadata.bonesplints` next to `metadata.bones`. A splinted bone regains `SplintRecoveryPerMinute` per minute online and is released at the healthy threshold. A new hit removes the splint, a full heal clears all splints. For the gameplay effects a splinted bone counts as at most `Treatment.SplintEffectCap`.
 - **Doctors**: `/examinebones` and `/treatbones` (names in `Config.Doctor`) check the job (and duty), the distance on the server, then ask the patient's client for fresh bone data (`rsg-playerinfo:client:getBones` client callback). The exam opens the NUI in exam mode (medical card only). Treatment consumes the doctor's items when `UseItems` is true and sends `applyTreatment('doctor')` to the patient.
 - **Pain** (`client/pain.lua`): reacts to the local event `rsg-playerinfo:client:boneWorsened (key, severity)` with an anim post FX flash and `PLAY_PAIN` (pain id unverified in-game).
@@ -114,7 +114,7 @@ The loop idles at 500 ms when no effect is active. Everything is reset on heal, 
 
 Items to add manually (when `RegisterItems = false`) in `rsg-core/shared/items.lua`:
 ```lua
-bone_bandage = { name = 'bone_bandage', label = 'Bone Bandage', weight = 100, type = 'item', image = 'bandage.png', unique = false, useable = true, shouldClose = true, description = 'Wraps bruised bones.' },
+arnica_cream = { name = 'arnica_cream', label = 'Arnica Cream', weight = 100, type = 'item', image = 'arnica_cream.webp', unique = false, useable = true, shouldClose = true, description = 'Helps healing bruises.' },
 bone_splint  = { name = 'bone_splint',  label = 'Splint',       weight = 300, type = 'item', image = 'bone_splint.png', unique = false, useable = true, shouldClose = true, description = 'Immobilises a cracked or broken bone so it can heal.' },
 ```
 
@@ -243,7 +243,7 @@ Generated from the source of **rsg-playerinfo 3.1.1**. Names, arguments and defa
 | `Config.Arms` | `table` |  |
 | `Config.Treatment` | `table` | A splinted bone loses its splint when it is hit again. Doctors (rsg-medic) can treat others, see Config.Doctor |
 | `Config.RegisterItems` | `true` |  |
-| `Config.Bandage` | `{ item = 'bone_bandage', label = 'Bone Bandage', weight = 100, image =` |  |
+| `Config.Cream` | `{ item = 'arnica_cream', label = 'Arnica Cream', weight = 100, image =` |  |
 | `Config.Splint` | `{ item = 'bone_splint',  label = 'Splint',       weight = 300, image =` |  |
 | `Config.SplintEffectCap` | `2` |  |
 | `Config.Doctor` | `table` | Doctor tools: /examinebones shows a patient's bone map, /treatbones bandages and splints them. |

@@ -14,7 +14,7 @@ end
 RegisterNetEvent('rsg-playerinfo:client:useTreatment', function(kind)
     if busy then return end
     local cfg = Config.Treatment
-    local def = kind == 'bandage' and cfg.Bandage or kind == 'splint' and cfg.Splint or nil
+    local def = kind == 'bandage' and cfg.Cream or kind == 'splint' and cfg.Splint or nil
     if not def then return end
 
     if kind == 'bandage' and not BoneTracker.canBandage() then
