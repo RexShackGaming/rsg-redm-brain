@@ -20,6 +20,33 @@ const options = () => {
 const driver = config => new Driver(mysql.createPool({ ...config, connectionLimit: 1, rowsAsArray: true }), 5000, 15000,
     undefined, { sessionOptions: { database: config.database, charset: config.charset } });
 
+// Model the Inventory exchange receipt on isolated fixture rows using the real
+// Driver. No CFX resource, production Inventory tables, or client are involved.
+async function applyExchange(db, table, operationId, binding) {
+    const owner = 'commit-reply-loss';
+    const tx = await db.begin(owner);
+    const query = (sql, params = []) => db.transactionQuery(owner, tx.id, sql, params);
+    let commit = false;
+    let outcome;
+    try {
+        const receipt = (await query(
+            `SELECT binding FROM ${table} WHERE operation_id=? FOR UPDATE`, [operationId])).first;
+        if (receipt !== null) {
+            outcome = receipt === binding ? 'replayed' : 'conflict';
+        } else {
+            assert.equal((await query(`UPDATE ${table} SET value=value-1 WHERE id=2 AND value=1`)).header.affectedRows, 1);
+            assert.equal((await query(`UPDATE ${table} SET value=value+1 WHERE id=3`)).header.affectedRows, 1);
+            assert.equal((await query(`UPDATE ${table} SET value=101 WHERE id=1`)).header.affectedRows, 1);
+            await query(`INSERT INTO ${table} (id,value,operation_id,binding) VALUES (4,1,?,?)`, [operationId, binding]);
+            commit = true;
+            outcome = 'committed';
+        }
+    } finally {
+        await db.finish(owner, tx.id, commit);
+    }
+    return outcome;
+}
+
 async function worker() {
     const db = driver(options());
     const table = process.env.FEATHER_RECOVERY_TABLE;
@@ -51,25 +78,40 @@ async function main() {
     let proxy, db, child, created = false;
     try {
         stage = 'fixture_create';
-        await admin.query(`CREATE TABLE ${table} (id INT PRIMARY KEY, value INT NOT NULL) ENGINE=InnoDB`); created = true;
+        await admin.query(`CREATE TABLE ${table} (id INT PRIMARY KEY, value INT NOT NULL,
+            operation_id VARCHAR(36) CHARACTER SET ascii COLLATE ascii_bin UNIQUE,
+            binding VARCHAR(128) CHARACTER SET ascii COLLATE ascii_bin) ENGINE=InnoDB`); created = true;
         stage = 'fixture_seed';
-        await admin.query(`INSERT INTO ${table} VALUES (1,100)`);
+        await admin.query(`INSERT INTO ${table} (id,value) VALUES (1,100),(2,1),(3,0)`);
         stage = 'proxy_start';
         proxy = await commitReplyProxy(config.socketPath ? { path: config.socketPath } : { host: config.host || 'localhost', port: config.port || 3306 });
         db = driver({ ...config, socketPath: undefined, host: '127.0.0.1', port: proxy.port });
-        stage = 'proxied_transaction_begin';
-        const tx = await db.begin('commit-reply-loss');
-        stage = 'proxied_transaction_update';
-        await db.transactionQuery('commit-reply-loss', tx.id, `UPDATE ${table} SET value=101 WHERE id=1`, []);
+        const operationId = crypto.randomUUID();
+        const binding = 'fixture-character|regular:1|split-point:1';
         stage = 'commit_reply_loss';
         // Match bridge/index.js: mysql2 transport errors are classified at the
         // public error boundary; the raw driver Error need not have outcome.
-        await assert.rejects(db.finish('commit-reply-loss', tx.id, true), error => publicError(error).outcome === 'unknown');
+        await assert.rejects(applyExchange(db, table, operationId, binding),
+            error => publicError(error).outcome === 'unknown');
         stage = 'commit_independent_readback';
         assert.deepEqual(proxy.evidence, { commitsForwarded: 1, repliesDropped: 1 });
-        assert.equal((await admin.query(`SELECT value FROM ${table} WHERE id=1`))[0][0].value, 101);
-        console.log('PASS real COMMIT reply loss: caller unknown, independent row committed once, no retry');
+        const readback = async () => {
+            const [balances] = await admin.query(`SELECT value FROM ${table} WHERE id IN (1,2,3) ORDER BY id`);
+            const [receipts] = await admin.query(`SELECT operation_id,binding FROM ${table} WHERE operation_id IS NOT NULL`);
+            assert.deepEqual(balances.map(row => row.value), [101, 0, 1]);
+            assert.equal(receipts.length, 1);
+            assert.equal(receipts[0].operation_id, operationId);
+            assert.equal(receipts[0].binding, binding);
+        };
+        await readback();
         await db.close(); db = undefined; await proxy.close(); proxy = undefined;
+        stage = 'exchange_replay';
+        db = driver(config);
+        assert.equal(await applyExchange(db, table, operationId, binding), 'replayed');
+        assert.equal(await applyExchange(db, table, operationId, binding + '|changed'), 'conflict');
+        await readback();
+        console.log('PASS real COMMIT reply loss: unknown outcome, atomic fixture receipt and balances, no replay writes, changed request refused');
+        await db.close(); db = undefined;
         stage = 'worker_start';
         child = fork(__filename, ['--worker'], { env: { ...process.env, FEATHER_RECOVERY_TABLE: table }, stdio: ['ignore','ignore','ignore','ipc'] });
         const ready = await new Promise((resolve, reject) => {

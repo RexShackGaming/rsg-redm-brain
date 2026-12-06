@@ -6,9 +6,12 @@ lua54 'yes'
 name 'feather-shops'
 description 'Authoritative commerce workflows for the Feather Framework'
 author 'Feather Framework'
-version '0.6.0'
+version '0.6.1'
 
-shared_script 'shared/localization.lua'
+shared_scripts {
+    'translations/*.lua',
+    'shared/localization.lua'
+}
 
 client_script 'client/shop.lua'
 

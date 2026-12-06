@@ -2,6 +2,12 @@
 
 All notable changes to rsg-voice. Newest first.
 
+## 3.4.2
+Minor change (2026-12-05).
+
+### Fixed
+- Muffled voices ignored the speaker's range: a player in a different interior (inside vs outside, another building) could be heard up to 37 m away, even on Whisper. They are now muffled within their own voice range and silent beyond it.
+
 ## 3.4.1
 Minor change.
 

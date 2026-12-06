@@ -1,0 +1,13 @@
+{
+  "title": "Rubbellos",
+  "won": "Du hast $%s gewonnen",
+  "pending_paid": "$%s aus nicht eingelösten Rubbellosen ausgezahlt",
+  "ui_title": "Glück des Westens",
+  "ui_subtitle": "Drei Gleiche gewinnen",
+  "ui_hint": "Linke Maustaste halten und rubbeln",
+  "ui_reveal": "Alle aufdecken",
+  "ui_close": "Schließen",
+  "ui_prizes": "Gewinne",
+  "ui_win": "Du gewinnst $%s!",
+  "ui_lose": "Kein Glück, Partner"
+}

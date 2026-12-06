@@ -4,6 +4,11 @@ local target = {sessionId = 'target-session', characterId = string.rep('t', 36)}
 local actor = {sessionId = 'actor-session', characterId = string.rep('a', 36)}
 local ready, allow, policyFails = true, true, false
 local callbacks = {}
+local allowedConsumers
+function GetConvar(name, default)
+    assert(name == 'feather_medical_life_state_consumers')
+    return allowedConsumers or default
+end
 exports = setmetatable({
     ['feather-core'] = {
         IsSessionCurrent = function(_, source, session, character)
@@ -108,29 +113,37 @@ check('nearest hospital uses server ped position', G.RequestDoctor(1, target).ok
 GetPlayerPed = function() return 0 end
 check('missing server ped cannot select a hospital', G.RequestDoctor(1, target).code == 'position_unavailable')
 caller='foreign-resource'
-check('weapon condition reader rejects foreign caller',callbacks.ReadNativeWeaponCondition(1,target).code=='forbidden')
+check('weapon condition reader rejects foreign caller',callbacks.GetCharacterLifeState(1,target).code=='forbidden')
 caller='feather-weapons'; ready=true; missing=false
 local beforeReads={initialized,resets,completions,begun}
-local condition=callbacks.ReadNativeWeaponCondition(1,target)
+local condition=callbacks.GetCharacterLifeState(1,target)
 check('weapon condition reader returns current stored condition',condition.ok and condition.value.revision==record.revision
     and condition.value.lifeState==record.lifeState and condition.value.sessionId==target.sessionId)
 check('weapon condition reader has no lifecycle writes',initialized==beforeReads[1] and resets==beforeReads[2]
     and completions==beforeReads[3] and begun==beforeReads[4])
-check('weapon condition reader rejects stale session',callbacks.ReadNativeWeaponCondition(1,old).code=='stale_session')
+check('weapon condition reader rejects stale session',callbacks.GetCharacterLifeState(1,old).code=='stale_session')
 local get=MedicalRepository.Get
 MedicalRepository.Get=function(...) local value=get(...); ready=false; return value end
-check('weapon condition reader rechecks after storage yield',callbacks.ReadNativeWeaponCondition(1,target).code=='stale_session')
+check('weapon condition reader rechecks after storage yield',callbacks.GetCharacterLifeState(1,target).code=='stale_session')
 MedicalRepository.Get=get; ready=true
-check('weapon condition reader rejects malformed context',callbacks.ReadNativeWeaponCondition(1,{}).code=='forbidden')
-check('weapon condition reader rejects invalid source',callbacks.ReadNativeWeaponCondition(0,target).code=='forbidden')
+check('life state reader rejects malformed context',callbacks.GetCharacterLifeState(1,{}).code=='invalid_input')
+check('life state reader rejects invalid source',callbacks.GetCharacterLifeState(0,target).code=='invalid_input')
 missing=true
-check('weapon condition reader never initializes missing condition',callbacks.ReadNativeWeaponCondition(1,target).code=='condition_missing'
+check('weapon condition reader never initializes missing condition',callbacks.GetCharacterLifeState(1,target).code=='condition_missing'
     and initialized==beforeReads[1])
 missing=false
 MedicalRepository.Get=function() error('storage offline') end
-check('weapon condition reader reports storage failure',callbacks.ReadNativeWeaponCondition(1,target).code=='storage_unavailable')
+check('weapon condition reader reports storage failure',callbacks.GetCharacterLifeState(1,target).code=='storage_unavailable')
 MedicalRepository.Get=get
 Config.medical.enabled=false
-check('weapon condition reader rejects disabled Medical',callbacks.ReadNativeWeaponCondition(1,target).code=='stale_session')
+check('weapon condition reader rejects disabled Medical',callbacks.GetCharacterLifeState(1,target).code=='stale_session')
 Config.medical.enabled=true
+caller='bcc-craft'
+check('life state reader admits Craft by default', callbacks.GetCharacterLifeState(1,target).ok)
+allowedConsumers='some-other-resource, feather-weapons'
+check('configured allowlist can remove Craft', callbacks.GetCharacterLifeState(1,target).code=='forbidden')
+caller='some-other-resource'
+local generic = callbacks.GetCharacterLifeState(1,target)
+check('configured caller receives only session-bound life state', generic.ok and generic.value.lifeState
+    and generic.value.doctorAvailableAt == nil and generic.value.serverTime == nil)
 print(('PASS %d gameplay service harness checks'):format(count))

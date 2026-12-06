@@ -1,0 +1,13 @@
+{
+  "title": "Kraslot",
+  "won": "Je hebt $%s gewonnen",
+  "pending_paid": "$%s uitbetaald van niet-geïnde krasloten",
+  "ui_title": "Fortuin van het Westen",
+  "ui_subtitle": "Drie dezelfde is winnen",
+  "ui_hint": "Houd de linkermuisknop ingedrukt en kras",
+  "ui_reveal": "Alles onthullen",
+  "ui_close": "Sluiten",
+  "ui_prizes": "Prijzen",
+  "ui_win": "Je wint $%s!",
+  "ui_lose": "Geen geluk, partner"
+}

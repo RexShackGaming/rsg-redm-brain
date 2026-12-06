@@ -1,4 +1,4 @@
-exports['feather-core']:RegisterLocale('en_us', {
+SettingsEnglishTranslations = {
     ui_settings_title = 'Settings',
     ui_settings_locale_title = 'Language',
     ui_settings_general = 'General',
@@ -10,4 +10,6 @@ exports['feather-core']:RegisterLocale('en_us', {
     ui_settings_back = 'Back',
     ui_settings_enabled = 'Enabled',
     ui_settings_disabled = 'Disabled'
-})
+}
+
+exports['feather-core']:RegisterLocale('en_us', SettingsEnglishTranslations)

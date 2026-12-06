@@ -1,0 +1,13 @@
+{
+  "title": "Loz răzuibil",
+  "won": "Ai câștigat $%s",
+  "pending_paid": "Ai primit $%s din lozuri neîncasate",
+  "ui_title": "Norocul Vestului",
+  "ui_subtitle": "Trei la fel câștigă",
+  "ui_hint": "Ține apăsat click stânga și răzuiește",
+  "ui_reveal": "Dezvăluie tot",
+  "ui_close": "Închide",
+  "ui_prizes": "Premii",
+  "ui_win": "Câștigi $%s!",
+  "ui_lose": "Fără noroc, partenere"
+}

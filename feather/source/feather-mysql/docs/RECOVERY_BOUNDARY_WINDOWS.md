@@ -1,5 +1,14 @@
 # Dedicated database recovery boundary runner
 
+2026-12-05: The existing wire-fault runner now models an ingredient debit,
+output credit and operation receipt in one disposable InnoDB fixture.
+After the proxy drops the real COMMIT reply, it checks the caller's unknown
+outcome and independently reads the balances and receipt. It then verifies
+same-request replay, changed-binding refusal and unchanged balances. The
+extended real database run passed on disposable Windows MariaDB 11.8.5,
+including abrupt worker termination and fixture cleanup. Inventory's separate Lua regression
+exercises the production exchange service with a modeled unknown outcome.
+
 2026-11-01 LIVE standalone provider boundary acceptance confirmed from remote
 PowerShell output, Node26.13, fixture feather_recovery_8d8bf1abc3689d78:
 PASS real COMMIT reply loss (public caller unknown, independent row committed

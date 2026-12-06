@@ -24,7 +24,10 @@ local function Require(result, label)
 end
 local function Translate(key)
     local result = exports['feather-core']:TranslateLocale(0, key)
-    return type(result) == 'table' and result.ok and result.value or key
+    local value = type(result) == 'table' and result.ok and result.value
+    if type(value) == 'string' and value ~= ''
+        and not value:match('^Translation %[') and not value:match('^Locale %[') then return value end
+    return SettingsEnglishTranslations[key] or key
 end
 local function PvpState()
     local ok, state = pcall(function() return exports['feather-pvp']:GetState() end)

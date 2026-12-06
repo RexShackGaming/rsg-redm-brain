@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2 — Stack exchange recovery regression
+
+- Verify durable stack exchange receipt readback after a lost COMMIT reply.
+
 ## 0.3.1-alpha.1 — Recovery regression tooling
 
 - Add isolated COMMIT reply-loss and uncommitted worker-termination tests.

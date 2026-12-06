@@ -1,0 +1,13 @@
+{
+  "title": "Zdrapka",
+  "won": "Wygrana: $%s",
+  "pending_paid": "Wypłacono $%s z nieodebranych zdrapek",
+  "ui_title": "Fortuna Dzikiego Zachodu",
+  "ui_subtitle": "Trzy takie same wygrywają",
+  "ui_hint": "Przytrzymaj lewy przycisk myszy i zdrapuj",
+  "ui_reveal": "Odkryj wszystko",
+  "ui_close": "Zamknij",
+  "ui_prizes": "Nagrody",
+  "ui_win": "Wygrywasz $%s!",
+  "ui_lose": "Tym razem bez szczęścia, kolego"
+}

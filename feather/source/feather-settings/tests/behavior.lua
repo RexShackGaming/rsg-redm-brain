@@ -47,6 +47,7 @@ function menu:IsInputCaptured() return false end
 exports = setmetatable({
     ['feather-menu-v2'] = menu,
     ['feather-core'] = {
+        RegisterLocale = function() return result() end,
         TranslateLocale = function(_,_,key) return result(key) end,
         CallRPCAsync = function() return result({ locale = 'en_us' }) end,
     },
@@ -110,6 +111,7 @@ local expected=signature()
 api.UnregisterChoice('a'); api.UnregisterChoice('z')
 assert(api.RegisterChoice(first)); assert(api.RegisterChoice(z))
 assert(signature() == expected)
+dofile('translations/en_us.lua')
 dofile('client/main.lua')
 assert(coroutine.resume(threads[1])) -- initialize and yield in input loop
 assert(menu.creates == 1)
@@ -164,6 +166,11 @@ assert(api.RegisterChoice(spec('delayed')))
 assert(coroutine.resume(pending))
 local creates=menu.creates
 emit('feather-core:locale:changed'); assert(menu.creates == creates)
+local translate = exports['feather-core'].TranslateLocale
+exports['feather-core'].TranslateLocale = function() return result('Locale [missing] does not exist') end
+emit('feather-core:locale:changed')
+assert(element('language').spec.label == SettingsEnglishTranslations.ui_settings_locale_title .. ': English')
+exports['feather-core'].TranslateLocale = translate
 emit('onClientResourceStop','feather-menu-v2'); menu.elements={}; menu.pages={}
 menu.ready=false; emit('onClientResourceStart','feather-menu-v2')
 local recovery=threads[#threads]; assert(coroutine.resume(recovery))

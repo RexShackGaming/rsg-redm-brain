@@ -11,7 +11,7 @@ Proximity voice for **RSG Framework (RedM)**, built on RedM's native Mumble voic
 - **Range ring**: a ground ring briefly shows how far your voice carries when you change range.
 - **Always hear shouting**: you hear players out to the largest range, whatever your own range is.
 - **Draggable HUD**: a compact indicator shows your range, a talking light and your muted state. Move it with `/voicehud`; each player's position is saved on their own client.
-- **Muffled voices**: players in a different interior (you're inside, they're outside, or another building) sound quieter.
+- **Muffled voices**: players in a different interior (you're inside, they're outside, or another building) sound quieter within their own voice range, and can't be heard beyond it.
 - **Speaker icon** above nearby players while they talk (amber when a party member is using party talk).
 - **Auto-mute** while dead or in last stand, and optionally while cuffed (read from rsg-core metadata).
 - **Admin mute**: `/voicemute [id] [minutes] [reason]` mutes on the server, so the player's client can't undo it. Mutes can be timed or permanent, carry a reason, are tied to the player's licence and are saved in the database, so they survive reconnects and server restarts. `/voiceunmute [id]` lifts them.
@@ -273,6 +273,9 @@ rsg-voice/
 
 ## Changelog
 
+### 3.4.2
+- **Muffled voices respect voice range**: players indoors or outdoors from you could be heard up to 37 m away, even on Whisper.
+
 ### 3.4.1
 - **Radio key works on its own**: while transmitting, the push-to-talk control is held every frame, so players no longer need to hold N as well. `Config.Radio.ForcePushToTalk` (default `true`).
 
@@ -314,6 +317,10 @@ rsg-voice/
 - Removed the unused `cl_hud_party` locale key and redundant menu refreshes.
 
 ---
+
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).
 
 ## Support
 

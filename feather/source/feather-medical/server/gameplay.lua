@@ -13,18 +13,31 @@ local function current(source, context)
 end
 G.IsCurrent = current
 
--- Read-only Weapons death preflight. No initialization, recovery or state write.
-exports('ReadNativeWeaponCondition',function(source,context)
-    if GetInvokingResource()~='feather-weapons' or type(source)~='number' or source<1 or source%1~=0
+local function canReadLifeState(caller)
+    if not caller then return false end
+    local consumers = GetConvar('feather_medical_life_state_consumers', 'bcc-craft,feather-weapons')
+    for resource in consumers:gmatch('[^,%s]+') do
+        if caller == resource then return true end
+    end
+    return false
+end
+
+-- Read-only, session-bound state. Revision and episode let consumers fence transitions.
+exports('GetCharacterLifeState',function(source,context)
+    if not canReadLifeState(GetInvokingResource()) then return err('forbidden') end
+    if type(source)~='number' or source<1 or source%1~=0
         or type(context)~='table' or type(context.characterId)~='string' or #context.characterId~=36
-        or type(context.sessionId)~='string' or #context.sessionId<1 or #context.sessionId>128 then return err('forbidden') end
+        or type(context.sessionId)~='string' or #context.sessionId<1 or #context.sessionId>128 then return err('invalid_input') end
     local bound={characterId=context.characterId,sessionId=context.sessionId}
     if not current(source,bound) then return err('stale_session') end
     local called,record=pcall(MedicalRepository.Get,bound.characterId)
     if not called then return err('storage_unavailable') end
     if not record then return err('condition_missing') end
     if not current(source,bound) then return err('stale_session') end
-    return {ok=true,value=G.Snapshot(record,bound)}
+    return {ok=true,value={
+        lifeState=record.lifeState, revision=record.revision, episodeId=record.episodeId,
+        characterId=bound.characterId, sessionId=bound.sessionId
+    }}
 end)
 
 function G.Snapshot(record, context)

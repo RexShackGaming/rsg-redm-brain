@@ -1,4 +1,4 @@
-# rsg-voice – Docs (v3.4.1)
+# rsg-voice – Docs (v3.4.2)
 
 ## Contents
 1. Files
@@ -27,7 +27,7 @@ Proximity voice on RedM's native Mumble voice.
 - **Ranges:** Whisper 2.5 m, Normal 8 m (default), Shout 20 m, Trail 35 m. Cycle with `]` or `/voice`; the last range is remembered. A ground ring shows the range briefly.
 - You always hear shouting out to the largest range, whatever your own range is.
 - **HUD:** compact indicator (range, talking light, muted). Move it with `/voicehud`; hide/show with `/togglevoicehud`. Position is saved per client.
-- **Muffled voices:** players in a different interior sound quieter.
+- **Muffled voices:** players in a different interior sound quieter within the speaker's voice range, and are silent beyond it.
 - **Speaker icon** above nearby players while they talk (amber for party talk).
 - **Auto-mute** while dead or in last stand, and optionally while cuffed (rsg-core metadata).
 - **Admin mute:** server-enforced, saved in the database by licence, timed or permanent, with a reason.
@@ -164,7 +164,11 @@ Generated from the source of **rsg-voice 3.0.4** (radio rows added by hand for 3
 
 `rsg-core`, `oxmysql`
 
-### Database
+### License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).
+
+## Database
 
 Tables: `rsg_voice_mutes`.
 
@@ -201,7 +205,7 @@ Config.AutoDatabase = true -- false = import the SQL file yourself
 | `Config.AdminUnmuteCommand` | `'voiceunmute'` |  |
 | `Config.AdminPermission` | `'admin'` |  |
 | `Config.MuteExpiryCheck` | `30` | seconds between checks for expired mutes |
-| `Config.Muffle` | `table` | Muffled voices: players in a different interior (inside vs outside, another building) sound quieter |
+| `Config.Muffle` | `table` | Muffled voices: players in a different interior (inside vs outside, another building) sound quieter within their own voice range and are silent beyond it |
 | `Config.Enabled` | `true` |  |
 | `Config.Volume` | `0.35` |  |
 | `Config.Interval` | `500` |  |

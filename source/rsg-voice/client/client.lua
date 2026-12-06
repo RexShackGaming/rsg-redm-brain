@@ -1,3 +1,7 @@
+-- Copyright (C) 2026 RexShackGaming
+-- SPDX-License-Identifier: GPL-3.0-or-later
+-- Free software under the GNU GPL v3 or later, WITHOUT ANY WARRANTY. See LICENSE.
+
 local RSGCore = exports['rsg-core']:GetCoreObject()
 
 local Ranges      = Config.Ranges
@@ -324,9 +328,13 @@ local function desiredVolume(sid, ped, myPos, myInterior)
         if callBlocks('MutePartyVoice') then return 0.0 end
         return 1.0
     end
-    if Config.Muffle.Enabled and GetInteriorFromEntity(ped) ~= myInterior
-        and #(myPos - GetEntityCoords(ped)) <= maxRange + 2.0 then
-        return Config.Muffle.Volume
+    if Config.Muffle.Enabled and GetInteriorFromEntity(ped) ~= myInterior then
+        local dist = #(myPos - GetEntityCoords(ped))
+        if dist <= maxRange + 2.0 then
+            -- a volume override ignores distance, so apply the speaker's own range here
+            local range = Player(sid).state.voiceRange or maxRange
+            return dist <= range and Config.Muffle.Volume or 0.0
+        end
     end
     return nil
 end

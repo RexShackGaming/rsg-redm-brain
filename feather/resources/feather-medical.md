@@ -1,6 +1,6 @@
 # feather-medical
 
-Version 0.1.2. A RedM medical system for Feather Framework
+Version 0.2.0. A RedM medical system for Feather Framework
 
 Weapons integration: server `ReadNativeWeaponCondition(source, context)` is a read-only, Weapons-only current-session condition snapshot for the scoped native death-wear seal. It performs no initialization, recovery or lifecycle mutation.
 
@@ -12,7 +12,7 @@ Has NUI (`ui_page`).
 
 ## Exports (call as exports['feather-medical']:Name)
 
-**server:** `GetHealth()`, `PrepareCharacter(characterId, source, sessionId)`, `ReadNativeWeaponCondition(source,context)`, `RequestStaffRecovery(actor, target)`
+**server:** `GetCharacterLifeState(source,context)`, `GetHealth()`, `PrepareCharacter(characterId, source, sessionId)`, `RequestStaffRecovery(actor, target)`
 
 **client:** `GetHealth()`, `GetLifeState()`
 

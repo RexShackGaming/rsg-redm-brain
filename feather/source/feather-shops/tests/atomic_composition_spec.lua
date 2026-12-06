@@ -270,6 +270,7 @@ return function(h)
             Settlement=function() return {ok=true,value={accountId=sqlState.treasury}} end}
         shop.GetPlayerPed=function() return 1 end;shop.DoesEntityExist=function() return true end
         shop.GetEntityCoords=function() return {x=0,y=0,z=0} end
+        Load(shop,shopRoot,'translations/en_us.lua')
         Load(shop,shopRoot,'shared/localization.lua')
         Load(shop,shopRoot,'server/quotes.lua');Load(shop,shopRoot,'server/orders.lua')
         Load(shop,shopRoot,'server/purchases.lua');Load(shop,shopRoot,'server/player_routes.lua')
@@ -539,6 +540,7 @@ return function(h)
         registry['feather-core'].CallRPCAsync=function(route,request)
             calls[#calls+1]=route;return handlers[route](request,source)
         end
+        Load(client,shopRoot,'translations/en_us.lua')
         Load(client,shopRoot,'shared/localization.lua')
         local first=#threads
         Load(client,shopRoot,'client/shop.lua')
@@ -711,6 +713,7 @@ return function(h)
         toolkit.CreatePrompt=function() return {ok=true,value={id=1}} end
         toolkit.ShowPromptGroup=function() end
         toolkit.IsPromptCompleted=function() return {ok=true,value={completed=true}} end
+        Load(client,shopRoot,'translations/en_us.lua')
         Load(client,shopRoot,'shared/localization.lua')
         local first=#threads;Load(client,shopRoot,'client/shop.lua')
         local startup=coroutine.create(threads[first+2].fn);assert(coroutine.resume(startup))

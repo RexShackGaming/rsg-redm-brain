@@ -1,0 +1,13 @@
+{
+  "title": "Raspadinha",
+  "won": "Você ganhou $%s",
+  "pending_paid": "$%s pagos de raspadinhas não resgatadas",
+  "ui_title": "Fortuna do Oeste",
+  "ui_subtitle": "Encontre três iguais para ganhar",
+  "ui_hint": "Segure o botão esquerdo e raspe",
+  "ui_reveal": "Revelar tudo",
+  "ui_close": "Fechar",
+  "ui_prizes": "Prêmios",
+  "ui_win": "Você ganhou $%s!",
+  "ui_lose": "Sem sorte, parceiro"
+}

@@ -1,7 +1,8 @@
 # Feather Shops
 
-Current version: **0.6.0**. Pair basket checkout with Inventory **0.20.0** and
-Weapons **0.28.0**; use Menu **2.0.0-alpha.12** for the accepted basket layout.
+Current version **0.6.1** standardizes translation files. Pair basket checkout
+with Inventory **0.21.0** and Weapons **0.28.1**. Use Menu **2.0.0-alpha.12**
+for the accepted basket layout.
 
 ## Basket checkout
 

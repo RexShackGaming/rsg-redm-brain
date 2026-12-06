@@ -1,0 +1,13 @@
+{
+  "title": "Rasca y gana",
+  "won": "Has ganado $%s",
+  "pending_paid": "Se han pagado $%s de boletos sin cobrar",
+  "ui_title": "Fortuna del Oeste",
+  "ui_subtitle": "Consigue tres iguales para ganar",
+  "ui_hint": "Mantén el botón izquierdo y rasca",
+  "ui_reveal": "Revelar todo",
+  "ui_close": "Cerrar",
+  "ui_prizes": "Premios",
+  "ui_win": "¡Ganas $%s!",
+  "ui_lose": "Sin suerte, forastero"
+}

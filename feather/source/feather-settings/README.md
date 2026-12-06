@@ -1,6 +1,6 @@
 # Feather Settings
 
-Version: **0.1.8**.
+Version: **0.1.19**.
 
 Owns the player settings menu and its PGUP input. It consumes the framework-agnostic `feather-menu-v2` Contract 1 API. Locale persistence remains a minimal Core account primitive, while PVP state is provided by `feather-pvp`.
 

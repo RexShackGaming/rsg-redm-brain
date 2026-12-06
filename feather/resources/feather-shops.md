@@ -1,8 +1,8 @@
 # feather-shops
 
-Version 0.6.0. Authoritative commerce workflows for the Feather Framework
+Version 0.6.1. Authoritative commerce workflows for the Feather Framework
 
-Current version: **0.6.0**. Pair basket checkout with Inventory **0.20.0** and Weapons **0.28.0**; use Menu **2.0.0-alpha.12** for the accepted basket layout. Every shop supports Add to basket, editable quantities and per-line Remove.
+Current version **0.6.1** standardizes translation files. Pair basket checkout with Inventory **0.21.0** and Weapons **0.28.1**. Use Menu **2.0.0-alpha.12** for the accepted basket layout.
 
 Source: https://github.com/FeatherFramework/feather-shops
 

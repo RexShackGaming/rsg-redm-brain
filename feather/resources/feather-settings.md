@@ -1,8 +1,8 @@
 # feather-settings
 
-Version 0.1.8. Player settings presentation for Feather Framework
+Version 0.1.9. Player settings presentation for Feather Framework
 
-Version: **0.1.8**. Owns the player settings menu and its PGUP input. It consumes the framework-agnostic `feather-menu-v2` Contract 1 API. Locale persistence remains a minimal Core account primitive, while PVP state is provided by `feather-pvp`. Start Core, Menu v2, PVP, and Character before Settings; these are its declared
+Version: **0.1.19**. Owns the player settings menu and its PGUP input. It consumes the framework-agnostic `feather-menu-v2` Contract 1 API. Locale persistence remains a minimal Core account primitive, while PVP state is provided by `feather-pvp`. Start Core, Menu v2, PVP, and Character before Settings; these are its declared
 
 Source: https://github.com/FeatherFramework/feather-settings
 

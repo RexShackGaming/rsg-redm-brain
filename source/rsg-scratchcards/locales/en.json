@@ -1,0 +1,13 @@
+{
+  "title": "Scratch Card",
+  "won": "You won $%s",
+  "pending_paid": "Paid $%s from unclaimed scratch cards",
+  "ui_title": "Frontier Fortune",
+  "ui_subtitle": "Match three to win",
+  "ui_hint": "Hold the left mouse button and scratch",
+  "ui_reveal": "Reveal all",
+  "ui_close": "Close",
+  "ui_prizes": "Prizes",
+  "ui_win": "You win $%s!",
+  "ui_lose": "No luck, partner"
+}

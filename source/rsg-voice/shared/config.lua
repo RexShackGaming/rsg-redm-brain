@@ -1,3 +1,7 @@
+-- Copyright (C) 2026 RexShackGaming
+-- SPDX-License-Identifier: GPL-3.0-or-later
+-- Free software under the GNU GPL v3 or later, WITHOUT ANY WARRANTY. See LICENSE.
+
 Config = {}
 -- build the database tables automatically on start (set false and import the SQL file for a manual install)
 Config.AutoDatabase = true

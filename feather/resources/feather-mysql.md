@@ -1,6 +1,6 @@
 # feather-mysql
 
-Version 0.3.1. Standalone Lua database API with a minimal mysql2 transport
+Version 0.3.2. Standalone Lua database API with a minimal mysql2 transport
 
 A standalone MySQL/MariaDB resource for FiveM and RedM. Use plain Lua `DB.*` calls backed by a pooled mysql2 transport. local user = DB.one('SELECT * FROM users WHERE identifier = ?', identifier) - **Five small functions** (`query`, `one`, `value`, `insert`, `exec`) and real **transactions**.
 

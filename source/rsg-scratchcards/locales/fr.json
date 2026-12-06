@@ -1,0 +1,13 @@
+{
+  "title": "Carte à gratter",
+  "won": "Vous avez gagné %s $",
+  "pending_paid": "%s $ versés pour des cartes non encaissées",
+  "ui_title": "Fortune de l’Ouest",
+  "ui_subtitle": "Trois symboles identiques pour gagner",
+  "ui_hint": "Maintenez le clic gauche et grattez",
+  "ui_reveal": "Tout révéler",
+  "ui_close": "Fermer",
+  "ui_prizes": "Gains",
+  "ui_win": "Vous gagnez %s $ !",
+  "ui_lose": "Pas de chance, l’ami"
+}

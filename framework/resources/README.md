@@ -71,7 +71,7 @@ When an export's parameters are not listed, open the source repo and read the fu
 | [rsg-playerinfo](rsg-playerinfo.md) | Full-screen player information dashboard for RedM (RSG Core). > `/info` opens a dashboard that fills 80% o | 19 | 13 |
 | [rsg-playertrade](rsg-playertrade.md) | rsg-playertrade - secure two-way player trading | 1 | 10 |
 | [rsg-poison](rsg-poison.md) | Poison script for RSG Framework | 3 | 4 |
-| [rsg-prison](rsg-prison.md) | Prison system for RedM servers using RSG Core. - [rsg-core](https://github.com/Rexshack-RedM/rsg-core) - [ | 1 | 15 |
+| [rsg-prison](rsg-prison.md) | Prison system for RedM servers using RSG Core. - [rsg-core](https://github.com/Rexshack-RedM/rsg-core) - [ | 1 | 16 |
 | [rsg-queue](rsg-queue.md) | rsg-queue - connect queue with VIP priority, reserved slots and crash grace | 7 | 1 |
 | [rsg-radialmenu](rsg-radialmenu.md) | Radial interaction menu for RedM using RSG Core. A fast, themed radial menu with nested submenus, job-spec | 2 | 9 |
 | [rsg-radio](rsg-radio.md) | rsg-radio - field radio (frequencies, job channels) on top of rsg-voice | 2 | 21 |
@@ -82,6 +82,7 @@ When an export's parameters are not listed, open the source repo and read the fu
 | [rsg-rocks](rsg-rocks.md) | Mining system for RSG Framework | 0 | 17 |
 | [rsg-roulette](rsg-roulette.md) | Multiplayer roulette tables for RSG Framework | 1 | 11 |
 | [rsg-samples](rsg-samples.md) | Animal sample collector for RedM (best version) with leaderboard, certificate, and milestone rewards. - Sedate | 0 | 3 |
+| [rsg-scratchcards](rsg-scratchcards.md) | Old western scratch cards for RSG Framework | 0 | 3 |
 | [rsg-skills](rsg-skills.md) | Framework-wide skills, XP, levels, perks and leaderboards for RSG Framework | 21 | 2 |
 | [rsg-smelting](rsg-smelting.md) | Turn ores into metal bars at smelter NPCs or ore-bucket props. Built for RSG-Core (RedM) with rsg-target a | 1 | 1 |
 | [rsg-smoking](rsg-smoking.md) | Cigarettes, cigars, pipes and chewing tobacco for the RSG Framework (RedM). Version: 3.0.0 / Dependencie | 0 | 2 |
