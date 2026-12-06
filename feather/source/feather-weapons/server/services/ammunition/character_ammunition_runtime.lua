@@ -31,8 +31,8 @@ local function arrows() return WeaponRegularArrowPolicy and WeaponRegularArrowPo
 local function recoveryEnabled() return quantities() or arrows() end
 local function quantityLocation(source,bound)
     if not recoveryEnabled() or not bound or not CoreAdapter.IsSessionCurrent(source,bound.sessionId,bound.characterId) then return nil end
-    local ok,medical=pcall(function() return exports['feather-medical']:ReadNativeWeaponCondition(source,
-        {characterId=bound.characterId,sessionId=bound.sessionId,runtimeEpoch=bound.epoch}) end)
+    local ok,medical=pcall(function() return exports['feather-medical']:GetCharacterLifeState(source,
+        {characterId=bound.characterId,sessionId=bound.sessionId}) end)
     if not ok or not medical or not medical.ok or not medical.value or medical.value.lifeState~='alive' then return nil end
     local ped=GetPlayerPed(source)
     if not ped or ped==0 then return nil end
@@ -506,7 +506,7 @@ function S.Transfer(source,report,id,amount,operationId)
     return commit(request,'MutateCharacterAmmunition')
 end
 local function readMedical(source,context)
-    local called,result=pcall(function() return exports['feather-medical']:ReadNativeWeaponCondition(source,context) end)
+    local called,result=pcall(function() return exports['feather-medical']:GetCharacterLifeState(source,context) end)
     return called and type(result)=='table' and result.ok==true and type(result.value)=='table' and result.value or nil
 end
 local function deathPlan(source,report)

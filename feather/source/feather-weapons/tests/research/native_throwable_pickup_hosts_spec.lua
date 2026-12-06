@@ -55,7 +55,7 @@ WeaponCharacterAmmoDispatcher={Status=function() return {identity={characterId='
 GetPlayerPed=function() return 7 end;DoesEntityExist=function() return true end
 GetEntityCoords=function() return {x=0,y=0,z=0} end;GetPlayerRoutingBucket=function() return 0 end
 local medicalReads=0
-exports['feather-medical']={ReadNativeWeaponCondition=function() medicalReads=medicalReads+1;return {ok=true,value={lifeState='alive'}} end}
+exports['feather-medical']={GetCharacterLifeState=function() medicalReads=medicalReads+1;return {ok=true,value={lifeState='alive'}} end}
 local bound={actorSource=1,characterId='jane',sessionId='session',epoch='epoch'}
 assert(exportFns.ValidateNativeThrowablePickupStorage('native-bind',bound,{token='reserved'}))
 assert(medicalReads==0,'native binding delegates Medical to the exact reserved writer instead of querying it twice')

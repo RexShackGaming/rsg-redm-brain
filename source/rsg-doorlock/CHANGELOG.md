@@ -2,6 +2,16 @@
 
 All notable changes to rsg-doorlock. Newest first.
 
+## 3.4.1
+
+### Fixed
+- **Locked custom (MLO) doors could be pushed open** by players without access and by animals (for example ranch pigs). A custom door is locked by freezing the door object on each player's own game, and that only happened within `Config.SyncDistance` (30 m) and only once. Now:
+  - the freeze is re-applied every half second while the door is locked, so anything that releases it is undone;
+  - custom doors stay frozen for every player within the new `Config.CustomDoorRange` (default `120.0`). An animal is moved by whichever player's game controls it, and that player is often further than 30 m from the pen gate.
+
+### Added
+- `Config.CustomDoorRange` (default `120.0`).
+
 ## 3.4.0
 
 ### Added

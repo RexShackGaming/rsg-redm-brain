@@ -83,6 +83,7 @@ When an export's parameters are not listed, open the source repo and read the fu
 | [rsg-roulette](rsg-roulette.md) | Multiplayer roulette tables for RSG Framework | 1 | 11 |
 | [rsg-samples](rsg-samples.md) | Animal sample collector for RedM (best version) with leaderboard, certificate, and milestone rewards. - Sedate | 0 | 3 |
 | [rsg-scratchcards](rsg-scratchcards.md) | Old western scratch cards for RSG Framework | 0 | 3 |
+| [rsg-searchprops](rsg-searchprops.md) | Search props (crates, barrels, chests...) for money or items | 0 | 4 |
 | [rsg-skills](rsg-skills.md) | Framework-wide skills, XP, levels, perks and leaderboards for RSG Framework | 21 | 2 |
 | [rsg-smelting](rsg-smelting.md) | Turn ores into metal bars at smelter NPCs or ore-bucket props. Built for RSG-Core (RedM) with rsg-target a | 1 | 1 |
 | [rsg-smoking](rsg-smoking.md) | Cigarettes, cigars, pipes and chewing tobacco for the RSG Framework (RedM). Version: 3.0.0 / Dependencie | 0 | 2 |

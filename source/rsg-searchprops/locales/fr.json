@@ -1,0 +1,18 @@
+{
+  "title": "Fouiller",
+  "target_label": "Fouiller",
+  "progress_label": "Fouille en cours...",
+  "found_money": "Vous avez trouvé %s $.",
+  "found_item": "Vous avez trouvé %s x %s.",
+  "found_nothing": "Vous fouillez à fond mais ne trouvez rien.",
+  "inventory_full": "Vous ne pouvez plus rien porter, vous laissez donc %s sur place.",
+  "err_searched": "Cela a déjà été fouillé.",
+  "err_taken": "Quelqu'un d'autre est en train de fouiller.",
+  "err_far": "Vous êtes trop loin.",
+  "err_slow": "Doucement, vous venez tout juste de fouiller.",
+  "err_busy": "Vous êtes déjà en train de fouiller.",
+  "err_invalid": "Vous ne pouvez pas fouiller ceci.",
+  "cancelled": "Vous avez arrêté de fouiller.",
+  "target_searched": "Déjà fouillé",
+  "err_limit": "Tu as assez fouillé pour le moment. Reviens plus tard."
+}

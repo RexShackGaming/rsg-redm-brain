@@ -1,6 +1,7 @@
 # Feather Weapons
 
-Current version: **0.28.0**; pair with Inventory **0.20.0** and Shops **0.6.0**.
+Current version **0.28.1** uses the shared life-state contract in Medical
+**0.2.0**. Pair it with Inventory **0.21.0** and Shops **0.6.1**.
 Accepted utility commerce/defaults and all current throwable quantity types are
 covered by this release. Unverified pickup conversions remain disabled.
 

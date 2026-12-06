@@ -39,7 +39,7 @@ function inventory:ReconcileNativeThrowablePickup(context,spec)
  revision=revision+1; count=1
  return {ok=true,value={characterId='c',revision=revision,pools=copy(spec.pools)}}
 end
-exports=setmetatable({['feather-inventory']=inventory,['feather-medical']={ReadNativeWeaponCondition=function()
+exports=setmetatable({['feather-inventory']=inventory,['feather-medical']={GetCharacterLifeState=function()
  return {ok=true,value={lifeState=dead and 'dead' or 'alive',revision=1}}
 end}},{__call=function(_,name,fn) registered[name]=fn end})
 dofile('server/services/ammunition/character_ammunition_runtime.lua')

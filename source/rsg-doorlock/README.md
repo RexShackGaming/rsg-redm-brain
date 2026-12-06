@@ -241,6 +241,9 @@ exports['rsg-doorlock']:SetGroupLocked('valentine_sheriff', true, true)
 
 ## Changelog
 
+### 3.4.1
+- Fixed locked custom (MLO) doors that players and animals could push open; new `Config.CustomDoorRange`; see CHANGELOG.md
+
 ### 3.4.0
 - Gang and key-item access, lock groups, opening hours, "No key" prompt, server exports, duplicate lock and editor map blips; see CHANGELOG.md
 

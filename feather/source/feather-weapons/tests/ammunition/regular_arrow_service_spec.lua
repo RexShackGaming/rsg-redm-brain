@@ -36,7 +36,7 @@ inventory.ReconcileNativeThrowablePickup=function(_,context,spec)
  assert(not registered.ValidateCharacterAmmoRuntimeOperation(context,'pickup',forged))
  return save(spec.pools)
 end
-exports=setmetatable({['feather-inventory']=inventory,['feather-medical']={ReadNativeWeaponCondition=function()
+exports=setmetatable({['feather-inventory']=inventory,['feather-medical']={GetCharacterLifeState=function()
  return {ok=true,value={lifeState='alive',revision=0}} end}}, {__call=function(_,n,fn) registered[n]=fn end})
 dofile('server/services/ammunition/character_ammunition_runtime.lua')
 local S=WeaponCharacterAmmoService

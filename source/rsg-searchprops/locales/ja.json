@@ -1,0 +1,18 @@
+{
+  "title": "調べる",
+  "target_label": "調べる",
+  "progress_label": "調べています...",
+  "found_money": "$%s を見つけた。",
+  "found_item": "%s x %s を見つけた。",
+  "found_nothing": "隅々まで調べたが、何も見つからなかった。",
+  "inventory_full": "これ以上持てないため、%s は置いていった。",
+  "err_searched": "ここはすでに調べられている。",
+  "err_taken": "他の誰かが調べている。",
+  "err_far": "離れすぎている。",
+  "err_slow": "少し待て、調べたばかりだ。",
+  "err_busy": "すでに調べている最中だ。",
+  "err_invalid": "これは調べられない。",
+  "cancelled": "調べるのをやめた。",
+  "target_searched": "捜索済み",
+  "err_limit": "今はもう十分探しました。後でまた来てください。"
+}

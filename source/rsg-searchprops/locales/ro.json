@@ -1,0 +1,18 @@
+{
+  "title": "Caută",
+  "target_label": "Caută",
+  "progress_label": "Se caută...",
+  "found_money": "Ai găsit $%s.",
+  "found_item": "Ai găsit %s x %s.",
+  "found_nothing": "Cauți temeinic, dar nu găsești nimic.",
+  "inventory_full": "Nu mai poți căra nimic, așa că lași în urmă: %s.",
+  "err_searched": "Aici s-a căutat deja.",
+  "err_taken": "Altcineva caută aici chiar acum.",
+  "err_far": "Ești prea departe.",
+  "err_slow": "Încet, tocmai ai terminat o căutare.",
+  "err_busy": "Cauți deja ceva.",
+  "err_invalid": "Nu poți căuta aici.",
+  "cancelled": "Ai oprit căutarea.",
+  "target_searched": "Deja cercetat",
+  "err_limit": "Ai căutat destul pentru moment. Revino mai târziu."
+}

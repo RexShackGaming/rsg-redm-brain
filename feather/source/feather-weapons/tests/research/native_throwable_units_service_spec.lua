@@ -45,7 +45,7 @@ inventory.ObserveCharacterAmmunition=function(_,context,spec)
  db.revision=db.revision+1;db.pools=copy(spec.pools)
  return {ok=true,value={characterId='john',revision=db.revision,pools=copy(db.pools),throwableUnitsSnapshot=custody(context)}}
 end
-exports=setmetatable({['feather-inventory']=inventory,['feather-medical']={ReadNativeWeaponCondition=function()
+exports=setmetatable({['feather-inventory']=inventory,['feather-medical']={GetCharacterLifeState=function()
  return {ok=true,value={lifeState='alive',revision=0}} end}},
  {__call=function(_,name,fn) registered[name]=fn end})
 dofile('server/services/ammunition/character_ammunition_runtime.lua')

@@ -82,8 +82,10 @@ local function setCustomDoor(d, locked)
             SetEntityHeading(ent, d.heading)
             customState[ent] = nil
         end
+        -- re-assert the freeze every pass: something else (physics, another script, a re-stream)
+        -- can release it, and a released MLO door can be pushed open by any player or animal
+        FreezeEntityPosition(ent, true)
         if not customState[ent] then
-            FreezeEntityPosition(ent, true)
             customState[ent] = true
             dbg('locked MLO door %s (entity %s)', d.hash, ent)
         end
@@ -95,12 +97,20 @@ local function setCustomDoor(d, locked)
     end
 end
 
-local function applyDoor(door, forceUnlock)
+-- customOnly = only the MLO / custom parts (used between SyncDistance and CustomDoorRange)
+local function applyDoor(door, forceUnlock, customOnly)
     for i = 1, #door.doors do
         local d = door.doors[i]
         local locked = not forceUnlock and door.locked
-        if d.object then setCustomDoor(d, locked) else setDoorHash(d.hash, locked) end
+        if d.object then setCustomDoor(d, locked) elseif not customOnly then setDoorHash(d.hash, locked) end
     end
+end
+
+local function hasCustomPart(door)
+    for i = 1, #door.doors do
+        if door.doors[i].object then return true end
+    end
+    return false
 end
 
 ---------------------------------------------
@@ -201,6 +211,11 @@ CreateThread(function()
                 if dist < door.distance and (not closestDist or dist < closestDist) then
                     closest, closestDist = id, dist
                 end
+            elseif dist < (Config.CustomDoorRange or 0.0) and hasCustomPart(door) then
+                -- custom doors are only frozen on each player's own game, so keep them frozen
+                -- for anyone who can see them: an animal is moved by whichever player's game
+                -- controls it, and that player may be further away than SyncDistance
+                applyDoor(door, false, true)
             end
         end
         if closest ~= nearestDoor then nearestCanUse, checkedDoor = nil, nil end

@@ -1,0 +1,18 @@
+{
+  "title": "Search",
+  "target_label": "Search",
+  "progress_label": "Searching...",
+  "found_money": "You found $%s.",
+  "found_item": "You found %s x %s.",
+  "found_nothing": "You search it thoroughly but find nothing.",
+  "inventory_full": "You can't carry any more, so you leave the %s behind.",
+  "err_searched": "This has already been searched.",
+  "err_taken": "Someone else is searching this.",
+  "err_far": "You are too far away.",
+  "err_slow": "Slow down, you only just finished searching.",
+  "err_busy": "You are already searching.",
+  "err_invalid": "You can't search this.",
+  "cancelled": "You stopped searching.",
+  "target_searched": "Already searched",
+  "err_limit": "You have searched enough for now. Come back later."
+}

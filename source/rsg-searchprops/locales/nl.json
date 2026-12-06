@@ -1,0 +1,18 @@
+{
+  "title": "Doorzoeken",
+  "target_label": "Doorzoeken",
+  "progress_label": "Aan het zoeken...",
+  "found_money": "Je hebt $%s gevonden.",
+  "found_item": "Je hebt %s x %s gevonden.",
+  "found_nothing": "Je zoekt grondig maar vindt niets.",
+  "inventory_full": "Je kunt niets meer dragen, dus je laat %s achter.",
+  "err_searched": "Dit is al doorzocht.",
+  "err_taken": "Iemand anders is dit aan het doorzoeken.",
+  "err_far": "Je staat te ver weg.",
+  "err_slow": "Rustig aan, je bent net klaar met zoeken.",
+  "err_busy": "Je bent al aan het zoeken.",
+  "err_invalid": "Je kunt dit niet doorzoeken.",
+  "cancelled": "Je bent gestopt met zoeken.",
+  "target_searched": "Al doorzocht",
+  "err_limit": "Je hebt voorlopig genoeg gezocht. Kom later terug."
+}

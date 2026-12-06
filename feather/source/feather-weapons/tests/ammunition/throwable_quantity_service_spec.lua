@@ -76,7 +76,7 @@ inventory.ReconcileNativeThrowablePickup=function(_,context,spec)
  local recovered=accepted.ammo_tomahawk_regular-db.pools.ammo_tomahawk_regular
  local result=save(accepted);result.value.quantityDeclined=not allow;result.value.recovered=recovered;return result
 end
-exports=setmetatable({['feather-inventory']=inventory,['feather-medical']={ReadNativeWeaponCondition=function()
+exports=setmetatable({['feather-inventory']=inventory,['feather-medical']={GetCharacterLifeState=function()
  return {ok=true,value={lifeState=alive and 'alive' or 'dead',revision=0}} end}},
  {__call=function(_,name,fn) registered[name]=fn end})
 WeaponNativeThrowablePickupServer={Ready=function() error('quantity mode cannot publish a physical recovery challenge') end}

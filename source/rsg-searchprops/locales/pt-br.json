@@ -1,0 +1,18 @@
+{
+  "title": "Revistar",
+  "target_label": "Revistar",
+  "progress_label": "Revistando...",
+  "found_money": "Você encontrou $%s.",
+  "found_item": "Você encontrou %s x %s.",
+  "found_nothing": "Você revista tudo com cuidado, mas não encontra nada.",
+  "inventory_full": "Você não aguenta carregar mais, então deixa %s para trás.",
+  "err_searched": "Isto já foi revistado.",
+  "err_taken": "Outra pessoa está revistando isto.",
+  "err_far": "Você está longe demais.",
+  "err_slow": "Calma, você acabou de revistar algo.",
+  "err_busy": "Você já está revistando.",
+  "err_invalid": "Você não pode revistar isto.",
+  "cancelled": "Você parou de revistar.",
+  "target_searched": "Já vasculhado",
+  "err_limit": "Você já vasculhou o bastante por agora. Volte mais tarde."
+}

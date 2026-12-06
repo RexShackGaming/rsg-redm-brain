@@ -1,0 +1,18 @@
+{
+  "title": "Durchsuchen",
+  "target_label": "Durchsuchen",
+  "progress_label": "Durchsuche...",
+  "found_money": "Du hast $%s gefunden.",
+  "found_item": "Du hast %s x %s gefunden.",
+  "found_nothing": "Du durchsuchst alles gründlich, findest aber nichts.",
+  "inventory_full": "Du kannst nicht mehr tragen und lässt %s zurück.",
+  "err_searched": "Das wurde bereits durchsucht.",
+  "err_taken": "Jemand anderes durchsucht das gerade.",
+  "err_far": "Du bist zu weit entfernt.",
+  "err_slow": "Langsam, du hast gerade erst gesucht.",
+  "err_busy": "Du durchsuchst bereits etwas.",
+  "err_invalid": "Das kannst du nicht durchsuchen.",
+  "cancelled": "Du hast die Suche abgebrochen.",
+  "target_searched": "Bereits durchsucht",
+  "err_limit": "Du hast fürs Erste genug gesucht. Komm später wieder."
+}

@@ -32,7 +32,7 @@ inventory.ObserveCharacterAmmunition=function(_,context,spec)
  assert(spec.finalWear.action=='death' and #spec.finalWear.lifecycleWear==0)
  return {ok=true,value={characterId='c',revision=spec.expectedRevision,pools=spec.pools}}
 end
-exports=setmetatable({['feather-inventory']=inventory,['feather-medical']={ReadNativeWeaponCondition=function()
+exports=setmetatable({['feather-inventory']=inventory,['feather-medical']={GetCharacterLifeState=function()
  return {ok=true,value={lifeState=dead and 'dead' or 'alive',revision=1}}
 end}},{__call=function(_,name,fn) registered[name]=fn end})
 dofile('server/services/ammunition/character_ammunition_runtime.lua')

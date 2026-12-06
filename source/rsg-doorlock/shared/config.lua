@@ -5,6 +5,7 @@ Config.AutoDatabase = true
 Config.DefaultDistance   = 1.25  -- interaction range when a door has no 'distance' set
 Config.DistanceTolerance = 2.0   -- extra server-side leeway for the proximity check (latency)
 Config.SyncDistance      = 30.0  -- doors within this range are kept in their synced state
+Config.CustomDoorRange   = 120.0 -- custom (MLO) doors are kept frozen within this range, so animals and players moved by a player further away can't push them open
 Config.Cooldown          = 1500  -- ms between door uses per player (server enforced)
 Config.HoldDuration      = 750   -- ms the player must hold ENTER to use a door
 Config.RequireOnDuty     = false -- true = player must be on duty to use job doors

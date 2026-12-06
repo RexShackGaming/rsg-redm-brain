@@ -27,7 +27,7 @@ local medical={characterId='Jane',sessionId='s',lifeState='dead',revision=7,epis
 local item,ledger,writes,mode,pair,expectedEpoch
 local inventory={}
 exports['feather-inventory']=inventory
-exports['feather-medical']={ReadNativeWeaponCondition=function() return {ok=true,value=copy(medical)} end}
+exports['feather-medical']={GetCharacterLifeState=function() return {ok=true,value=copy(medical)} end}
 local function equipment()
  local rows={primary=copy(item)}
  if pair then rows.offhand=copy(item); rows.offhand.id=129 end

@@ -1,108 +1,160 @@
-# rsg-doorlock – Docs (v3.4.0)
+# rsg-doorlock 3.4.1 - Technical Documentation
+
+## Summary
+rsg-doorlock locks doors on an RSG RedM server. Admins create and edit locks in game with `/doorlock`. Players open them by job, gang, key item or lockpick. The server owns every lock state and checks each request. Clients only show prompts and apply the state they are sent.
+
+| | |
+|---|---|
+| Version | 3.4.1 |
+| Dependencies | `rsg-core`, `oxmysql` |
+| Optional | `rsg-lockpick` (lockpicking), `rsg-reputation` (theft region), `rsg-society` (gangs), `rsg-weather` (opening hours in game time), `rsg-inventory` (key items) |
+| Database tables | `rsg_doorlocks` |
+| Exports | Server: `GetDoors`, `GetDoor`, `GetDoorIdByName`, `IsLocked`, `SetLocked`, `LockDoor`, `UnlockDoor`, `SetGroupLocked`, `HasAccess` |
+| Commands | `/doorlock` (`Config.AdminCommand`, needs `Config.AdminPermission`) |
+| Interface | NUI admin editor (`html/`) and native prompts |
 
 ## Contents
-1. Files
-2. How it works
-3. Configuration
-4. Admin editor
-5. Events and callbacks
-6. Commands
-7. Database
-8. Discord webhooks
-9. Security
-10. Server owner how-tos
-11. Troubleshooting
+1. [Installation](#1-installation)
+2. [Architecture](#2-architecture)
+3. [How it works](#3-how-it-works)
+4. [Configuration](#4-configuration)
+5. [Items and commands](#5-items-and-commands)
+6. [Exports](#6-exports)
+7. [Events and callbacks](#7-events-and-callbacks)
+8. [Data and database](#8-data-and-database)
+9. [Security](#9-security)
+10. [Integration examples](#10-integration-examples)
+11. [Localisation](#11-localisation)
+12. [Server owner how-tos](#12-server-owner-how-tos)
+13. [Troubleshooting](#13-troubleshooting)
+14. [Known limitations](#14-known-limitations)
 
-## 1. Files
-| File | Purpose |
-|---|---|
-| `fxmanifest.lua` | Manifest; locales via `@rsg-core/shared/locale.lua`; depends on `rsg-core`, `oxmysql` |
-| `shared/config.lua` | Distances, cooldown, admin settings, `Config.JailDoors` |
-| `shared/doorhashes.lua` | Built-in list of ~1,750 RedM door hashes (editor picker) |
-| `shared/doorhashes_custom.lua` | Your own MLO / custom door hashes |
-| `client/main.lua` | Door state, hold prompt, key animation, sync |
-| `client/editor.lua` | Admin editor: aim-and-pick doors, NUI bridge |
-| `server/main.lua` | Auto database, lock state, toggle validation, admin callbacks |
-| `server/seed_doors.lua` | Doors imported once into an empty table |
-| `server/sv_config.lua` | Webhook URLs (server only) |
-| `server/webhooks.lua` | Discord logging |
-| `server/versionchecker.lua` | GitHub version check |
-| `html/` | NUI editor (`index.html`, `style.css`, `app.js`) |
-| `installation/rsg_doorlocks.sql` | Manual database install |
-| `locales/*.json` | en, cs, de, el, es, fr, it, ja, nl, pl, pt-br, ro, ru |
+## 1. Installation
+1. Start it after `rsg-core` and `oxmysql`. The optional resources above should start before it if you use them.
+2. **Database, automatic (default):** with `Config.AutoDatabase = true` the table is created on start, and columns added in later versions are added to older tables. Nothing is ever dropped.
+3. **Database, manual:** set `Config.AutoDatabase = false` and import `installation/rsg_doorlocks.sql` once. When upgrading, run the `ALTER TABLE` lines at the top of that file.
+4. On first start with an empty table, the locks in `server/seed_doors.lua` are imported once (`Config.ImportConfigDoors`).
+5. Set Discord webhook URLs in `server/sv_config.lua` if you want logs.
 
-## 2. How it works
-- Every lock is a row in `rsg_doorlocks` with one or more door hashes, text coordinates, allowed jobs, interaction distance and locked state.
-- The server owns the lock state. Clients only send a request (`rsg-doorlock:server:requestToggle`) and the server checks the player, the door, distance, job (and duty), cooldown and admin bypass before changing anything.
-- The door list goes to each client once. Lock state changes are broadcast to everyone, and players who join late receive the full state.
-- A light 500 ms loop looks for nearby doors. A per-frame loop only runs while the player stands at a door, to show the hold prompt.
-- Locked doors are frozen shut; the player holds ENTER for `Config.HoldDuration` ms and a key animation plays.
-- On first start with an empty table, `server/seed_doors.lua` is imported once (`Config.ImportConfigDoors`).
-- `Config.JailDoors` lists the Sisika prison front gate hashes, which are locked by default.
+No items or images are required. A key item is any item name you enter in the editor.
 
-## 3. Configuration
-`shared/config.lua`:
-| Option | Default | Meaning |
+## 2. Architecture
+| File | Side | Purpose |
 |---|---|---|
-| `DefaultDistance` | `1.25` | Interaction range when a lock has no distance |
+| `fxmanifest.lua` | both | Manifest; locales via `@rsg-core/shared/locale.lua` |
+| `shared/config.lua` | both | All gameplay and editor settings, `Config.JailDoors` |
+| `shared/doorhashes.lua` | client | Built-in list of RedM door-system hashes for the editor picker |
+| `shared/doorhashes_custom.lua` | client | Your own door hashes (`CustomDoorHashes`), merged into the picker and locked with the game's door system |
+| `client/main.lua` | client | Applies lock states, hold and lockpick prompts, key animation, sync events |
+| `client/editor.lua` | client | Admin editor: aim-and-pick doors, NUI callbacks, editor blips |
+| `server/main.lua` | server | Database, lock state, access checks, toggles, lockpicking, opening hours, exports, admin callbacks |
+| `server/seed_doors.lua` | server | `SeedDoors`, imported once into an empty table |
+| `server/sv_config.lua` | server | `SvConfig.Webhooks` (URLs, log types, identifiers). Never add it to `shared_scripts` |
+| `server/webhooks.lua` | server | Batched Discord logging |
+| `server/versionchecker.lua` | server | GitHub version check |
+| `html/` | NUI | Editor (`index.html`, `style.css`, `app.js`) |
+| `installation/rsg_doorlocks.sql` | - | Manual database install and upgrade lines |
+| `locales/*.json` | both | 13 languages |
+
+## 3. How it works
+- **Locks:** each row in `rsg_doorlocks` is one lock with one or more doors (up to `Config.MaxDoorsPerLock`), a text position, access lists, a distance and a locked state.
+- **Loading:** each client asks `rsg-doorlock:server:getDoors` on start and retries every 2 seconds until the server has loaded the database. State changes are broadcast to everyone with `rsg-doorlock:client:setState`.
+- **Applying a state:** every 500 ms the client applies the lock state to doors within `Config.SyncDistance` and finds the nearest lock within its `distance`.
+  - **Door-system doors** (from `doorhashes.lua` or `doorhashes_custom.lua`) are registered with the game's door system and set to state 1 (locked) or 0 (unlocked). These are true locks.
+  - **Custom (MLO) doors** picked as objects are not in the door system. They are found by model near their saved position and locked by turning them to their saved heading and freezing them in place. The freeze is local to each player's game, so it is re-applied every pass while locked, and custom doors are also kept frozen out to `Config.CustomDoorRange`. This matters for animals and NPCs, which are moved by whichever player's game controls them.
+- **Using a door:** standing at a lock shows a hold prompt (`Config.HoldDuration`). The client asks `rsg-doorlock:server:canUse` every 3 seconds; when the answer is no, the prompt is disabled and the title says **No key**. Completing the hold sends `rsg-doorlock:server:requestToggle`. The server checks it (section 9), flips the state of the lock and every lock in its group, saves it, and plays the key animation for the player. Clients see the new state 1 second later.
+- **Access:** admin bypass (`Config.AdminBypass`), a listed job (on duty when `Config.RequireOnDuty`), a listed gang (`PlayerData.gang`, then `rsg-society:GetPlayerGang`), or carrying the key item (`rsg-inventory:HasItem`). Any one is enough.
+- **Groups:** locks with the same group name lock and unlock together. Only the lock being used needs access.
+- **Opening hours:** a lock with `open_from` and `open_to` (hours 0-23, may wrap past midnight) is checked every `Config.Schedule.CheckInterval` seconds. The server only acts when the open/closed state changes, so a manual toggle holds until the next opening or closing. Scheduled states are not saved.
+- **Lockpicking:** a locked lock with a difficulty shows **Pick lock** to players without access. The server starts an `rsg-lockpick` attempt; on success the lock is unlocked in memory only and locks again after `Config.Lockpick.RelockAfter` seconds. A manual toggle, edit or delete cancels the relock. rsg-lockpick reports the `theft` action to rsg-reputation in the lock's region.
+- **Jail doors:** the hashes in `Config.JailDoors` (Sisika front gates) are locked by every client on start.
+
+## 4. Configuration
+`shared/config.lua`:
+
+| Option | Default | Description |
+|---|---|---|
+| `AutoDatabase` | `true` | Create and upgrade the table on start |
+| `DefaultDistance` | `1.25` | Interaction range when a lock has none |
 | `DistanceTolerance` | `2.0` | Extra server-side leeway for the distance check |
-| `SyncDistance` | `30.0` | Doors within this range are kept in their synced state |
-| `Cooldown` | `1500` | ms between door uses per player (server enforced) |
-| `HoldDuration` | `750` | ms the player holds ENTER |
-| `RequireOnDuty` | `false` | Job doors need the player on duty |
-| `AdminPermission` | `'admin'` | RSG permission needed for the editor |
+| `SyncDistance` | `30.0` | Locks within this range are kept in their synced state |
+| `CustomDoorRange` | `120.0` | Custom (MLO) doors stay frozen within this range so animals and players controlled from further away can't push them open |
+| `Cooldown` | `1500` | ms between door uses per player (server) |
+| `HoldDuration` | `750` | ms to hold ENTER |
+| `RequireOnDuty` | `false` | Job access needs the player on duty |
+| `AdminPermission` | `'admin'` | RSG permission for the editor |
 | `AdminCommand` | `'doorlock'` | Editor command name |
 | `AdminBypass` | `true` | Admins can open every lock |
-| `MaxDoorsPerLock` | `8` | Doors per lock (2 for double doors) |
-| `PickRange` | `2.0` | Aim tolerance when selecting a door in the editor |
-| `AllowCustomDoors` | `true` | Allow MLO / custom doors not in the built-in list |
-| `ImportConfigDoors` | `true` | Import `seed_doors.lua` once into an empty table |
-| `Debug` | `false` | Print MLO door lookups to F8 |
-| `Lockpick.Enabled` | `true` | Lockpickable doors (needs `rsg-lockpick`) |
-| `Lockpick.Key` | `'G'` | Key name from `RSGCore.Shared.Keybinds` for the "Pick lock" prompt |
-| `Lockpick.HoldDuration` | `750` | ms the player holds the key |
-| `Lockpick.Presets` | `{ 'easy', 'medium', 'hard' }` | Difficulties offered in the editor; names must exist in rsg-lockpick's `Config.Presets` |
+| `MaxDoorsPerLock` | `8` | Doors per lock |
+| `PickRange` | `2.0` | Aim tolerance when picking a door in the editor |
+| `Debug` | `false` | Print custom door lookups to F8 |
+| `AllowPushToTalkWhileOpen` | `true` | Keep push-to-talk working while the editor has focus |
+| `PushToTalkControls` | `{ 0x4BC9DABB }` | Controls left enabled while the editor has focus |
+| `AllowCustomDoors` | `true` | Allow picking door objects that are not in the hash lists |
+| `Lockpick.Enabled` | `true` | Lockpickable locks (needs `rsg-lockpick`) |
+| `Lockpick.Key` | `'G'` | Key from `RSGCore.Shared.Keybinds` for **Pick lock** |
+| `Lockpick.HoldDuration` | `750` | ms to hold the key |
+| `Lockpick.Presets` | `{ 'easy', 'medium', 'hard' }` | Difficulties offered in the editor; must exist in rsg-lockpick's `Config.Presets` |
 | `Lockpick.Cooldown` | `5000` | ms between lockpick requests per player |
-| `Lockpick.Alert` | `nil` | lawman alert chance on a pick (0.0-1.0); `nil` = rsg-lockpick's own `Config.Alert`, `false` = never (passed as `data.alert` to `StartAttempt`) |
-| `Schedule.Enabled` / `UseGameTime` / `CheckInterval` | `true` / `true` / `20` | opening hours: on/off, in-game time from `rsg-weather:getTime()` (false = server clock), seconds between checks |
-| `EditorBlips.Enabled` / `Sprite` / `Scale` | `true` / `'blip_proc_home_locked'` / `0.6` | map blip per lock for the admin while the editor is open |
-| `Lockpick.RelockAfter` | `300` | Seconds before a picked door locks again (0 = never automatically) |
-| `Lockpick.Reputation` | `'theft'` | rsg-reputation action reported on success; must be listed in rsg-lockpick's `Config.Reputation.Actions` (`nil` = none) |
+| `Lockpick.RelockAfter` | `300` | Seconds before a picked lock locks again (0 = never) |
+| `Lockpick.Alert` | `nil` | Lawman alert chance 0.0-1.0; `nil` = rsg-lockpick's own, `false` = never |
+| `Lockpick.Reputation` | `'theft'` | rsg-reputation action on a successful pick (`nil` = none) |
+| `Schedule.Enabled` | `true` | Opening hours on/off |
+| `Schedule.UseGameTime` | `true` | Use `rsg-weather:getTime()`; `false` = server clock |
+| `Schedule.CheckInterval` | `20` | Seconds between schedule checks |
+| `EditorBlips.Enabled` / `Sprite` / `Scale` | `true` / `'blip_proc_home_locked'` / `0.6` | Map blip per lock while the editor is open |
+| `ImportConfigDoors` | `true` | Import `server/seed_doors.lua` once into an empty table |
+| `JailDoors` | 4 Sisika gate hashes | Door-system hashes locked on every client at start |
 
-`server/sv_config.lua` holds the webhook URLs. Never add it to `shared_scripts`.
+`server/sv_config.lua` (`SvConfig.Webhooks`): `Enabled`, `BotName`, `AvatarUrl`, `ServerName`, `Urls` (`Default`, `DoorUse`, `Denied`, `Lockpick`, `Admin`, `Security`, `System`; empty falls back to `Default`), `Log` (same types, on/off), `SecurityMention`, `DeniedThrottle` (60 s), `ShowLicense`, `ShowDiscord`, `ShowSteam`, `ShowIp`, `Colors`.
 
-## 4. Admin editor
-Open it with `/doorlock` (needs `Config.AdminPermission`).
-- Search the lock list by name, job or hash, sorted by nearest.
-- Create, edit and delete locks without restarting the resource.
-- **Door picking:** aim at a door and press ENTER. The HUD shows the model, hash, selection count and keys, and warns if the door already belongs to another lock. A door can belong to only one lock.
-- Set job tags, interaction range and the default locked/unlocked state.
-- **Lockpicking:** Off / Easy / Medium / Hard buttons (`Config.Lockpick.Presets`). **Reputation Region:** optional rsg-reputation region id (checked against `rsg-reputation:GetRegions()` when it is running). Both fields are hidden when `Config.Lockpick.Enabled = false`.
-- Teleport to any lock.
-- MLO doors: add the hashes to `shared/doorhashes_custom.lua`, or pick the door prop directly (`Config.AllowCustomDoors`).
+## 5. Items and commands
+- **Items:** none required. A lock's key item is any item name; carrying one grants access.
+- **Command:** `/doorlock` (name from `Config.AdminCommand`, permission `Config.AdminPermission`) opens the editor.
+- **Keys:** hold ENTER to use a door; hold `Config.Lockpick.Key` (G) to pick a lock.
+- **Editor:** search locks, create, edit, duplicate, delete, teleport. Aim at a door and press ENTER to add it; a door can belong to only one lock. Fields: name, doors, jobs, gangs, key item, group, opening hours, distance, default state, lockpick difficulty and reputation region.
 
-## 5. Events and callbacks
-| Name | Side | Notes |
+## 6. Exports
+All exports are server side.
+
+| Export | Returns | Description |
 |---|---|---|
-| `rsg-doorlock:server:getDoors` | callback | Returns the door list |
-| `rsg-doorlock:server:requestToggle` | server net event | `(doorID)`; validated and rate-limited |
-| `rsg-doorlock:server:admin:check` | callback | Editor permission check |
-| `rsg-doorlock:server:admin:save` | callback | Create/update a lock (validated) |
-| `rsg-doorlock:server:admin:delete` | callback | Delete a lock |
-| `rsg-doorlock:server:admin:teleported` | server net event | Logs an admin teleport |
-| `rsg-doorlock:client:setState` | client net event | `(doorID, locked)` |
-| `rsg-doorlock:client:syncAll` | client net event | Full state on join |
-| `rsg-doorlock:client:syncDoor` | client net event | One door changed |
-| `rsg-doorlock:client:playKeyAnim` | client net event | Key animation |
-| `rsg-doorlock:client:openEditor` | client net event | Open the editor |
-| `rsg-doorlock:client:editorRefresh` | client net event | Refresh the list |
+| `GetDoors()` | `table[]` | Every lock: `{ id, name, locked, group, jobs, gangs, keyItem, openFrom, openTo }` |
+| `GetDoor(id)` | `table?` | One lock, same fields |
+| `GetDoorIdByName(name)` | `number?` | Lock id by editor name (case-insensitive) |
+| `IsLocked(id)` | `true?` | `true` when locked; `nil` when unlocked or unknown (see section 14) |
+| `SetLocked(id, locked, persist?)` | `boolean` | Set one lock for everyone; `persist = true` saves it |
+| `LockDoor(id, persist?)` / `UnlockDoor(id, persist?)` | `boolean` | Shortcuts for `SetLocked` |
+| `SetGroupLocked(group, locked, persist?)` | `number` | Set every lock in a group; returns how many changed |
+| `HasAccess(src, id)` | `boolean` | Whether the player would be allowed to use the lock |
 
-## 6. Commands
-| Command | Who | What |
-|---|---|---|
-| `/doorlock` | `Config.AdminPermission` | Open the door editor (name changes with `Config.AdminCommand`) |
+```lua
+local id = exports['rsg-doorlock']:GetDoorIdByName('Valentine Sheriff - Cells') -- your lock's name
+if id then exports['rsg-doorlock']:LockDoor(id, true) end
+```
 
-## 7. Database
+## 7. Events and callbacks
+| Name | Type | Arguments | Notes |
+|---|---|---|---|
+| `rsg-doorlock:server:getDoors` | callback | - | Returns the lock list (nil until the database has loaded) |
+| `rsg-doorlock:server:canUse` | callback | `doorID` | `true` / `false`; `nil` when asked again within 200 ms. Read only |
+| `rsg-doorlock:server:requestToggle` | server net event | `doorID` | Internal. Validated as in section 9 |
+| `rsg-doorlock:server:requestLockpick` | server net event | `doorID` | Internal. Starts an rsg-lockpick attempt after the checks in section 9 |
+| `rsg-doorlock:server:admin:check` | callback | - | Editor permission check |
+| `rsg-doorlock:server:admin:save` | callback | `data` | Create or update a lock (validated) |
+| `rsg-doorlock:server:admin:delete` | callback | `id` | Delete a lock |
+| `rsg-doorlock:server:admin:teleported` | server net event | `id` | Internal. Logs an editor teleport |
+| `rsg-doorlock:server:stateChanged` | server local event | `id, locked` | Fired after any state change. Safe to listen to |
+| `rsg-doorlock:client:setState` | client net event | `doorID, locked` | Internal |
+| `rsg-doorlock:client:syncAll` | client net event | `all` | Internal |
+| `rsg-doorlock:client:syncDoor` | client net event | `id, door, old` | Internal. A lock was created, edited or deleted |
+| `rsg-doorlock:client:playKeyAnim` | client net event | `doorID` | Internal |
+| `rsg-doorlock:client:openEditor` | client net event | - | Internal. Sent by the command |
+| `rsg-doorlock:client:editorRefresh` | client local event | - | Internal |
+
+NUI callbacks (editor): `close`, `pick`, `save`, `delete`, `teleport`.
+
+## 8. Data and database
 ```sql
 CREATE TABLE IF NOT EXISTS `rsg_doorlocks` (
     `id` INT NOT NULL AUTO_INCREMENT,
@@ -122,157 +174,59 @@ CREATE TABLE IF NOT EXISTS `rsg_doorlocks` (
     PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
-`lockpick` is the difficulty (empty = not pickable), `region` the rsg-reputation region, `key_item` an item name that grants access, `gangs` a JSON list of gang names, `group_name` the lock group and `open_from` / `open_to` the opening hours (game hours 0-23). Tables from older versions get the new columns added automatically on start (never destructive). For a manual upgrade run the `ALTER TABLE` lines at the top of `installation/rsg_doorlocks.sql`; without all of the columns lockpicking, key items, gangs, groups and schedules stay off. The table is created on start. If your database user lacks `CREATE` permission, import `installation/rsg_doorlocks.sql` manually. Lock states survive restarts.
-
-## 7b. Access, groups, hours and exports
-- **Access:** a player may use a lock when any of these is true: admin bypass (`Config.AdminBypass`), their job is listed (and on duty when `Config.RequireOnDuty`), their gang is listed (`PlayerData.gang`, then `rsg-society:GetPlayerGang`), or they carry the key item (`rsg-inventory:HasItem`). Everything is decided on the server; the client only asks `canUse` to show **No key**.
-- **Groups:** when a player uses a lock, every lock with the same `group_name` is set to the same new state and saved. Only the lock being used needs the player's access.
-- **Opening hours:** `open_from` / `open_to` (0-23, may wrap past midnight). The server checks every `Config.Schedule.CheckInterval` seconds and only acts when the open/closed state changes, so a manual toggle holds until the next opening or closing. Scheduled states are not saved, so a restart re-applies the schedule. Hours come from `rsg-weather:getTime()` unless `Config.Schedule.UseGameTime = false`.
-- **Exports:**
-
-| Export (server only) | Returns | Description |
-|---|---|---|
-| `GetDoors()` | `table[]` | All locks: `id, name, locked, group, jobs, gangs, keyItem, openFrom, openTo` |
-| `GetDoor(id)` | `table?` | One lock, same fields |
-| `GetDoorIdByName(name)` | `id?` | Look a lock up by its editor name (case-insensitive) |
-| `IsLocked(id)` | `boolean?` | Current state (`nil` = unknown lock) |
-| `SetLocked(id, locked, persist?)` | `boolean` | Lock or unlock one lock for everyone. `persist = true` also saves it to the database |
-| `LockDoor(id, persist?)` / `UnlockDoor(id, persist?)` | `boolean` | Shortcuts for `SetLocked` |
-| `SetGroupLocked(group, locked, persist?)` | `number` | Lock or unlock every lock in a group; returns how many changed |
-| `HasAccess(src, id)` | `boolean` | Would this player be allowed to use the lock (admin bypass, job, gang or key item) |
-
-| Event | Side | Description |
-|---|---|---|
-| `rsg-doorlock:server:stateChanged` (`id`, `locked`) | server (local) | Fired after any lock changes state: player, group, schedule, lockpick, export |
-
-```lua
--- e.g. rsg-prison locks the cell block when a lockdown starts
-local id = exports['rsg-doorlock']:GetDoorIdByName('Valentine Sheriff - Cells')
-if id then exports['rsg-doorlock']:LockDoor(id) end
-exports['rsg-doorlock']:SetGroupLocked('valentine_sheriff', true, true)
-```
-
-## 8. Discord webhooks
-Set URLs in `server/sv_config.lua` (`SvConfig.Webhooks`). Separate channels, or one default channel, for: door use, denied access, admin actions, security and system. Embeds include character name, citizen ID, job and grade, server ID and Discord mention. Edit logs show a before → after list. Messages are batched and Discord 429 replies are handled. Security alerts (non-admin editor requests, fake doors, using doors from far away) can ping a role.
-
-## 8b. Lockpicking
-Optional, needs `rsg-lockpick` (and `rsg-reputation` for the theft part). Flow:
-1. A lock with a `lockpick` difficulty, locked, shows the **Pick lock** prompt to players whose job does not unlock it (the client check is only a convenience).
-2. The client sends `rsg-doorlock:server:requestLockpick(doorID)`. The server checks: ready, door exists, not dead or handcuffed, `Config.Lockpick.Cooldown`, no attempt already running for the player, the door is locked and has a difficulty, rsg-lockpick is started, distance (`distance + DistanceTolerance`), and that the player does not already have a key.
-3. The server calls `exports['rsg-lockpick']:StartAttempt(src, { preset = lock.lockpick, coords = lock.textCoords, radius = distance + DistanceTolerance, reputation = { action = Config.Lockpick.Reputation, region = lock.region } }, cb)`. rsg-lockpick validates the minigame result, wears the pick and sends its own lawman alerts; the callback receives `success, reason`.
-4. On success the door is set unlocked **in memory only** and broadcast with `rsg-doorlock:client:setState`; the database keeps the saved state. A relock timer (`RelockAfter`) locks it again, and a manual toggle, an admin edit or a delete cancels a pending relock. rsg-lockpick reports the `theft` action to rsg-reputation (honor, plus standing in `region` when set).
-5. A failed attempt tells the player and is logged; cancelled or expired attempts change nothing.
-Discord: log type `Lockpick` (`SvConfig.Webhooks.Urls.Lockpick`, `Log.Lockpick`).
+- `doors` is a JSON list of `{ hash, coords, object?, heading? }`. `object` (model hash) and `heading` are only set for custom doors; `heading` is the closed position the door is turned to when locked.
+- `jobs` and `gangs` are JSON lists of names.
+- **Persisted:** player toggles, `persist = true` exports and editor saves. **Not persisted:** lockpicked, scheduled and non-persist export states.
 
 ## 9. Security
-- Server checks player, door, distance, job, duty, permission and all input data.
-- Per-player server cooldown. Clients never decide lock state.
-- Door hashes and coordinates are validated (integers, finite values, map bounds).
-- Admin callbacks are permission-checked and logged.
-- A duplicate door is rejected with the name of the lock that owns it.
-- Lockpicking is decided on the server: the difficulty comes from the saved lock, never from the client, and the result comes from rsg-lockpick's ticket system. The editor only accepts difficulties listed in `Config.Lockpick.Presets` and region ids that exist in rsg-reputation.
+- `requestToggle`: server ready, lock exists (otherwise a Security log), player loaded, `Config.Cooldown`, not dead or handcuffed, within `distance + DistanceTolerance`, and access. Denials are logged and throttled.
+- `requestLockpick`: lock exists, not dead or handcuffed, `Lockpick.Cooldown`, one attempt per player, lock is locked and has a difficulty, rsg-lockpick started, distance, and the player has no access already. The difficulty comes from the saved lock; the result comes from rsg-lockpick's ticket system.
+- Admin callbacks check `Config.AdminPermission` and are logged. Door hashes, coordinates and headings are validated, a door already used by another lock is rejected, difficulties must be in `Config.Lockpick.Presets`, and regions must exist in rsg-reputation.
+- Clients never decide a lock's state. **Note:** the server can only decide the state. Custom doors are physically held shut by each player's game, so a modified client can still walk through them on its own screen.
+- Other scripts calling `SetLocked` / `LockDoor` / `UnlockDoor` must do their own permission checks.
 
-## 10. How-tos
-- **Add a lock to an MLO house:** `/doorlock` → create → aim at the door → ENTER → set jobs/distance → save. If the door isn't in the hash list, add it to `shared/doorhashes_custom.lua`.
-- **Double door:** select both doors in one lock (up to `MaxDoorsPerLock`).
-- **Change the language:** `setr rsg:locale "de"` in server.cfg.
-
-## 11. Troubleshooting
-| Problem | Fix |
-|---|---|
-| Can't pick a door | Check `AllowCustomDoors`; add the hash to `doorhashes_custom.lua`; turn on `Debug` |
-| "Door already belongs to another lock" | Remove it from the other lock first |
-| No Discord logs | Check URLs in `server/sv_config.lua` |
-| Table not created | Import `installation/rsg_doorlocks.sql` |
-| Editor won't open | You need `Config.AdminPermission` |
-
-Support the Project : https://rexshack.tebex.store/
-
-<!-- BEGIN AUTO-REFERENCE (generated from the code; re-run the generator instead of editing by hand) -->
-
-## Technical reference
-
-Generated from the source of **rsg-doorlock 3.3.0**. Names, arguments and defaults below are read straight from the code.
-
-### Dependencies
-
-`rsg-core`, `oxmysql`
-
-### Database
-
-Tables: `rsg_doorlocks`.
-
-Tables are created automatically on start while `Config.AutoDatabase = true` (default). Nothing is ever dropped or overwritten.
-For a manual install set `Config.AutoDatabase = false` and import `installation/rsg_doorlocks.sql` once.
-
+## 10. Integration examples
 ```lua
--- shared/config.lua
-Config.AutoDatabase = true -- false = import the SQL file yourself
-```
+-- server: lock a sheriff's office group when a lockdown starts (group name is your own)
+local changed = exports['rsg-doorlock']:SetGroupLocked('valentine_sheriff', true, true)
 
-### Configuration
+-- server: only let a player use your own feature if they could open the lock
+local id = exports['rsg-doorlock']:GetDoorIdByName('Ranch Barn') -- your lock's name
+if id and exports['rsg-doorlock']:HasAccess(source, id) then
+    -- your code
+end
 
-| Option | Default | Notes |
-|---|---|---|
-| `Config.AutoDatabase` | `true` | build the database tables automatically on start (set false and import the SQL file for a manual install) |
-| `Config.DefaultDistance` | `1.25` | interaction range when a door has no 'distance' set |
-| `Config.DistanceTolerance` | `2.0` | extra server-side leeway for the proximity check (latency) |
-| `Config.SyncDistance` | `30.0` | doors within this range are kept in their synced state |
-| `Config.Cooldown` | `1500` | ms between door uses per player (server enforced) |
-| `Config.HoldDuration` | `750` | ms the player must hold ENTER to use a door |
-| `Config.RequireOnDuty` | `false` | true = player must be on duty to use job doors |
-| `Config.AdminPermission` | `'admin'` | RSG permission needed for /doorlock (god, developer, headadmin, admin, mod) |
-| `Config.AdminCommand` | `'doorlock'` |  |
-| `Config.AdminBypass` | `true` | admins can open every lock (incl. ones with no jobs) |
-| `Config.MaxDoorsPerLock` | `8` | e.g. 2 for double doors |
-| `Config.PickRange` | `2.0` | how close your aim must be to a door to select it in the editor |
-| `Config.Debug` | `false` | print MLO door lookups to the F8 console |
-| `Config.AllowPushToTalkWhileOpen` | `true` | keep push-to-talk usable while the editor has NUI focus |
-| `Config.PushToTalkControls` | `{ 0x4BC9DABB }` | controls left enabled while the editor has focus |
-| `Config.AllowCustomDoors` | `true` | allow picking MLO / custom door objects that aren't in shared/doorhashes.lua |
-| `Config.ImportConfigDoors` | `true` | On first start (empty table) the doors in server/seed_doors.lua are imported once. |
-| `Config.JailDoors` | `table` |  |
-
-### Callbacks
-
-| Callback | Side | Arguments | File |
-|---|---|---|---|
-| `rsg-doorlock:server:getDoors` | server | `_, cb` | `server/main.lua` |
-| `rsg-doorlock:server:canUse` | server | `src, cb, doorID` | `server/main.lua` (read-only; drives the "No key" prompt, answers `nil` when asked more than 5 times a second) |
-| `rsg-doorlock:server:admin:check` | server | `src, cb` | `server/main.lua` |
-| `rsg-doorlock:server:admin:save` | server | `src, cb, data` | `server/main.lua` |
-| `rsg-doorlock:server:admin:delete` | server | `src, cb, id` | `server/main.lua` |
-
-```lua
--- client side
-RSGCore.Functions.TriggerCallback('rsg-doorlock:server:getDoors', function(result)
-    -- use result
+-- server: react to any lock changing
+AddEventHandler('rsg-doorlock:server:stateChanged', function(id, locked)
+    print(('lock %s is now %s'):format(id, locked and 'locked' or 'unlocked'))
 end)
 ```
 
-### Events
+## 11. Localisation
+`locales/`: `cs`, `de`, `el`, `en`, `es`, `fr`, `it`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. Set the language with `setr rsg:locale "de"` in server.cfg.
 
-Server events can be fired by any client, so every handler re-validates the player, the arguments and any permission, distance or cooldown on the server. Never add a reward to a handler without those checks.
+## 12. Server owner how-tos
+- **Lock an MLO door:** `/doorlock`, create, aim at the door, ENTER, set access, save. **Close the door before you pick it:** a custom door saves its current heading as the closed position.
+- **Make a custom door a true lock:** if the door has a game door-system hash, add it to `shared/doorhashes_custom.lua` and pick it from the list. Door-system doors are locked by the game itself rather than frozen.
+- **Ranch or pen gates:** use a lock with no jobs (or a key item) and keep `Config.CustomDoorRange` at or above the distance players usually stand from the pen.
+- **Double door:** select both doors in one lock.
+- **Shop hours:** set `open_from` / `open_to` in the editor.
 
-| Event | Side | Arguments | File |
-|---|---|---|---|
-| `rsg-doorlock:client:openEditor` | client | `` | `client/editor.lua` |
-| `rsg-doorlock:client:playKeyAnim` | client | `doorID` | `client/main.lua` |
-| `rsg-doorlock:client:setState` | client | `doorID, locked` | `client/main.lua` |
-| `rsg-doorlock:client:syncAll` | client | `all` | `client/main.lua` |
-| `rsg-doorlock:client:syncDoor` | client | `id, door, old` | `client/main.lua` |
-| `rsg-doorlock:server:requestToggle` | server | `doorID` | `server/main.lua` |
-| `rsg-doorlock:server:admin:teleported` | server | `id` | `server/main.lua` |
+## 13. Troubleshooting
+| Problem | Cause / fix |
+|---|---|
+| A locked custom door can be pushed open | Set `Config.Debug = true` and look in F8 for `MLO door ... not found`: the saved model or position doesn't match, so re-pick the door. If it locks in an open position, close it and pick it again. If the door has a door-system hash, use `doorhashes_custom.lua` instead |
+| Animals walk through a locked custom gate | Raise `Config.CustomDoorRange`; the player whose game moves the animal may be further away |
+| Can't pick a door | Check `AllowCustomDoors`; add the hash to `doorhashes_custom.lua` |
+| "Door already belongs to another lock" | Remove it from the other lock first |
+| Prompt says **No key** | The player has no listed job, gang or key item, or is off duty with `RequireOnDuty` |
+| No Discord logs | Check `server/sv_config.lua` URLs and `Log` switches |
+| Table not created | Import `installation/rsg_doorlocks.sql` |
+| Editor won't open | You need `Config.AdminPermission` |
 
-```lua
--- from a client script
-TriggerServerEvent('rsg-doorlock:server:requestToggle', doorID)
--- from a server script
-TriggerClientEvent('rsg-doorlock:client:openEditor', source)
-```
+## 14. Known limitations
+- Custom doors are held shut on each player's game, not by the server. A player or animal whose controlling game hasn't streamed the door (beyond about `CustomDoorRange`) can still pass. Door-system hashes don't have this problem.
+- A custom door's closed heading is taken when it is picked, so picking an open door saves it as open.
+- `IsLocked(id)` returns `nil` for an unlocked lock as well as an unknown one (`d and d.locked or nil`).
 
-### Locales
-
-Language files in `locales/`: `cs`, `de`, `el`, `en`, `es`, `fr`, `it`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. Set the language with `setr rsg:locale "en"`.
-
-<!-- END AUTO-REFERENCE -->
+Support: https://rexshack.tebex.store

@@ -1,0 +1,18 @@
+{
+  "title": "Przeszukaj",
+  "target_label": "Przeszukaj",
+  "progress_label": "Przeszukiwanie...",
+  "found_money": "Znalazłeś $%s.",
+  "found_item": "Znalazłeś %s x %s.",
+  "found_nothing": "Przeszukujesz dokładnie, ale nic nie znajdujesz.",
+  "inventory_full": "Nie uniesiesz więcej, więc zostawiasz: %s.",
+  "err_searched": "To zostało już przeszukane.",
+  "err_taken": "Ktoś inny to przeszukuje.",
+  "err_far": "Jesteś za daleko.",
+  "err_slow": "Spokojnie, dopiero co skończyłeś szukać.",
+  "err_busy": "Już coś przeszukujesz.",
+  "err_invalid": "Nie możesz tego przeszukać.",
+  "cancelled": "Przerwałeś przeszukiwanie.",
+  "target_searched": "Już przeszukane",
+  "err_limit": "Na razie wystarczy przeszukiwania. Wróć później."
+}

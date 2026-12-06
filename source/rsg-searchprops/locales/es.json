@@ -1,0 +1,18 @@
+{
+  "title": "Registrar",
+  "target_label": "Registrar",
+  "progress_label": "Registrando...",
+  "found_money": "Has encontrado $%s.",
+  "found_item": "Has encontrado %s x %s.",
+  "found_nothing": "Lo registras a fondo pero no encuentras nada.",
+  "inventory_full": "No puedes cargar más, así que dejas %s atrás.",
+  "err_searched": "Esto ya ha sido registrado.",
+  "err_taken": "Alguien más lo está registrando.",
+  "err_far": "Estás demasiado lejos.",
+  "err_slow": "Más despacio, acabas de registrar algo.",
+  "err_busy": "Ya estás registrando.",
+  "err_invalid": "No puedes registrar esto.",
+  "cancelled": "Has dejado de registrar.",
+  "target_searched": "Ya registrado",
+  "err_limit": "Has registrado bastante por ahora. Vuelve más tarde."
+}
