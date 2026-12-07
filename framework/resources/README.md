@@ -6,6 +6,7 @@ When an export's parameters are not listed, open the source repo and read the fu
 
 | Resource | Description | Exports | Net events |
 |---|---|---|---|
+| [redm-ipls](redm-ipls.md) |  | 0 | 0 |
 | [rsg-adminmenu](rsg-adminmenu.md) | RSG Framework Copyright (C) 2026 RexShack This program is free software: you can redistribute it and/or modify | 0 | 32 |
 | [rsg-ambush](rsg-ambush.md) | rsg-ambush - random gang ambushes on the trail | 0 | 5 |
 | [rsg-ammo](rsg-ammo.md) | Persistent ammunition system for RedM using the RSG Framework. Players refill their weapons by using ammo  | 1 | 7 |

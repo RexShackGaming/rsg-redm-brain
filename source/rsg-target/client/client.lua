@@ -362,7 +362,8 @@ local function startTargeting()
             break
         end
 
-        if not hasTarget or hasTarget == 1 then
+        -- keep the current ray flag while it is on a zone, or zone-only options flicker
+        if (not hasTarget or hasTarget == 1) and #nearbyZones == 0 then
             flag = flag == 30 and -1 or 30
         end
 

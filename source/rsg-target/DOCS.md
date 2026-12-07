@@ -430,9 +430,13 @@ Set the language with the `rsg:locale` convar, e.g. `setr rsg:locale de`.
 | Options stay after a script restarts | They are removed on `onClientResourceStop`; make sure the script re-adds them on start |
 | `[rsg-target] option ... failed` | The callback of that option errored; fix it in the named resource |
 | Console warning "Replacing existing target option" | Same `name` added twice by one resource; harmless, the latter wins |
+| Zone option flashes on and off | Fixed in `client/client.lua`: the raycast flag is kept while the aim is inside a zone. Restart rsg-target, then the resources that add zones |
 | Version check fails | The server cannot reach GitHub or `rsg-versioncheckers` has no entry for this resource |
 
 ## Changelog
+### 3.1.1
+- Fixed zone options flashing on and off.
+
 ### 3.1.0
 - **Multi job `groups`**: options now also match jobs the player holds but is not currently using (`Config.MultiJob`).
 - **New option fields**: `requiresDuty`, `cooldown`, `priority`, and `label` as a function.
@@ -465,7 +469,7 @@ Support: https://rexshack.tebex.store
 
 ## Technical reference
 
-Generated from the source of **rsg-target 3.1.0**. Names, arguments and defaults below are read straight from the code.
+Generated from the source of **rsg-target 3.1.1**. Names, arguments and defaults below are read straight from the code.
 
 ### Dependencies
 

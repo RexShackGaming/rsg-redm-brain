@@ -1,6 +1,6 @@
 # rsg-target
 
-Version 3.1.0. targeting system for RSG RedM Framework
+Version 3.1.1. targeting system for RSG RedM Framework
 
 Targeting system for the RSG Framework (RedM), rebuilt from ox_target into the standard RSG resource layout, with an RSG-style NUI and a nearby-target highlighter. - Hold **Left Alt** (or toggle) to target peds, horses/wagons, objects and zones - **Nearby highlighter** – eyeball icons over everything around you that you can interact with; the eye turns **green** when the target you're aiming at ca
 

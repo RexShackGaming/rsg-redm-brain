@@ -2,6 +2,11 @@
 
 All notable changes to rsg-target. Newest first.
 
+## 3.1.1
+
+### Fixes
+- Options on a zone no longer flash on and off: the raycast flag is not switched while the aim is inside a zone.
+
 ## 3.1.0
 
 ### Documentation
