@@ -5,7 +5,7 @@ lua54 'yes'
 
 description 'rsg-character'
 license 'GPL-3.0-or-later'
-version '3.6.1'
+version '3.6.3'
 
 shared_scripts {
     '@rsg-core/shared/require.lua',

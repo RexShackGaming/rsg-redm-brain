@@ -1,5 +1,5 @@
 ---
-title: REVIEW — Useful Links
+description: "Hand-picked references for RedM development: natives, object and ped lookups, and tools."
 ---
 
 # Useful links for RedM Development

@@ -2,7 +2,7 @@
 
 This document explains how rsg-character works under the hood, so you can configure it confidently, troubleshoot problems and build other resources on top of it. For a quick install guide see [README.md](README.md).
 
-**Version:** 3.6.1 · **Framework:** RSG-Core · **Lua:** 5.4
+**Version:** 3.6.3 · **Framework:** RSG-Core · **Lua:** 5.4
 
 ---
 
@@ -505,7 +505,7 @@ local id, reason = exports['rsg-character']:AddOutfit(citizenid, 'Sunday Best', 
 
 ## 12b. Admin commands, extra slots, deleted characters and unique names
 
-- `/charinfo [id]`, `/resetskin [id]`, `/changename [id] [first] [last]` (names and permission in `RSG.AdminCommands`). `/resetskin` deletes `playerskins` rows and the Default outfit; the player must `/logout` (or reconnect) so the creator opens.
+- `/charinfo [id]`, `/resetskin [id]`, `/changename [id] [first] [last]` (names and permission in `RSG.AdminCommands`). `/resetskin` deletes `playerskins` rows and the Default outfit; the player must `/logout` (or reconnect) so the creator opens, locked to the character's gender on record. Saving the new look recreates the Default outfit.
 - **Extra slots from the database:** `/addslot [id] [amount]`, `/setslots [id] [extra]`, `/charslots [id]` (names and permission in `RSG.Slots`). Stored per license in `playerslots`, limited by `RSG.Slots.Cap`. The player sees the new slots the next time character select opens (`/logout`). From scripts use `exports['rsg-character']:AddExtraSlots(license, amount)` (for example from a store webhook handler).
 - **Extra slots by ACE:** `RSG.SlotRules = { { slots = 6, ace = 'rsgchar.slots6' } }` and `add_ace group.vip rsgchar.slots6 allow`. The larger of the ACE value and `MaxCharacterSlots + extra` applies. Characters stored in a slot above the player's current allowance are hidden, not deleted.
 - **Deleted characters:** `/deletedchars [id]` lists characters waiting for deletion (days left), `/restorechar [citizenid]` restores one into its old slot or the first free slot (`no_slot` if the player has none free; give them a slot first). Both exist only while `RSG.Delete.SoftDelete = true`.

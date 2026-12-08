@@ -109,10 +109,12 @@ end)
 ---------------------------------------------------------------------------
 -- Creator sessions
 ---------------------------------------------------------------------------
-function RSG.OpenCreatorFor(src, data)
+-- data = nil reopens the creator for an existing character with no saved skin (e.g. after /resetskin);
+-- sex (1 male, 2 female) then locks the creator to the gender on record instead of offering both
+function RSG.OpenCreatorFor(src, data, sex)
     CreatorSessions[src] = { cid = data and data.cid, isNew = data ~= nil, created = false }
     RSG.SetPrivateBucket(src)
-    TriggerClientEvent('rsg-character:client:OpenCreator', src, data, data == nil)
+    TriggerClientEvent('rsg-character:client:OpenCreator', src, data, data == nil, sex)
 end
 
 local function ValidateSkin(skin)
@@ -167,12 +169,11 @@ RegisterNetEvent('rsg-character:server:SaveSkin', function(skin, clothes)
         MySQL.insert.await('INSERT INTO playerskins (citizenid, skin, clothes) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE skin = VALUES(skin), clothes = VALUES(clothes)', { citizenid, encodedSkin, encodedClothes })
     end
 
-    -- first-time creation: store the chosen clothes as the protected "Default" wardrobe outfit
-    if session.isNew then
-        local hasDefault = MySQL.scalar.await('SELECT 1 FROM playeroutfit WHERE citizenid = ? AND is_default = 1 LIMIT 1', { citizenid })
-        if not hasDefault then
-            MySQL.insert.await('INSERT INTO playeroutfit (citizenid, name, clothes, is_default) VALUES (?, ?, ?, 1)', { citizenid, locale('default_outfit_name'), encodedClothes })
-        end
+    -- first-time creation, or recreation after /resetskin (which deletes it): store the chosen clothes
+    -- as the protected "Default" wardrobe outfit
+    local hasDefault = MySQL.scalar.await('SELECT 1 FROM playeroutfit WHERE citizenid = ? AND is_default = 1 LIMIT 1', { citizenid })
+    if not hasDefault then
+        MySQL.insert.await('INSERT INTO playeroutfit (citizenid, name, clothes, is_default) VALUES (?, ?, ?, 1)', { citizenid, locale('default_outfit_name'), encodedClothes })
     end
 
     local isNew = session.isNew
@@ -215,7 +216,8 @@ function RSG.LoadSkinForSource(src)
         TriggerClientEvent('rsg-character:client:ApplySkin', src, skin, SafeDecode(row.clothes, {}))
         return true
     end
-    RSG.OpenCreatorFor(src, nil)
+    local gender = tonumber(Player.PlayerData.charinfo and Player.PlayerData.charinfo.gender) or 0
+    RSG.OpenCreatorFor(src, nil, gender == 1 and 2 or 1)
     return false
 end
 

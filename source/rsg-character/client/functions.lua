@@ -595,6 +595,9 @@ function StartCharacterCreatorCamera(selected, camera)
     Wait(3000)
 
     Citizen.InvokeNative(0x203BEFFDBE12E96A, PlayerPedId(), pedloc, false, false, false)
+    -- an existing character (after /resetskin) arrives here still frozen by character select; unfreeze so the
+    -- ped drops onto the floor instead of hanging at pedloc with its head in the ceiling
+    FreezeEntityPosition(PlayerPedId(), false)
     local Sexmodel = GetPedModel(selected)
     LoadModel(PlayerPedId(), Sexmodel)
     FixIssues(PlayerPedId())

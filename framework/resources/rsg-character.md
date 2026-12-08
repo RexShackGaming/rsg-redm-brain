@@ -1,8 +1,8 @@
 # rsg-character
 
-Version 3.6.1. rsg-character
+Version 3.6.3. rsg-character
 
-**Version 3.6.1** Character selection, character creation, clothing stores, wardrobe and spawn selection for **RSG-Core** (RedM). > Server owners and developers: see **[DOCS.md](DOCS.md)** for the full flow, database layout, security model, exports and how to extend the script.
+**Version 3.6.3** Character selection, character creation, clothing stores, wardrobe and spawn selection for **RSG-Core** (RedM). > Server owners and developers: see **[DOCS.md](DOCS.md)** for the full flow, database layout, security model, exports and how to extend the script.
 
 Source: https://github.com/Rexshack-RedM/rsg-character
 
@@ -44,7 +44,7 @@ Has NUI (`ui_page`).
 
 **server/sv_api.lua:** `RSG.GetGender(citizenid)`, `RSG.ResetAppearance(citizenid)`, `RSG.ChangeName(citizenid, firstname, lastname)`
 
-**server/sv_appearance.lua:** `RSG.SetPrivateBucket(src)`, `RSG.ResetBucket(src)`, `RSG.NotifyLoginFailed(src)`, `RSG.OfferSpawn(src, lastPos, isNewCharacter)`, `RSG.OpenCreatorFor(src, data)`, `RSG.LoadSkinForSource(src)`, `RSG.NameExists(firstname, lastname, excludeCitizenid)`, `RSG.SetCharacterName(citizenid, firstname, lastname)`, `RSG.RemoveCharacterName(citizenid)`
+**server/sv_appearance.lua:** `RSG.SetPrivateBucket(src)`, `RSG.ResetBucket(src)`, `RSG.NotifyLoginFailed(src)`, `RSG.OfferSpawn(src, lastPos, isNewCharacter)`, `RSG.OpenCreatorFor(src, data, sex)`, `RSG.LoadSkinForSource(src)`, `RSG.NameExists(firstname, lastname, excludeCitizenid)`, `RSG.SetCharacterName(citizenid, firstname, lastname)`, `RSG.RemoveCharacterName(citizenid)`
 
 **server/sv_charselect.lua:** `RSG.GetMaxSlots(src)`
 

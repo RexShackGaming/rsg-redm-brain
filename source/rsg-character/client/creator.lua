@@ -216,9 +216,11 @@ end
 
 exports('ApplySkinMultiChar', ApplySkinMultiChar)
 
-RegisterNetEvent('rsg-character:client:OpenCreator', function(data, empty)
+RegisterNetEvent('rsg-character:client:OpenCreator', function(data, empty, sex)
     Cid = data and data.cid or nil
-    PendingSelectedSex = data and data.selectedSex or nil
+    -- existing character without a skin (after /resetskin): the server sends the gender on record, so the
+    -- male/female pick is skipped (choosing the other gender made the server reject the save)
+    PendingSelectedSex = data and data.selectedSex or (empty and tonumber(sex)) or nil
     Skinkosong = (not data and empty) and true or false
 
     StartCreator()

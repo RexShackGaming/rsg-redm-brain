@@ -2,6 +2,17 @@
 
 All notable changes to rsg-character. Newest first. Versions follow `fxmanifest.lua`.
 
+## 3.6.3
+
+### Fixed
+- After `/resetskin`, the creator ped floated with its head in the ceiling (it stayed frozen from character select).
+
+## 3.6.2
+
+### Fixed
+- After `/resetskin`, the creator offered both genders; picking the one not on record made the server reject the save and left the player on a black screen. The creator now opens straight on the character's recorded gender.
+- After `/resetskin`, saving the new look did not recreate the Default wardrobe outfit (only a server restart did).
+
 ## 3.6.1
 
 ### Changed

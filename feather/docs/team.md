@@ -1,33 +1,12 @@
 ---
 layout: page
 title: Team
-# Meta property
-head:
-  - - meta
-    - property: og:type
-      content: website
-  - - meta
-    - property: og:title
-      content: Feather Team
-  - - meta
-    - property: og:description
-      content: Unlock Boundless Possibilities with Feather Framework
-  - - meta
-    - property: og:image
-      content: https://avatars.githubusercontent.com/u/140788019?s=200&v=4
-  - - meta
-    - name: title
-      content: Feather Team
-  - - meta
-    - name: twitter:card
-      content: https://avatars.githubusercontent.com/u/140788019?s=200&v=4
-  - - link
-    - rel: icon
-      type: image/png
-      href: logo.png
+description: Meet the developers and staff who build and maintain the Feather Framework for RedM.
 ---
 
 <script setup>
+// Avatars are self-hosted 192px WebP copies (docs/public/team) so the page
+// stays fast. Swap the file when someone changes their picture.
 import {
   VPTeamPage,
   VPTeamPageTitle,
@@ -37,9 +16,9 @@ import {
 
 const developers = [
     {
-        avatar: 'https://avatars.githubusercontent.com/u/10902965?v=4',
+        avatar: '/team/bytesizd.webp',
         name: 'Bytesizd',
-        title: 'Lead Developer/Founder',
+        title: 'Founder/Developer',
         links: [
           { icon: 'github', link: 'https://github.com/andrewr3k' },
           { icon: 'youtube', link: 'https://www.youtube.com/channel/UCmuccaVOwak0R3m0q9dyodA' },
@@ -47,7 +26,15 @@ const developers = [
         ]
     },
     {
-        avatar: 'https://avatars.githubusercontent.com/u/47730893?s=96&v=4',
+        avatar: '/team/apollyon.webp',
+        name: 'Apollyon',
+        title: 'Lead Developer',
+        links: [
+          { icon: 'github', link: 'https://github.com/JusCampin' }
+        ]
+    },
+    {
+        avatar: '/team/savsin.webp',
         name: 'SavSin',
         title: 'Developer',
         links: [
@@ -55,26 +42,18 @@ const developers = [
         ]
     },
     {
-        avatar: 'https://avatars.githubusercontent.com/u/37031311?s=96&v=4',
-        name: 'Apollyon',
-        title: 'Developer',
-        links: [
-          { icon: 'github', link: 'https://github.com/JusCampin' }
-        ]
-    },
-    {
-        avatar: 'https://avatars.githubusercontent.com/u/2729972?v=4&size=64',
+        avatar: '/team/iseeyoucopy.webp',
         name: 'iseeyoucopy',
         title: 'Developer',
         links: [
           { icon: 'github', link: 'https://github.com/iseeyoucopy' }
         ]
-    },
+    }
 ]
 
 const staff = [
     {
-        avatar: 'https://cdn.discordapp.com/avatars/1011606164489904209/c28b4baa853642c3fe2b82c3414b8298.webp?size=128',
+        avatar: '/team/charlie.webp',
         name: 'Charlie',
         title: 'Staff',
         links: [
@@ -84,7 +63,7 @@ const staff = [
 
 const retired = [
     {
-        avatar: 'https://avatars.githubusercontent.com/u/119366047?v=4',
+        avatar: '/team/jake2k4.webp',
         name: 'Jake2k4',
         title: 'Developer/Project Manager',
         links: [
@@ -93,7 +72,7 @@ const retired = [
         ]
     },
     {
-        avatar: 'https://avatars.githubusercontent.com/u/82676805?v=4',
+        avatar: '/team/jannings.webp',
         name: 'Jannings',
         title: 'Developer',
         links: [
@@ -101,7 +80,7 @@ const retired = [
         ]
     },
     {
-        avatar: 'https://avatars.githubusercontent.com/u/9192488?v=4',
+        avatar: '/team/elzetia.webp',
         name: 'Elzetia',
         title: 'Staff',
         links: [
@@ -109,40 +88,38 @@ const retired = [
         ]
     },
     {
-        avatar: 'https://avatars.githubusercontent.com/u/92045818?v=4',
+        avatar: '/team/fistsoffury.webp',
         name: 'Fistsoffury',
         title: 'Staff',
         links: [
           { icon: 'github', link: 'https://github.com/Fistsofury' }
         ]
-    },
+    }
 ]
 </script>
 
 <VPTeamPage>
   <VPTeamPageTitle>
-    <template #title>Our Team</template>
-    <template #lead></template>
+    <template #title>Team</template>
+    <template #lead>Feather is built in the open by a small group of developers and staff. Anyone can open a pull request or join the Discord.</template>
   </VPTeamPageTitle>
   <VPTeamPageSection>
     <template #title>Developers</template>
-    <template #lead></template>
     <template #members>
      <VPTeamMembers size="medium" :members="developers" />
     </template>
   </VPTeamPageSection>
   <VPTeamPageSection>
     <template #title>Staff</template>
-    <template #lead></template>
     <template #members>
       <VPTeamMembers size="medium" :members="staff" />
     </template>
   </VPTeamPageSection>
   <VPTeamPageSection>
     <template #title>Retired</template>
-    <template #lead></template>
+    <template #lead>Past contributors who helped build Feather.</template>
     <template #members>
-      <VPTeamMembers size="medium" :members="retired" />
+      <VPTeamMembers size="small" :members="retired" />
     </template>
   </VPTeamPageSection>
 </VPTeamPage>
