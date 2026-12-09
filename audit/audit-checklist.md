@@ -20,7 +20,7 @@ Run these in order. `audit/ai-procedure.md` describes the report format.
 
 ## 3. Locales
 - [ ] No hard-coded player-facing strings. `locales/en.json` exists and `'@rsg-core/shared/locale.lua'` is in shared_scripts (not ox_lib).
-- [ ] All 11 locale files exist (`en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`) with matching keys and placeholders
+- [ ] All 13 locale files exist (`en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`) with matching keys and placeholders
 
 ## 4. Environment
 - [ ] No weathersync, rsg-horses, rsg-multijob or `RSGCore.Shared.Jobs` job definitions

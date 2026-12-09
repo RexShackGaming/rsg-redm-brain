@@ -9,7 +9,7 @@ Every session that creates or changes a resource must create `README.md` and `DO
 4. Configuration table: option, default, description
 5. How to use: controls, player flow, commands with permissions
 6. Short developer examples
-7. Locales: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru
+7. Locales: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw
 8. License: GPL-3.0-or-later, linking to `LICENSE` (see `conventions/licensing.md`), plus Credits for third-party work
 9. Footer: `Support: https://rexshack.tebex.store`
 

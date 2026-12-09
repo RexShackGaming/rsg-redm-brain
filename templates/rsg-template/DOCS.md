@@ -23,7 +23,7 @@ Guide for server owners and developers. For features and installation see [READM
 | `client/client.lua` | Client logic |
 | `server/database.lua` | Table definitions and automatic database setup |
 | `server/server.lua` | Server logic, validation |
-| `locales/*.json` | Translations (11 languages: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru) |
+| `locales/*.json` | Translations (13 languages: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw) |
 
 <!-- Fill in every section from the actual code. See conventions/documentation.md in the brain. -->
 

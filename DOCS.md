@@ -1865,7 +1865,7 @@ Sources: [DOCS.md](source/rsg-weaponcomp/DOCS.md), [API reference](framework/res
 | Players can't use a bench | Its access mode may be `owner`, `job` or `gang`; the owner changes it under **Workbench access**, an admin can place a public bench with `/createworkbench` |
 | Can't type a name or preset | Push-to-talk is unavailable while a text box has focus; click outside the box to use it again |
 | No Discord logs | Set the webhook URL for each channel in `server/config.lua` and keep `Enabled = true` |
-| Wrong language | `setr rsg:locale "xx"` in `server.cfg`; make sure all 11 locale files have the same keys |
+| Wrong language | `setr rsg:locale "xx"` in `server.cfg`; make sure all 13 locale files have the same keys |
 | Item box not showing | The `gunsmith`, `weapon_repair_kit` and `weapon_gun_oil` items must exist in `rsg-core/shared/items.lua` |
 
 **Notes**

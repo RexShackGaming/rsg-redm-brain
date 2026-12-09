@@ -194,7 +194,7 @@ rsg-mything/
 ├─ shared/config.lua    # coords, prices, timers, toggles
 ├─ client/client.lua    # targets, prompts, peds/props, NUI open/close
 ├─ server/server.lua    # ALL money/item/DB changes, validation
-├─ locales/*.json       # every player-facing string, 11 languages (en.json is the master)
+├─ locales/*.json       # every player-facing string, 13 languages (en.json is the master)
 ├─ html/                # NUI (index.html, style.css, script.js)
 ├─ install.sql          # manual install only, if it has tables (definitions live in server/database.lua)
 └─ README.md
@@ -305,7 +305,7 @@ If something isn't in the brain, the AI should say so rather than invent it. Ver
 | `shared/config.lua` | All tunables: coords, prices, timers |
 | `client/client.lua` | Client logic, NUI bridge |
 | `server/server.lua` | Validated server events and callbacks |
-| `locales/*.json` | Strings for `locale()` in 11 languages, including `ru` (loaded by `@rsg-core/shared/locale.lua`) |
+| `locales/*.json` | Strings for `locale()` in 13 languages, including `ru`, `zh-cn` and `zh-tw` (loaded by `@rsg-core/shared/locale.lua`) |
 | `html/` | NUI using the house style |
 | `server/database.lua` | Table definitions, created automatically on start |
 | `install.sql` | Same tables, for manual installs only |

@@ -1,0 +1,7 @@
+{
+  "ui_title": "雜貨店",
+  "target_label": "瀏覽",
+  "inventory_full": "你的背包已滿",
+  "not_enough_money": "你的錢不夠",
+  "bought_success": "你買下了 %s，花費 $%s"
+}
