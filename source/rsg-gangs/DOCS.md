@@ -68,7 +68,7 @@ Dependencies: `rsg-core`, `rsg-inventory`, `rsg-target`, `rsg-gizmo`, `rsg-wellp
 | `client/features.lua` | Territory and member blips, log and territory NUI callbacks |
 | `client/admin.lua` | Opens the staff panel and relays NUI calls to the server callback |
 | `html/` | NUI: `index.html`, `style.css`, `app.js` (gang menu) and `admin.css`, `admin.js` (staff panel). All text comes from the locale files |
-| `locales/*.json` | en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru (identical keys) |
+| `locales/*.json` | en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw (identical keys) |
 | `installation/rsg-gangs.sql` | Manual schema (kept identical to the automatic one) |
 
 ---

@@ -28,7 +28,7 @@ Technical reference for server owners and developers. For a short overview see [
 | `client/client.lua` | Prompts, blips, NUI focus + push-to-talk whitelist, NUI callbacks, remote-open event, unread badge |
 | `client/mailbox.lua` | Mailbox props (stream in/out), rsg-target options, rsg-gizmo placement |
 | `html/` | NUI: `index.html`, `style.css` (clipboard / old paper theme), `script.js` |
-| `locales/*.json` | `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru` (identical keys) |
+| `locales/*.json` | `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw` (identical keys) |
 | `installation/rsg-telegram.sql` | Manual schema, identical to the auto-created tables |
 
 Flow: the client opens the NUI (post office prompt, or the `OpenTelegrams` export) and every NUI action goes through an rsg-core callback. The server re-validates the player, the access grant, throttling and every argument before touching the database, so the UI is only a view.
@@ -571,6 +571,6 @@ TriggerClientEvent('rsg-telegram:client:open', source, label, coords, radius)
 
 ### Locales
 
-Language files in `locales/`: `de`, `el`, `en`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. Set the language with `setr rsg:locale "en"`.
+Language files in `locales/`: `de`, `el`, `en`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`. Set the language with `setr rsg:locale "en"`.
 
 <!-- END AUTO-REFERENCE -->

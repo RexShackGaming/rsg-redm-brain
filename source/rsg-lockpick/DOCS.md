@@ -25,7 +25,7 @@ Guide for server owners and developers. For features and installation see [READM
 | `html/index.html` | Panel markup and the inline SVG lock |
 | `html/style.css` | House "leather and gold" style (monochrome accent, no vignette) |
 | `html/script.js` | Game loop (requestAnimationFrame, delta-time), input (mouse, keyboard, gamepad), timer, animation, result and sound reporting |
-| `locales/*.json` | Translations: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru (16 keys each) |
+| `locales/*.json` | Translations: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw (16 keys each) |
 
 ## 2. Data formats
 **Options table** (all keys optional; every value is clamped to `Config.Limits`):

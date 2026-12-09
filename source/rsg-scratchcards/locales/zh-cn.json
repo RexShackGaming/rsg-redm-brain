@@ -1,0 +1,13 @@
+{
+  "title": "刮刮卡",
+  "won": "你赢了 $%s",
+  "pending_paid": "已从未领取的刮刮卡中支付 $%s",
+  "ui_title": "边疆好运",
+  "ui_subtitle": "三个相同即中奖",
+  "ui_hint": "按住鼠标左键刮开",
+  "ui_reveal": "全部揭开",
+  "ui_close": "关闭",
+  "ui_prizes": "奖品",
+  "ui_win": "你赢了 $%s！",
+  "ui_lose": "运气不好，伙计"
+}

@@ -67,7 +67,7 @@ Optional: `rsg-economy` (town treasury), `rsg-reputation` (honor limit and penal
 - Admin callbacks check `RSGCore.Functions.HasPermission`
 
 ## Languages
-Includes translations for **en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru**. Every player message, the whole NUI, category and duration names, the Discord webhook embeds come from `locales/<lang>.json`.
+Includes translations for **en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw**. Every player message, the whole NUI, category and duration names, the Discord webhook embeds come from `locales/<lang>.json`.
 
 Set the language with the rsg-core locale convar in `server.cfg` (falls back to `ox:locale`, then `en`):
 ```

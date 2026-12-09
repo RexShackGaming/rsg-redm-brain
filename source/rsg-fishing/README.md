@@ -25,7 +25,7 @@ Fishing for **RSG-Core** (RedM), version 3.2.0. Full technical reference: [DOCS.
 - **Skill perks (rsg-skills):** the `fishing` skill adds `bite_chance` (more bites), `line_strength` (the line strains less) and `rare_chance` (heavier fish).
 - **Reputation (rsg-reputation):** a first catch of a species, a beaten record and a completed journal give honor and standing (`Config.Reputation`).
 - **Logging:** catches are sent to `rsg-log` (`fishing` channel) when `Config.Log` is on.
-- **Languages:** cs, de, el, en, es, fr, it, ja, nl, pl, pt-br, ro, ru. Set with `setr rsg:locale <lang>`.
+- **Languages:** cs, de, el, en, es, fr, it, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw. Set with `setr rsg:locale <lang>`.
 
 ## Dependencies
 

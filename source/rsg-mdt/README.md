@@ -70,7 +70,7 @@ Locales are handled by rsg-core. Set server locale with:
 setr rsg:locale en
 ```
 
-Available: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `pt`, `it`, `ru`, `tr`
+Available: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `pt`, `it`, `ru`, `tr`, `zh-cn`, `zh-tw`
 
 Edit JSON files in `locales/` to customize strings.
 

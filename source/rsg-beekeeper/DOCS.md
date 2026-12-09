@@ -270,7 +270,7 @@ local ready = MySQL.query.await(
 Avoid editing rows while the server is running: connected clients are not told about direct database changes.
 
 ## 11. Localisation
-11 languages with JSON files in `locales/`: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru.
+13 languages with JSON files in `locales/`: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw.
 ```cfg
 setr rsg:locale de
 ```

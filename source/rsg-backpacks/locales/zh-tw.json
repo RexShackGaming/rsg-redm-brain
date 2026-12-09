@@ -1,0 +1,17 @@
+{
+    "error_title": "錯誤",
+    "backpack_title": "背包",
+    "backpack_config_missing": "未找到背包配置。",
+    "backpack_not_found": "未找到背包。",
+    "backpack_taken_off": "已取下背包",
+    "backpack_lost": "你的背包已不在你的物品欄中。",
+    "backpack_serial_failed": "無法準備你的背包。請重試。",
+    "backpack_nested_blocked": "背包不能存放在另一個背包中。",
+    "backpack_recovered": "已找回 %s 個存放在背包中的背包。",
+    "backpack_nothing_recovered": "未發現被困的背包。",
+    "cmd_recover_help": "找回卡在你自己背包裡的背包",
+    "backpack_not_worn": "你沒有揹著背包。",
+    "cmd_remove_help": "取下你正在背的背包",
+    "backpack_only_one": "你一次只能攜帶一個背包。",
+    "backpack_drop_extra": "你攜帶了不止一個背包。請丟棄或存放多餘的背包後再使用。"
+}

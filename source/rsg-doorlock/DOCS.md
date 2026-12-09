@@ -203,7 +203,7 @@ end)
 ```
 
 ## 11. Localisation
-`locales/`: `cs`, `de`, `el`, `en`, `es`, `fr`, `it`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. Set the language with `setr rsg:locale "de"` in server.cfg.
+`locales/`: `cs`, `de`, `el`, `en`, `es`, `fr`, `it`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`. Set the language with `setr rsg:locale "de"` in server.cfg.
 
 ## 12. Server owner how-tos
 - **Lock an MLO door:** `/doorlock`, create, aim at the door, ENTER, set access, save. **Close the door before you pick it:** a custom door saves its current heading as the closed position.

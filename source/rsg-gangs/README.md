@@ -41,7 +41,7 @@ No ox_lib and no ox_target are needed.
 - Staff admin panel (`/gangadmin`): a full NUI to manage every gang, territory and player (see Usage)
 - Push-to-talk keeps working while the menu is open
 - Exports for other scripts, optional rsg-log logging, version checker
-- Translations: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru
+- Translations: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw
 
 ## Installation
 

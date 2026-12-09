@@ -30,7 +30,7 @@
 - 🔗 **Restraint-safe** – can't be used to escape cuffs, hogties, lassos or escorting
 - 🎙️ **Push-to-talk** keeps working while the menu is open
 - ⌨️ **Optional keys** to open the menu and stop animations, rebindable in the game's key settings
-- 🌍 **Translated** – en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru (menu text *and* animation names)
+- 🌍 **Translated** – en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw (menu text *and* animation names)
 - 🔒 **Server-validated favourites** – only labels from the config are stored, capped at 100 and rate-limited; the server caches each player's list and resyncs the menu if a change is refused
 - 🔔 **Feedback** – rsg-core notifications when an animation can't play (dead, restrained, ragdolled, falling, swimming, scenario while mounted) or the favourite limit is hit
 
@@ -52,7 +52,7 @@
 ## 🌍 Language
 Set the rsg-core locale in `server.cfg` (falls back to `ox:locale`, then `en`):
 ```cfg
-setr rsg:locale "en"   # en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru
+setr rsg:locale "en"   # en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw
 ```
 Translations live in `locales/*.json`. Animation names use the key `anim_<label>` (lower-case, non-alphanumerics replaced with `_`), e.g. `Tip hat` → `anim_tip_hat`. If a key is missing the config `Label` is shown.
 

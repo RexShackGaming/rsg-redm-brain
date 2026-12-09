@@ -271,7 +271,7 @@ local count = MySQL.scalar.await(
 Do not write to these tables while the resource is running: open contracts are held in memory.
 
 ## 11. Localisation
-11 languages with JSON files in `locales/`: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru.
+13 languages with JSON files in `locales/`: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw.
 ```cfg
 setr rsg:locale de
 ```

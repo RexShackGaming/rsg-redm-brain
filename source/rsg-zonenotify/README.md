@@ -33,7 +33,7 @@ Shows a Red Dead style location banner when a player rides into a new state, dis
 - Flavour lines for every state and the big towns
 
 ## Languages
-en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru (`locales/`). Set your server language with `setr rsg:locale "de"` in server.cfg. Zone names are the game's own place labels, so they aren't in these files.
+en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw (`locales/`). Set your server language with `setr rsg:locale "de"` in server.cfg. Zone names are the game's own place labels, so they aren't in these files.
 
 No items are needed. The `zonenotify_discoveries` and `zonenotify_milestones` tables are created automatically on first start; to install it manually set `Config.AutoDatabase = false` and import `install.sql`.
 

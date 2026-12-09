@@ -63,7 +63,7 @@ Optional, each skipped when not started: `rsg-weather` (trapper demand), `rsg-sk
 | `install.sql` | Manual database install |
 | `installation/shared_items.lua`, `installation/images/` | Items and images to add to your server |
 | `stream/annesburg.ymap` | Map streaming file |
-| `locales/*.json` | en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru |
+| `locales/*.json` | en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw |
 
 ## 3. Installation
 
@@ -400,7 +400,7 @@ exports['rsg-hunting']:SendWebhook('trapper', {
 
 ## 14. Locales
 
-`locales/<lang>.json`: `en` (master), `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. rsg-core loads them through `@rsg-core/shared/locale.lua`; set the language with `setr rsg:locale "de"`. Every file has the same keys; `%s` and `%d` placeholders keep their order.
+`locales/<lang>.json`: `en` (master), `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`. rsg-core loads them through `@rsg-core/shared/locale.lua`; set the language with `setr rsg:locale "de"`. Every file has the same keys; `%s` and `%d` placeholders keep their order.
 
 ```lua
 locale('butcher_sold', animalName, qualityLabel, cash)   -- same call on client and server

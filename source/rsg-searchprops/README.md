@@ -57,7 +57,7 @@ Config.Loot.crate = {
 Verify model names before adding them (for example in femga/rdr3_discoveries `objects/object_list.lua`).
 
 ## Languages
-en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru. Set with `setr rsg:locale de`.
+en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw. Set with `setr rsg:locale de`.
 
 ## License
 GPL-3.0-or-later. See [LICENSE](LICENSE).

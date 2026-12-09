@@ -1,0 +1,18 @@
+{
+  "title": "搜索",
+  "target_label": "搜索",
+  "progress_label": "搜查中...",
+  "found_money": "你找到了 $%s。",
+  "found_item": "你找到了 %s x %s。",
+  "found_nothing": "你仔细搜了一遍，但什么也没找到。",
+  "inventory_full": "你拿不了更多了，只好把 %s 留下。",
+  "err_searched": "这里已经被搜过了。",
+  "err_taken": "有人正在搜这里。",
+  "err_far": "你离得太远了。",
+  "err_slow": "慢一点，你刚搜完。",
+  "err_busy": "你已经在搜了。",
+  "err_invalid": "你不能搜这个。",
+  "cancelled": "你停止了搜索。",
+  "target_searched": "已搜过",
+  "err_limit": "你暂时搜够了。晚点再来。"
+}

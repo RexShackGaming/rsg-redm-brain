@@ -232,7 +232,7 @@ local removed = Player(src).state.wardrobeRemoved
 ```
 
 ## 11. Localisation
-`cs`, `de`, `el`, `en`, `es`, `fr`, `it`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. Set with `setr rsg:locale de`. The item label and description come from `items.lua` and are not translated here.
+`cs`, `de`, `el`, `en`, `es`, `fr`, `it`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`. Set with `setr rsg:locale de`. The item label and description come from `items.lua` and are not translated here.
 
 ## 12. Server owner how-tos
 - **Restrict to a group:** `Config.RequiredPermission = 'wardrobe'` and `add_ace group.vip command.wardrobe allow`. This also applies to outfit items.

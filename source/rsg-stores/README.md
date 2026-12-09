@@ -116,7 +116,7 @@ Full developer and server-owner reference: **[DOCS.md](DOCS.md)**.
 
 ### Other
 - **Auto database install**: tables are created and upgraded on start.
-- **11 languages**: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru. This covers the UI, menus, notifications, config labels and webhooks.
+- **13 languages**: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw. This covers the UI, menus, notifications, config labels and webhooks.
 
 ---
 
@@ -257,7 +257,7 @@ Set the locale in `server.cfg`:
 setr rsg:locale "de"
 ```
 (`ox:locale` still works as a fallback.)
-Available: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`.
+Available: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`.
 
 ---
 
@@ -407,7 +407,7 @@ rsg-stores/
 ├── shared/config.lua             General settings
 ├── html/                         NUI: store (script.js, style.css), Store Manager (admin.js, admin.css),
 │                                 owner management (manage.js, manage.css)
-├── locales/*.json                11 languages
+├── locales/*.json                13 languages
 └── install/
     ├── rsg-stores.sql            Manual install (optional)
     └── example.sql               Sample store data (optional)

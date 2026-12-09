@@ -17,7 +17,7 @@ Fill a canteen at water pumps with **rsg-target**, or straight from rivers and l
 - Fill and drink animations, with a canteen prop in hand while drinking.
 - Progress bars can be cancelled; nothing is used or filled if cancelled. Actions are blocked while mounted, swimming, in a vehicle or dead.
 - Server-side checks on every action: distance, minimum action time, pending-action state, so net events cannot be spammed or triggered remotely.
-- No ox_lib: uses rsg-core locales, notify, callbacks and progress bar. 11 languages.
+- No ox_lib: uses rsg-core locales, notify, callbacks and progress bar. 13 languages.
 
 ## Requirements
 - [rsg-core](https://github.com/Rexshack-RedM/rsg-core)
@@ -66,7 +66,7 @@ All settings are in `shared/config.lua`.
 - **Admin, pump verification:** stand at a map pump and run `/canteenaddpump`; `/canteenremovepump` removes the nearest saved one. Both need `Config.PumpVerify.Permission`. Then set `PumpVerify.Enabled = true`.
 
 ## Languages
-Included: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`.
+Included: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`.
 rsg-core picks the language from your server convar, e.g. in server.cfg:
 ```
 setr rsg:locale en

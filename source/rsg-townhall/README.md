@@ -48,7 +48,7 @@ New config options: `AllowSkillPrerequisites`, `AllowReputationPrerequisites`, `
 - Reject = applicant sees the feedback, the vacancy stays open (optional re-apply cooldown)
 - Push-to-talk keeps working while the UI is open
 - Tables are created automatically on first start
-- Locales: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru
+- Locales: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw
 
 ## Installation
 1. Make sure `rsg-core`, `rsg-target` and `oxmysql` are started before this resource.

@@ -64,7 +64,7 @@ rsg-character sends `endLoading` at session start, then calls `ShutdownLoadingSc
 
 ## 6. Locales
 
-Screen language = `Config.Locale`; missing keys fall back to `en.json`. Tips are collected from `ui_tip_1`, `ui_tip_2`… stopping at the first gap. Theme text: `theme_<name>_subtitle`, `theme_<name>_tip_N`. News panel: `ui_news_title` + `ui_news_N` (hidden when there are none). `ui_players` takes two `%s` (players, max). `ui_music_hint` shows only when music is set. All 11 languages ship with identical keys: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru.
+Screen language = `Config.Locale`; missing keys fall back to `en.json`. Tips are collected from `ui_tip_1`, `ui_tip_2`… stopping at the first gap. Theme text: `theme_<name>_subtitle`, `theme_<name>_tip_N`. News panel: `ui_news_title` + `ui_news_N` (hidden when there are none). `ui_players` takes two `%s` (players, max). `ui_music_hint` shows only when music is set. All 13 languages ship with identical keys: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw.
 
 ## 7. Security
 
@@ -115,6 +115,6 @@ Generated from the source of **rsg-loading 3.0.7**. Names, arguments and default
 
 ### Locales
 
-Language files in `locales/`: `de`, `el`, `en`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. Set the language with `setr rsg:locale "en"`.
+Language files in `locales/`: `de`, `el`, `en`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`. Set the language with `setr rsg:locale "en"`.
 
 <!-- END AUTO-REFERENCE -->

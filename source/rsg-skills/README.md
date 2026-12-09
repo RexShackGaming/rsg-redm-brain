@@ -92,7 +92,7 @@ end)
 All exports, events and the runtime `RegisterSkill` are in [DOCS.md](DOCS.md).
 
 ## Locales
-Ships with `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro` and `ru`, all with the same keys. Skill names, rank titles and perk names are locale keys (`skill_<key>`, `skill_<key>_desc`, `rank_*`, `perk_<perk>`), so a new skill or perk needs matching entries in the locale files (a missing key shows as its raw name).
+Ships with `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn` and `zh-tw`, all with the same keys. Skill names, rank titles and perk names are locale keys (`skill_<key>`, `skill_<key>_desc`, `rank_*`, `perk_<perk>`), so a new skill or perk needs matching entries in the locale files (a missing key shows as its raw name).
 
 ## Notes
 - rsg-hunting keeps its own XP in `metadata.rep.hunting`. The hunting skill here is seeded from that value once, the first time a player has no row; after that the two are separate unless rsg-hunting is changed to call rsg-skills.

@@ -70,6 +70,6 @@ exports['rsg-society']:HasPermission(src, 'vallaw', 'withdraw')
 exports['rsg-society']:IssueFine(src, targetId, 'vallaw', 50, 'Disturbing the peace')
 ```
 
-Languages: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru.
+Languages: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw.
 
 Support: https://rexshack.tebex.store

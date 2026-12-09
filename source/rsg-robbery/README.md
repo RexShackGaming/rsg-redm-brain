@@ -71,7 +71,7 @@ Player-to-player robbery system for RedM / RSG Core.
 
 Edit `shared/config.lua`:
 
-Language is set with the `rsg:locale` convar (e.g. `setr rsg:locale de`). Included: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru.
+Language is set with the `rsg:locale` convar (e.g. `setr rsg:locale de`). Included: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw.
 
 ```lua
 Config = Config or {}

@@ -43,7 +43,7 @@ NUI → client callbacks: `finesClerkPay { fineId }`, `finesClerkPayAll`, `fines
 `cd web && npm install && npm run build` → outputs `web/dist`.
 
 ## Locales
-`locales/*.json` — en, de, el, es, fr, ja, nl, pl, pt-br, ro (required set) plus pt, it, ru, tr. All files share the same 147 keys.
+`locales/*.json` — en, de, el, es, fr, ja, nl, pl, pt-br, ro (required set) plus pt, it, ru, tr, zh-cn, zh-tw. All files share the same 147 keys.
 Plural suffix arguments (`%s` after day/hour/second) are English-only; non-English files consume them with `%.0s` so argument order stays intact.
 
 ## rsg-economy integration
@@ -290,6 +290,6 @@ TriggerClientEvent('rsg-mdt:client:updatePlayerFines', source, fines)
 
 ### Locales
 
-Language files in `locales/`: `de`, `el`, `en`, `es`, `fr`, `it`, `ja`, `nl`, `pl`, `pt`, `pt-br`, `ro`, `ru`, `tr`. Set the language with `setr rsg:locale "en"`.
+Language files in `locales/`: `de`, `el`, `en`, `es`, `fr`, `it`, `ja`, `nl`, `pl`, `pt`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`, `tr`. Set the language with `setr rsg:locale "en"`.
 
 <!-- END AUTO-REFERENCE -->

@@ -43,7 +43,7 @@ Lets players search world props (crates, barrels, chests, trunks, furniture, tra
 | `client/client.lua` | Client | rsg-target option, search flow, progress bar, searched-prop sync |
 | `server/database.lua` | Server | Table definition and `SearchProps.EnsureDatabase()` |
 | `server/server.lua` | Server | Callbacks, validation, loot roll, persistence, cleanup |
-| `locales/*.json` | Shared | 11 languages |
+| `locales/*.json` | Shared | 13 languages |
 | `install.sql` | - | Manual install only, same schema as `database.lua` |
 
 ## 3. How it works
@@ -139,7 +139,7 @@ Config.Props.p_trunk02x = { loot = 'treasure' }
 ```
 
 ## 11. Localisation
-`locales/` contains en, de, el, es, fr, ja, nl, pl, pt-br, ro and ru with identical keys. Set the language with `setr rsg:locale <code>`. `en.json` is the master file.
+`locales/` contains en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn and zh-tw with identical keys. Set the language with `setr rsg:locale <code>`. `en.json` is the master file.
 
 ## 12. Server owner how-tos
 - Change how often a prop can be searched: `Config.PropCooldown` (seconds).

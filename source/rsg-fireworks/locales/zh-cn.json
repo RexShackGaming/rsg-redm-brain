@@ -1,0 +1,14 @@
+{
+    "display_not_found": "未找到表演：",
+    "command_failed": "命令失败！",
+    "no_permission": "你没有权限使用此命令",
+    "display_cooldown": "请稍候再开始下一场表演",
+    "firework_in_progress_title": "烟花",
+    "firework_in_progress": "请等待你当前的烟花结束",
+    "firework_cooldown": "请稍候再放置另一个烟花",
+    "firework_missing": "你已经没有那个烟花了",
+    "place_firework": "放置烟花",
+    "placement_cancelled": "已取消放置烟花",
+    "placement_failed": "你不能在这里放置烟花",
+    "placement_indoor": "你必须在室外才能放置烟花"
+}

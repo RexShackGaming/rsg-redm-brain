@@ -32,7 +32,7 @@ No ox_lib, no database, no external web assets: the UI is fully bundled (only th
 - 🕹️ **Gamepad support** in the UI, plus mouse / wheel / keyboard.
 - 🗣️ **Push-to-talk keeps working** while the minigame is open (configurable).
 - 🧹 **Safe lifecycle**: one attempt at a time, cancelled on death, disconnect, timeout or resource stop; callers always get a result.
-- 🌍 **Locales**: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru.
+- 🌍 **Locales**: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw.
 
 ---
 
@@ -134,7 +134,7 @@ exports['rsg-lockpick']:CancelLockpick()
 - `client/main.lua`: NUI focus, client API, server-attempt handling, sounds, animation, cleanup
 - `server/main.lua`: `StartAttempt`, ticket validation, wear, rsg-skills, lawman alerts
 - `html/`: `index.html`, `style.css`, `script.js` (game logic and SVG lock)
-- `locales/*.json`: 11 translations
+- `locales/*.json`: 13 translations
 
 ---
 

@@ -401,7 +401,7 @@ CREATE TABLE IF NOT EXISTS `rsg_npcdialog_quest_progress` (
 - **Move the camera:** change `Config.Camera.offset` (right, forward, up) and `lookAt`.
 - **Disable the example:** set `enabled = false` in `shared/npcs.lua`.
 - **Reset a conversation:** call `ResetProgress(citizenid, npcId)`, and `ClearFlag` for its flags.
-- **Add a translated NPC:** add keys to all 11 locale files and use `@key` text.
+- **Add a translated NPC:** add keys to all 13 locale files and use `@key` text.
 - **Change the language:** `setr rsg:locale de` in `server.cfg`.
 - **Give a quest reward from another script:** use a `custom` objective with `autoComplete = true`, then call `AddQuestProgress`.
 - **Clear one quest for one character** (while they are offline):

@@ -25,7 +25,7 @@
 | `server/sv_config.lua`, `server/webhook.lua` | Webhook settings and Discord logs |
 | `server/versionchecker.lua` | GitHub version check |
 | `html/` | NUI cart menu |
-| `locales/*.json` | en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru |
+| `locales/*.json` | en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw |
 
 ## 2. How it works
 - 8 fishmonger NPCs: Saint Denis, Blackwater, Valentine, Rhodes, Annesburg, Van Horn, Tumbleweed and the river trading post, each with an optional blip.
@@ -184,6 +184,6 @@ Webhook helper (server, inside this resource): `Webhook.Send('sales', { title = 
 | Push-to-talk stops in the menu | `AllowPushToTalkWhileOpen` and the control hash in `PushToTalkControls` |
 
 ## 12. Locales
-`locales/`: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru` (identical keys). Set `setr rsg:locale "en"`.
+`locales/`: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw` (identical keys). Set `setr rsg:locale "en"`.
 
 Support the Project : https://rexshack.tebex.store/

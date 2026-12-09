@@ -400,7 +400,7 @@ There are no permanent loops.
 Animation lookups and the menu list are built once when the resource starts.
 
 ## 14. Locales
-11 languages: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru. Set one in `server.cfg`:
+13 languages: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw. Set one in `server.cfg`:
 ```cfg
 setr rsg:locale "en"
 ```

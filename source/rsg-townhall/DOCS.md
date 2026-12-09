@@ -35,7 +35,7 @@ Clerk NPC (rsg-target) -> NUI -> rsg-core callbacks -> oxmysql. Jobs come from r
 | `server/versionchecker.lua` | GitHub version check |
 | `client/client.lua` | Clerk NPCs, rsg-target option, NUI focus, `rpc` bridge, `UI_KEYS` (the only strings sent to the NUI) |
 | `html/` | `index.html`, `style.css`, `script.js` (house style, built with `textContent`, no native dropdowns) |
-| `locales/*.json` | 11 languages, identical keys |
+| `locales/*.json` | 13 languages, identical keys |
 | `exports/` | CSV statistics are written here |
 | `install.sql` | Same tables, for manual installs only |
 
@@ -282,7 +282,7 @@ Tables: `townhall_locations`, `townhall_managers`, `townhall_postings`, `townhal
 - **Add a clerk**: stand at the spot, `/createtownhall <name>`; remove with `/removetownhall`.
 - **Give posting rights**: Manage -> Managers (admin), a boss grade, or the `townhall_post` society permission.
 - **Limit postable jobs**: `Config.PostableJobs = { 'sheriff', 'doctor' }`.
-- **Change the questions**: edit `Config.Questions` (`label` is a locale key; add it to all 11 locale files).
+- **Change the questions**: edit `Config.Questions` (`label` is a locale key; add it to all 13 locale files).
 - **Item prerequisites**: add rsg-inventory item names to `Config.PrerequisiteItems`.
 - **Webhook**: `SvConfig.Webhook` in `server/sv_config.lua`.
 - **Turn a feature off**: set its `Config.Allow...` flag to `false` (invites, claim, bulk review, skills/reputation prerequisites, telegram).

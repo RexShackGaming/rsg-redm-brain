@@ -45,7 +45,7 @@ Character selection, character creation, clothing stores, wardrobe and spawn sel
 - `/logout` saves the character and returns to character select (cooldown; blocked while dead, handcuffed, jailed or right after a fight).
 - `/loadskin` reloads your appearance if something looks wrong.
 - Discord webhook logging: character created, deleted, restored, selected, logout, appearance saved and outfit purchased (rate-limit aware; all off by default).
-- Locales: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru.
+- Locales: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw.
 - No ox_lib dependency — uses rsg-core notify, callbacks, locales and `require`.
 - Exports, events and callbacks for other resources.
 

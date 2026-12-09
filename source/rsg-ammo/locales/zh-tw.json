@@ -1,0 +1,6 @@
+{
+    "ammo_unknown": "未知彈藥型別",
+    "ammo_max_reached": "已達彈藥上限",
+    "opening_box": "正在開啟 %s",
+    "ammo_replenished": "彈藥已補充 x%s"
+}

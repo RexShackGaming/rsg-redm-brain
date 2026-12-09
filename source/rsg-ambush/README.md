@@ -55,7 +55,7 @@ Optional (used only when started, never an error when missing): rsg-reputation, 
 5. Search the bodies with rsg-target for cash and items; one body may carry a strongbox.
 
 ## Languages
-All player text, gang names, Discord log text and the command help live in `locales/`: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru. Locales load through rsg-core's shared loader; set the language with `setr rsg:locale "de"` in your server.cfg (falls back to `ox:locale`).
+All player text, gang names, Discord log text and the command help live in `locales/`: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw. Locales load through rsg-core's shared loader; set the language with `setr rsg:locale "de"` in your server.cfg (falls back to `ox:locale`).
 
 ## Discord logs
 Paste webhook URLs into `server/sv_config.lua` (server only, never sent to clients):

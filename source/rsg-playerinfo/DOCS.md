@@ -26,7 +26,7 @@
 | `client/client.lua` | NUI focus (push-to-talk safe), payload builder, live refresh |
 | `client/bones.lua` | Bone damage tracker, recovery, medic hooks and exports |
 | `html/index.html`, `style.css`, `script.js` | Dashboard UI |
-| `locales/*.json` | Translations (en, de, el, es, fr, it, ja, nl, pl, pt-br, ro, ru) |
+| `locales/*.json` | Translations (en, de, el, es, fr, it, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw) |
 
 ## Flow
 1. `/info` → server sends `rsg-playerstats:client:openPlayerStats` to the caller.
@@ -74,7 +74,7 @@ The tab buttons under the header switch between Overview and Reputation (only sh
 
 Entries are sorted by XP (highest first). The header tiles show total XP, number of skills and the top skill. With no rep data the tab shows "No reputation earned yet". Negative XP counts as level 0 with an empty bar.
 
-**Naming skills:** add entries to `Config.Reputation.Categories`, e.g. `hunting = { label = 'Hunting', icon = 'fa-solid fa-crosshairs' }`. Labels in the config are plain text (not translated); skills without one use the prettified key. Tab and card text lives in the locale keys `cl_tab_overview`, `cl_tab_reputation`, `cl_rep_total_xp`, `cl_rep_skills`, `cl_rep_top`, `cl_rep_level`, `cl_rep_max`, `cl_rep_xp`, `cl_rep_none` (all 11 languages).
+**Naming skills:** add entries to `Config.Reputation.Categories`, e.g. `hunting = { label = 'Hunting', icon = 'fa-solid fa-crosshairs' }`. Labels in the config are plain text (not translated); skills without one use the prettified key. Tab and card text lives in the locale keys `cl_tab_overview`, `cl_tab_reputation`, `cl_rep_total_xp`, `cl_rep_skills`, `cl_rep_top`, `cl_rep_level`, `cl_rep_max`, `cl_rep_xp`, `cl_rep_none` (all 13 languages).
 
 ## Medical check (bones)
 **Bones:** `skull`, `neck`, `ribcage`, `lowerspine`, `pelvis`, `collarbone_l/_r`, `upperarm_l/_r`, `forearm_l/_r`, `hand_l/_r`, `thigh_l/_r`, `shin_l/_r`, `foot_l/_r`. Each has a condition from 100 (healthy) to 0 (broken). `_l` is the player's left.
@@ -352,6 +352,6 @@ TriggerClientEvent('RSGCore:Client:OnPlayerLoaded', source)
 
 ### Locales
 
-Language files in `locales/`: `de`, `el`, `en`, `es`, `fr`, `it`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. Set the language with `setr rsg:locale "en"`.
+Language files in `locales/`: `de`, `el`, `en`, `es`, `fr`, `it`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`. Set the language with `setr rsg:locale "en"`.
 
 <!-- END AUTO-REFERENCE -->

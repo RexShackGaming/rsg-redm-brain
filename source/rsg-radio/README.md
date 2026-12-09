@@ -24,7 +24,7 @@ Version 3.3.2 · Requires rsg-core 3.0.3+, rsg-inventory, oxmysql and rsg-voice 
 - **Handheld prop and animation** while you transmit (off by default, see Handheld radio below).
 - **Optional battery** and **signal interference** (dead zones), both off by default.
 - **Server-authoritative**: the server checks the item, frequency range, channel access and spam limits on every join.
-- No database needed. rsg-core locales and notifications, 11 languages: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru. No ox_lib.
+- No database needed. rsg-core locales and notifications, 13 languages: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw. No ox_lib.
 - Leather & gold themed UI, no vignette.
 
 ---
@@ -156,7 +156,7 @@ To put a player on a channel without the item or panel, call rsg-voice directly:
 
 ## Localisation
 
-`locales/*.json`: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. Set the language with `setr rsg:locale en`.
+`locales/*.json`: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`. Set the language with `setr rsg:locale en`.
 
 ---
 

@@ -157,7 +157,7 @@ exports['rsg-radialmenu']:AddOption({
 ```
 
 ## 11. Localisation
-Languages in `locales/`: de, el, en, es, fr, ja, nl, pl, pt-br, ro, ru. Set with `setr rsg:locale "en"`. Menu labels are read when `config.lua` loads, so restart the resource after changing language.
+Languages in `locales/`: de, el, en, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw. Set with `setr rsg:locale "en"`. Menu labels are read when `config.lua` loads, so restart the resource after changing language.
 
 ## 12. Server owner how-tos
 - **Add a walk style:** add `key = { 'archetype', 'motionType' }` to `Config.Walkstyles` (use `false` for either to keep the ped's own), add `walk('key', locale('walk_key'))` to the Walk Styles submenu and the locale key. To show it in rsg-animations, add the key to its `Config.Walkstyles` list too. Avoid the `default` archetype: it is the generic NPC loco and is slower than the player's own.

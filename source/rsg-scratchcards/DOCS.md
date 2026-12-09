@@ -103,7 +103,7 @@ end
 ```
 
 ## 11. Localisation
-`en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. Set with `setr rsg:locale de`.
+`en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`. Set with `setr rsg:locale de`.
 
 ## 12. Server owner how-tos
 - Change odds or prizes in `Config.Prizes`; the console prints the win chance and average payout on start.

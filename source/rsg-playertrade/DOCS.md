@@ -263,7 +263,7 @@ No tables and nothing saved by this resource. Requests, sessions and decline coo
 Logs go to `rsg-log` channel `playerinventory`: one **Player trade** summary (names, citizenids, items, weapon serials, cash), plus rsg-inventory **Trade** lines per stack and payment.
 
 ## 14. Locales
-`en` (master), `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. Window labels start with `ui_`. `request_received` takes four `%s`: name, id, accept command, decline command. Set the language with `setr rsg:locale "de"`.
+`en` (master), `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`. Window labels start with `ui_`. `request_received` takes four `%s`: name, id, accept command, decline command. Set the language with `setr rsg:locale "de"`.
 
 ## 15. Server owner guide
 - **Gift-free servers or bound items:** use the blacklists.

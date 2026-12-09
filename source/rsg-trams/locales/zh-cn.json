@@ -1,0 +1,15 @@
+{
+    "tram_blip": "有轨电车",
+    "tram_title": "圣丹尼斯有轨电车",
+    "cmd_help": "显示电车轨道、开启/关闭某条轨道或重置",
+    "cmd_param_track": "轨道（环线）或重置",
+    "cmd_param_state": "开或关",
+    "status_running": "运行中",
+    "status_spawning": "生成中",
+    "status_off": "关",
+    "cmd_reset": "所有电车已移除，它们很快会重新生成",
+    "cmd_bad_track": "未知的轨道。可用：%s",
+    "cmd_bad_state": "使用 on 或 off",
+    "cmd_on": "轨道 %s 已开启，其电车很快会生成",
+    "cmd_off": "轨道 %s 已关闭，其电车已被移除"
+}

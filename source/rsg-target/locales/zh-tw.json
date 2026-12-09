@@ -1,0 +1,11 @@
+{
+    "debug_box": "（除錯）方框",
+    "debug_sphere": "（除錯）球體",
+    "debug_ped": "（除錯）角色",
+    "debug_vehicle": "（除錯）載具",
+    "debug_object": "（除錯）物體",
+    "go_back": "返回",
+    "notify_title": "瞄準",
+    "highlight_on": "已啟用附近目標圖示",
+    "highlight_off": "已停用附近目標圖示"
+}

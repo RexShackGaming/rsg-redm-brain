@@ -1,0 +1,15 @@
+{
+    "tram_blip": "有軌電車",
+    "tram_title": "聖丹尼斯有軌電車",
+    "cmd_help": "顯示電車軌道、開啟/關閉某條軌道或重置",
+    "cmd_param_track": "軌道（環線）或重置",
+    "cmd_param_state": "開或關",
+    "status_running": "執行中",
+    "status_spawning": "生成中",
+    "status_off": "關",
+    "cmd_reset": "所有電車已移除，它們很快會重新生成",
+    "cmd_bad_track": "未知的軌道。可用：%s",
+    "cmd_bad_state": "使用 on 或 off",
+    "cmd_on": "軌道 %s 已開啟，其電車很快會生成",
+    "cmd_off": "軌道 %s 已關閉，其電車已被移除"
+}

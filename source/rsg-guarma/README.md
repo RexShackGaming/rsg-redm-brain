@@ -81,7 +81,7 @@ Drag the ticket office by its title bar. It stays on screen, and the position is
 `/guarmaport <stdenis|guarma> <open|close>` stops or resumes sailings from a port. Admins and the boss of the port's `society` can use it. Closures reset when the resource restarts.
 
 ## Locales
-Included: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru.
+Included: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw.
 
 Set language with `setr rsg:locale <lang>` in `server.cfg` (for example `setr rsg:locale de`).
 

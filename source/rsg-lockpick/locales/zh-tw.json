@@ -1,0 +1,18 @@
+{
+  "title": "撬鎖",
+  "hint_rotate": "轉動撬鎖針",
+  "hint_push": "轉動鎖芯",
+  "hint_cancel": "取消",
+  "picks": "撬鎖針",
+  "condition": "狀態",
+  "unlocked": "已解鎖",
+  "broken": "撬鎖針斷了",
+  "time": "時間",
+  "time_up": "時間到",
+  "need_lockpick": "你需要一根撬鎖針",
+  "lockpick_broke": "你的撬鎖針斷了",
+  "slow_down": "慢一點",
+  "alert_text": "正在撬鎖",
+  "skill_label": "撬鎖",
+  "skill_desc": "更快地開鎖，更少地折斷撬鎖針。"
+}

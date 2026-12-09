@@ -1,0 +1,18 @@
+{
+  "title": "撬锁",
+  "hint_rotate": "转动撬锁针",
+  "hint_push": "转动锁芯",
+  "hint_cancel": "取消",
+  "picks": "撬锁针",
+  "condition": "状态",
+  "unlocked": "已解锁",
+  "broken": "撬锁针断了",
+  "time": "时间",
+  "time_up": "时间到",
+  "need_lockpick": "你需要一根撬锁针",
+  "lockpick_broke": "你的撬锁针断了",
+  "slow_down": "慢一点",
+  "alert_text": "正在撬锁",
+  "skill_label": "撬锁",
+  "skill_desc": "更快地开锁，更少地折断撬锁针。"
+}

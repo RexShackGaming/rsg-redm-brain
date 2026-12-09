@@ -103,7 +103,7 @@ local ok, _, placed = exports['rsg-gizmo']:IsGroupPlacementValid(src, Config.Set
 Commands: `/gizmotest [model]` and `/gizmotestgroup` (admin).
 
 ## Locales
-en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru (`setr rsg:locale "en"`)
+en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw (`setr rsg:locale "en"`)
 
 Support the Project : https://rexshack.tebex.store/
 

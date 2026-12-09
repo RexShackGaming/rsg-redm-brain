@@ -1,0 +1,20 @@
+{
+    "robbery": {
+        "title": "抢劫",
+        "rob": "抢劫",
+        "uncuff": "解开手铐",
+        "need_cuffs": "你需要手铐",
+        "too_far": "太远了",
+        "already_cuffed": "目标已经被铐住了",
+        "target_not_cuffed": "目标没有被铐住",
+        "in_vehicle": "不能抢劫载具中的人",
+        "cooldown": "请稍候再抢劫",
+        "cuffing": "正在铐住目标...",
+        "being_robbed": "你被抢劫了！",
+        "uncuffed_you": "你的手铐被解开了",
+        "uncuffed_other": "你解开了该玩家的手铐",
+        "uncuff_self_help": "自己解开手铐",
+        "broke_free": "你挣脱了！",
+        "not_cuffed": "你没有被铐住"
+    }
+}

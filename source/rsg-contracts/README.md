@@ -66,6 +66,6 @@ end)
 ```
 
 ## Languages
-en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru
+en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw
 
 Support: https://rexshack.tebex.store

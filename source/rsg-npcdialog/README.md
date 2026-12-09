@@ -133,6 +133,6 @@ exports['rsg-npcdialog']:AddQuestProgress(src, 'my_fishing', 'catch', 1)
 ```
 
 ## Locales
-en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru. Set the language with `setr rsg:locale de`. Editor validation errors for badly formed dialogs are in English.
+en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw. Set the language with `setr rsg:locale de`. Editor validation errors for badly formed dialogs are in English.
 
 Support: https://rexshack.tebex.store

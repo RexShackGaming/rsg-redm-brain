@@ -1,0 +1,10 @@
+{
+    "title": "面巾",
+    "cmd_help": "拉起或放下你的面巾",
+    "no_bandana": "你没有戴面巾",
+    "cant_now": "你现在不能这样做",
+    "wait": "慢一点",
+    "up": "面巾已拉起",
+    "down": "面巾已放下",
+    "item_missing": "Config.UseItem 已开启，但物品“%s”在 rsg-core 物品中不存在"
+}

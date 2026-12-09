@@ -20,7 +20,7 @@
 | `server/server.lua` | Useable items, canteen metadata, all validation, thirst, pump registry, commands, exports |
 | `server/versionchecker.lua` | GitHub version check |
 | `install.sql` | `rsg_canteen_pumps` table (only for a manual install) |
-| `locales/*.json` | en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru |
+| `locales/*.json` | en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw |
 
 ## 2. How it works
 - **Tiers:** every item in `Config.Canteens` is a canteen with its own `maxUses` and `thirst`. Uses live in the item metadata (`info.uses`); `info.quality` mirrors the fill level so the inventory shows a bar; `info.dirty` marks unsafe water.
@@ -184,6 +184,6 @@ local ok = exports['rsg-canteen']:ConsumeUse(source)
 
 ### Locales
 
-Language files in `locales/`: `de`, `el`, `en`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. Set the language with `setr rsg:locale "en"`.
+Language files in `locales/`: `de`, `el`, `en`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`. Set the language with `setr rsg:locale "en"`.
 
 <!-- END AUTO-REFERENCE -->

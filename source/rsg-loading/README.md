@@ -73,7 +73,7 @@ Visual settings live in `html/config.json`:
 
 ## Languages
 
-All text lives in the locale files in `locales/`. Included: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`.
+All text lives in the locale files in `locales/`. Included: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`.
 
 - **Loading screen language:** set `Config.Locale` in `config.lua` (the loading screen runs before any Lua, so it can't read the `rsg:locale` convar).
 - **Server console language:** follows rsg-core's `setr rsg:locale "de"` convar (falls back to `ox:locale`).
@@ -191,7 +191,7 @@ rsg-loading/
 ├── config.lua          # language + seasonal themes
 ├── locales/            # locale files (all text)
 │   ├── en.json
-│   └── de.json, el.json, es.json, fr.json, ja.json, nl.json, pl.json, pt-br.json, ro.json, ru.json
+│   └── de.json, el.json, es.json, fr.json, ja.json, nl.json, pl.json, pt-br.json, ro.json, ru.json, zh-cn.json, zh-tw.json
 ├── server/
 │   ├── server.lua      # live server info handover
 │   └── versionchecker.lua

@@ -20,7 +20,7 @@
 | `server/sv_society.lua` | rsg-society integration: job + society per factory, owner/worker grades, earnings account |
 | `client/client.lua` | NPC spawning, `rsg-target` options, NUI bridge, push-to-talk whitelist |
 | `html/index.html`, `style.css`, `script.js` | NUI (house "leather & gold" style, custom HTML dropdowns) |
-| `locales/*.json` | 11 languages, loaded by rsg-core (`@rsg-core/shared/locale.lua`) |
+| `locales/*.json` | 13 languages, loaded by rsg-core (`@rsg-core/shared/locale.lua`) |
 | `install.sql` | Manual schema (identical to the auto-build) |
 | `example_factory.lua` | Reference example (chained cigarette factory); not loaded |
 
@@ -292,6 +292,6 @@ TriggerClientEvent('rsg-factory:client:openAdmin', source, id)
 
 ### Locales
 
-Language files in `locales/`: `de`, `el`, `en`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. Set the language with `setr rsg:locale "en"`.
+Language files in `locales/`: `de`, `el`, `en`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`. Set the language with `setr rsg:locale "en"`.
 
 <!-- END AUTO-REFERENCE -->

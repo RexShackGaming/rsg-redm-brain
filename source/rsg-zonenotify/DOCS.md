@@ -54,7 +54,7 @@ No items, jobs or images are required.
 | `html/journal.js`, `journal.css` | Journal NUI |
 | `html/sounds/` | Put your own `.ogg` / `.mp3` here |
 | `install.sql` | Manual database install |
-| `locales/*.json` | en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru |
+| `locales/*.json` | en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw |
 
 ## 3. How it works
 **Zone check** – every `Config.CheckInterval` ms the client reads the map zone hashes for state, district and town with `_GET_MAP_ZONE_AT_COORDS` (0x43AD8FC02B429D33). When one changes:
@@ -389,7 +389,7 @@ CREATE TABLE IF NOT EXISTS `zonenotify_milestones` (
 Discoveries and claims are cached for **online** characters only and cleared on `RSGCore:Server:OnPlayerUnload` and `playerDropped`. Export lookups for offline characters read the database without caching.
 
 ## 14. Locales
-`locales/*.json` in en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, all with the same keys. English is the master.
+`locales/*.json` in en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw, all with the same keys. English is the master.
 
 | Prefix | Used for |
 |---|---|

@@ -1,0 +1,15 @@
+{
+    "machine": "算命机",
+    "use": "听听你的运势（$%.2f）",
+    "free": "听听你的运势",
+    "busy": "有人正在使用这台机器。",
+    "cooldown": "机器还没准备好。请在 %d 秒后重试。",
+    "noMoney": "你需要 $%.2f 现金。",
+    "unavailable": "算命机不可用。",
+    "tooFar": "靠近机器一些。",
+    "audioFailed": "无法加载语音。你没有被扣费。",
+    "setupFailed": "无法启动机器。你没有被扣费。",
+    "paymentFailed": "无法完成付款。",
+    "slowDown": "请稍候再试。",
+    "coordinates": "算命机坐标已打印在 F8 中。"
+}

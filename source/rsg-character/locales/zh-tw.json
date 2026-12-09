@@ -1,0 +1,518 @@
+{
+    "blips": {
+        "clothing_store": "服裝店",
+        "wardrobe": "衣櫃"
+    },
+    "texts": {
+        "body": "身體",
+        "face": "面部",
+        "hair_beard": "頭髮與鬍鬚",
+        "hair_style": "髮型",
+        "hair_color": "髮色",
+        "beard_style": "鬍鬚樣式",
+        "beard_color": "鬍鬚顏色",
+        "makeup": "化妝",
+        "appearance": "外貌",
+        "skin_tone": "膚色",
+        "eyes": "眼睛",
+        "eyelids": "眼瞼",
+        "eyebrows": "眉毛",
+        "nose": "鼻子",
+        "mouth": "嘴巴",
+        "teeth": "牙齒",
+        "cheekbones": "顴骨",
+        "jaw": "下頜",
+        "ears": "耳朵",
+        "chin": "下巴",
+        "defects": "瑕疵",
+        "hair": "頭髮",
+        "type": "型別",
+        "visibility": "可見度",
+        "color_palette": "調色盤",
+        "color_firstrate": "主色",
+        "nose_curvature": "鼻梁弧度",
+        "up_down": "上 / 下",
+        "left_right": "左 / 右",
+        "upper_lip_height": "上唇高度",
+        "upper_lip_width": "上唇寬度",
+        "upper_lip_depth": "上唇深度",
+        "lower_lip_height": "下唇高度",
+        "lower_lip_width": "下唇寬度",
+        "lower_lip_depth": "下唇深度",
+        "make_up": "化妝",
+        "older": "衰老",
+        "scars": "傷疤型別",
+        "freckles": "雀斑型別",
+        "moles": "痣",
+        "disadvantages": "缺陷",
+        "spots": "斑點",
+        "shadow": "眼影",
+        "color_shadow": "眼影顏色",
+        "color_first_class": "主色調",
+        "blushing_cheek": "腮紅",
+        "blush_id": "腮紅顏色",
+        "blush_c1": "腮紅主色",
+        "lipstick": "口紅型別",
+        "color_lipstick": "口紅顏色",
+        "lipsticks_c1": "口紅主色",
+        "lipsticks_c2": "口紅副色",
+        "eyeliners": "眼線",
+        "eyeliners_id": "眼線顏色",
+        "eyeliners_c1": "眼線主色",
+        "options": "選項",
+        "align": "top-left",
+        "color": "顏色",
+        "size": "大小",
+        "width": "寬度",
+        "height": "高度",
+        "depth": "深度",
+        "waist": "腰部",
+        "chest": "胸部",
+        "distance": "距離",
+        "angle": "角度",
+        "clarity": "清晰度",
+        "creator": "角色建立",
+        "first_menu": {
+            "label_firstname": "名字",
+            "label_lastname": "姓氏",
+            "desc": "你希望別人怎麼稱呼你？",
+            "none": "空",
+            "start": "開始你的旅程",
+            "empty": "請先填寫所有內容",
+            "nationality": "國籍",
+            "birthdate": "出生日期"
+        }
+    },
+    "labels": {
+        "boot_accessories": "靴子配飾",
+        "pants": "褲子",
+        "cloaks": "斗篷",
+        "hats": "帽子",
+        "vests": "馬甲",
+        "chaps": "皮護腿",
+        "shirts_full": "襯衫",
+        "badges": "徽章",
+        "masks": "面具",
+        "spats": "鞋罩",
+        "neckwear": "頸飾",
+        "boots": "靴子",
+        "accessories": "配件",
+        "jewelry_rings_right": "右手戒指",
+        "jewelry_rings_left": "左手戒指",
+        "jewelry_bracelets": "手鐲",
+        "gauntlets": "護手",
+        "neckties": "領帶",
+        "holsters_knife": "刀套",
+        "loadouts": "裝備",
+        "suspenders": "揹帶",
+        "satchels": "挎包",
+        "gunbelts": "槍帶",
+        "belts": "腰帶",
+        "belt_buckles": "腰帶扣",
+        "holsters_left": "左槍套",
+        "holsters_right": "右槍套",
+        "coats": "外套",
+        "coats_closed": "扣起的外套",
+        "ponchos": "斗篷披風",
+        "eyewear": "眼鏡",
+        "gloves": "手套",
+        "holsters_crossdraw": "交叉槍套",
+        "skirts": "裙子",
+        "hair_accessories": "髮飾",
+        "armor": "護甲",
+        "dresses": "連衣裙",
+        "ammunition_belts": "彈藥帶",
+        "gunbelt_ammunition": "槍帶彈藥",
+        "gunbelt_accs": "槍帶配件",
+        "leg_attachments": "腿部配件",
+        "save": "儲存服裝",
+        "clothes": "服裝",
+        "options": "選項",
+        "color": "顏色",
+        "choose": "選擇你的服裝",
+        "wear": "穿上套裝",
+        "wear_desc": "換裝",
+        "delete": "刪除套裝",
+        "delete_desc": "刪除套裝",
+        "shop": "服裝店",
+        "total": "價格",
+        "share": "分享套裝",
+        "share_desc": "向最近的玩家提供一份副本"
+    },
+    "menu_elements": {
+        "head": {
+            "label": "頭部"
+        },
+        "shirts_vests": {
+            "label": "襯衫與馬甲"
+        },
+        "belts_holsters": {
+            "label": "腰帶與槍套"
+        },
+        "coats_outerwear": {
+            "label": "外套與外衣"
+        },
+        "legs": {
+            "label": "腿部"
+        },
+        "foot": {
+            "label": "腳部"
+        },
+        "hands": {
+            "label": "手部"
+        },
+        "belts_satchels": {
+            "label": "腰帶與挎包"
+        },
+        "misc_gear": {
+            "label": "其他裝備"
+        }
+    },
+    "prompts": {
+        "cloakroom_text": "開啟更衣室",
+        "clothing_store_label": "服裝店",
+        "zoom_label": "放大/縮小",
+        "camera_up_label": "鏡頭上/下",
+        "camera_turn_label": "向左/右轉"
+    },
+    "cloack_room_prompt_button": "衣帽間",
+    "save_outfit_1": "儲存套裝",
+    "save_outfit_2_header": "儲存套裝",
+    "save_outfit_2_input_label": "套裝名稱",
+    "invalid_character_name": {
+        "title": "錯誤",
+        "description": "必須以大寫字母開頭。只允許字母、撇號和連字元。"
+    },
+    "loadskin_blocked": {
+        "title": "無法重新載入外貌",
+        "description": "你現在無法這樣做（死亡、被銬、被捆綁、入獄或正在墜落）。"
+    },
+    "missing_character_info": {
+        "title": "錯誤",
+        "description": "需要先填寫你的所有資訊！（名字、姓氏、國籍、出生日期）"
+    },
+    "insufficient_funds": {
+        "title": "資金不足",
+        "description": "你的現金不足"
+    },
+    "creator": {
+        "appearance": {
+            "label": "外貌",
+            "desc": "選擇你的外貌"
+        },
+        "sections": {
+            "look": "外觀",
+            "details": "角色詳情"
+        },
+        "randomize": {
+            "label": "隨機外貌",
+            "desc": "生成新的隨機外貌（每次按下都會重新隨機）"
+        },
+        "clothing": {
+            "label": "服裝",
+            "desc": "選擇你的服裝"
+        },
+        "firstname": {
+            "desc": "選擇你的名字",
+            "input": {
+                "header": "登記",
+                "label": "名字",
+                "placeholder": "Hank"
+            }
+        },
+        "lastname": {
+            "desc": "選擇你的姓氏",
+            "input": {
+                "header": "登記",
+                "label": "姓氏",
+                "placeholder": "Jordan"
+            }
+        },
+        "nationality": {
+            "desc": "選擇你的國籍",
+            "input": {
+                "header": "登記",
+                "label": "國籍",
+                "placeholder": "墨西哥人"
+            }
+        },
+        "birthdate": {
+            "desc": "選擇你的出生日期",
+            "input": {
+                "header": "登記",
+                "label": "出生日期"
+            },
+            "invalid": "出生日期必須在 %s 到 %s 之間"
+        },
+        "male": "男",
+        "female": "女",
+        "confirm": "確認",
+        "select_gender_1": "選擇性別",
+        "select_gender_2": "選擇性別",
+        "photo_tip": "現在截圖"
+    },
+    "clothing_menu": {
+        "category_desc": "該分類的服裝選項",
+        "confirm_purhcase": "確認購買",
+        "remove_all": {
+            "label": "脫下所有服裝",
+            "desc": "脫下所有衣物並恢復預設外觀",
+            "confirm": "脫下所有服裝？"
+        }
+    },
+    "camera_prompt_text": "上/下",
+    "rotate_prompt_text": "左/右",
+    "zoom_prompt_text": "縮放",
+    "group_prompt_text": "RSGCore 角色建立",
+    "logout": {
+        "title": "登出",
+        "help": "儲存並返回角色選擇",
+        "cooldown": "你必須等待一段時間才能再次登出",
+        "dead": "你在死亡或倒地時無法登出",
+        "cuffed": "你在被銬住時無法登出",
+        "jailed": "你在坐牢時無法登出",
+        "combat": "你在戰鬥後無法立即登出"
+    },
+    "charselect": {
+        "title": "選擇角色",
+        "unnamed": "未命名",
+        "empty": {
+            "label": "建立新角色",
+            "desc": "這個欄位是空的 - 在這裡建立一個新角色"
+        },
+        "exploit_dropped": "檢測到角色/許可證不匹配。",
+        "login_failed": {
+            "title": "錯誤",
+            "description": "無法載入你的角色 - 請重試。"
+        },
+        "slot_taken": {
+            "title": "欄位不可用",
+            "desc": "該角色欄位剛剛被佔用 - 請選擇其他欄位。"
+        },
+        "delete": {
+            "confirm_header": "刪除這個角色？",
+            "loading": "正在刪除角色...",
+            "title": "刪除角色",
+            "disabled": "本伺服器已關閉刪除角色功能。",
+            "name_mismatch": "你輸入的名字與該角色不符。未刪除任何內容。",
+            "confirm_name_header": "確認刪除",
+            "confirm_name_label": "輸入 %s 以確認",
+            "pending": "該角色已隱藏，將在 %s 天后永久刪除。如果你想恢復它，請聯絡工作人員。"
+        },
+        "info": {
+            "job": "職業",
+            "birthdate": "出生日期",
+            "nationality": "國籍",
+            "cash": "現金",
+            "unemployed": "無業",
+            "play": "開始遊戲",
+            "delete": "刪除",
+            "create": "建立"
+        },
+        "gender": {
+            "male": "男",
+            "female": "女"
+        },
+        "loading": "正在建立你的角色...",
+        "play_loading": "正在載入你的角色...",
+        "slot": "欄位 %s / %s",
+        "hints": {
+            "browse": "瀏覽",
+            "select": "選擇"
+        }
+    },
+    "spawn": {
+        "title": "你想在哪裡出生？",
+        "subtitle": "選擇一個進入世界的地點",
+        "preset": {
+            "desc": "在這裡出生"
+        },
+        "loading": "正在前往...",
+        "last_location": {
+            "label": "上次位置",
+            "desc": "從你登出的地方繼續"
+        }
+    },
+    "ui": {
+        "back": "返回",
+        "camera": {
+            "rotate": "旋轉",
+            "height": "上/下",
+            "zoom": "縮放",
+            "rotate_left_title": "向左旋轉角色",
+            "rotate_right_title": "向右旋轉角色",
+            "up_title": "鏡頭上移",
+            "down_title": "鏡頭下移",
+            "zoom_in_title": "鏡頭拉近",
+            "zoom_out_title": "鏡頭拉遠",
+            "reset": "重置",
+            "reset_title": "將鏡頭重置為預設"
+        },
+        "cancel": "取消",
+        "confirm": "確認",
+        "day": "日",
+        "month": "月",
+        "year": "年",
+        "required": "此項為必填",
+        "date_range": "日期必須在 %s 到 %s 之間"
+    },
+    "clothing_validation": {
+        "title": "錯誤",
+        "invalid_data": "無效的服裝資料",
+        "invalid_item": "%s 的物品資料無效",
+        "invalid_category": "無效的分類：%s",
+        "invalid_hash": "分類的雜湊無效：%s"
+    },
+    "webhooks": {
+        "common": {
+            "player_field": "玩家",
+            "discord_field": "Discord",
+            "na": "無",
+            "unknown": "未知",
+            "username": "角色日誌"
+        },
+        "character_created": {
+            "title": "角色已建立",
+            "description": "**%s %s** 已在欄位 **%s** 中建立。",
+            "field_citizenid": "公民 ID",
+            "field_gender": "性別",
+            "field_nationality": "國籍",
+            "field_birthdate": "出生日期",
+            "male": "男",
+            "female": "女"
+        },
+        "character_selected": {
+            "title": "已選擇角色",
+            "description": "**%s %s** 登入了公民 ID **%s**。"
+        },
+        "character_logout": {
+            "title": "角色登出",
+            "description": "**%s %s** 登出了公民 ID **%s**。"
+        },
+        "character_deleted": {
+            "title": "角色已刪除",
+            "description": "**%s %s**（公民 ID **%s**）已被刪除。"
+        },
+        "appearance_saved": {
+            "title_initial": "初始外貌已儲存",
+            "description": "公民 ID **%s** 的外貌/服裝已儲存。",
+            "field_citizenid": "公民 ID"
+        },
+        "outfit_purchased": {
+            "title": "已購買套裝",
+            "description": "以 **$%s** 購買了一套服裝。",
+            "field_citizenid": "公民 ID",
+            "field_outfit_name": "套裝名稱"
+        },
+        "admin_action": {
+            "title": "管理員操作",
+            "description": "`/%s` 已用於 `%s`"
+        },
+        "character_purged": {
+            "title": "角色已移除",
+            "description": "**%s %s**（公民 ID **%s**）在寬限期後已被永久移除。"
+        },
+        "character_restored": {
+            "title": "角色已恢復",
+            "description": "公民 ID **%s** 已恢復到欄位 **%s**。"
+        }
+    },
+    "spawn_locations": {
+        "valentine": "瓦倫丁",
+        "rhodes": "羅茲",
+        "saint_denis": "聖丹尼斯",
+        "blackwater": "黑水鎮"
+    },
+    "nationalities": {
+        "american": "美國人",
+        "british": "英國人",
+        "irish": "愛爾蘭人",
+        "scottish": "蘇格蘭人",
+        "welsh": "威爾士人",
+        "french": "法國人",
+        "german": "德國人",
+        "italian": "義大利人",
+        "spanish": "西班牙人",
+        "mexican": "墨西哥人",
+        "dutch": "荷蘭人",
+        "swedish": "瑞典人",
+        "norwegian": "挪威人",
+        "danish": "丹麥人",
+        "polish": "波蘭人",
+        "russian": "俄羅斯人",
+        "chinese": "中國人",
+        "japanese": "日本人",
+        "cuban": "古巴人",
+        "native_american": "美洲原住民",
+        "other": "其他"
+    },
+    "outfit_limit_reached": "你最多隻能儲存 %s 套服裝 - 這套沒有儲存到你的衣櫃",
+    "outfit_delete_confirm": "刪除這套服裝？",
+    "default_outfit_name": "預設",
+    "auto_outfit_name": "套裝 %s",
+    "wardrobe_target": {
+        "label": "開啟衣櫃"
+    },
+    "versioncheck": {
+        "no_local_version": "無法從 fxmanifest.lua 讀取當前資源版本！",
+        "http_failed": "版本檢查失敗（HTTP %s）。請檢查你的網路或 GitHub 連結。",
+        "empty_data": "從 GitHub 收到了空的版本資料。",
+        "latest": "你正在執行最新版本！",
+        "outdated": "已過期！請更新到版本 %s",
+        "download": "下載地址：%s",
+        "newer": "你正在執行的版本（%s）比遠端版本（%s）更新。可能是開發版本？"
+    },
+    "outfit_wear_failed": "無法在這裡穿上那套服裝 - 請使用衣櫃或衣帽間",
+    "name_taken": {
+        "title": "名字已被使用",
+        "description": "已存在同名同姓的角色。請選擇其他名字。"
+    },
+    "admin": {
+        "title": "角色管理",
+        "arg_id": "玩家 ID",
+        "arg_first": "名字",
+        "arg_last": "姓氏",
+        "yes": "是",
+        "no": "否",
+        "player_not_found": "未找到玩家。",
+        "charinfo_help": "顯示角色資訊（僅限管理員）",
+        "resetskin_help": "重置角色外貌，使其下次登入時開啟角色建立（僅限管理員）",
+        "changename_help": "更改角色名字（僅限管理員）",
+        "charinfo": "%s %s | 公民 ID：%s | 欄位：%s | 皮膚：%s | 套裝：%s",
+        "skin_reset_done": "已重置 %s %s 的外貌。他們必須重新登入（/logout）才能開啟角色建立。",
+        "skin_reset_target": "管理員重置了你的外貌。重新登入（/logout）以重新建立。",
+        "name_invalid": "名字無效。請使用首字母大寫的字母；允許撇號和連字元（例如 O'Brien）。",
+        "name_taken": "該名字已被其他角色使用。",
+        "name_changed": "名字已更改為 %s %s。",
+        "name_changed_target": "你的角色名字已更改為 %s %s。",
+        "restorechar_help": "恢復已刪除的角色（僅限管理員）",
+        "deletedchars_help": "列出等待刪除的角色（僅限管理員）",
+        "arg_citizenid": "公民 ID",
+        "restore_not_found": "沒有該公民 ID 的已刪除角色。",
+        "restore_no_slot": "該玩家沒有可用於恢復的空閒角色欄位。",
+        "restored": "角色 %s 已恢復到欄位 %s。",
+        "deleted_none": "沒有等待刪除的角色。",
+        "deleted_line": "%s：%s %s（%s 天后移除）",
+        "addslot_help": "給予玩家額外的角色欄位（僅限管理員）",
+        "setslots_help": "設定玩家的額外角色欄位（僅限管理員）",
+        "charslots_help": "顯示玩家的角色欄位（僅限管理員）",
+        "arg_amount": "要新增的欄位數",
+        "arg_extra": "額外欄位",
+        "slots_invalid": "無效的欄位數。",
+        "slots_changed": "%s %s 現在有 %s 個額外欄位（共 %s 個）。",
+        "slots_changed_target": "你現在有 %s 個角色欄位。使用 /logout 檢視。",
+        "slots_info": "%s %s：%s 個額外欄位，共 %s 個。"
+    },
+    "outfit_share": {
+        "no_player": "附近沒有可以分享的玩家。",
+        "too_far": "該玩家離得太遠了。",
+        "busy": "該玩家正忙。",
+        "sent": "已傳送邀請。正在等待回應...",
+        "prompt": "%s 想與你分享服裝“%s”。新增到你的衣櫃嗎？",
+        "declined": "對方沒有接受這套服裝。",
+        "failed": "無法分享這套服裝（體型不同或衣櫃已滿）。",
+        "done_sender": "服裝已分享。",
+        "done_target": "服裝已新增到你的衣櫃。",
+        "cooldown": "請稍候再分享其他服裝。"
+    }
+}

@@ -51,7 +51,7 @@ rsg-hud/
 ├── html/index.html         NUI markup (HUD, money, settings window)
 ├── html/app.js             Vue apps: money, player HUD, drag/resize edit mode, settings window
 ├── html/styles.css         NUI styles (RDR2 leather and gold theme, no vignette)
-├── locales/*.json          en, de, el, es, fr, it, ja, nl, pl, pt-br, ro, ru
+├── locales/*.json          en, de, el, es, fr, it, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw
 └── stream/                 native HUD / minimap assets
 ```
 
@@ -504,7 +504,7 @@ NUI rules followed: Roboto font, monochrome leather and gold theme, no vignette,
 
 ## 13. Locales
 
-`locales/*.json`: `en` (master), `de`, `el`, `es`, `fr`, `it`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. Every file has the same 161 keys. Set the language with `setr rsg:locale en`. Loaded by rsg-core through `@rsg-core/shared/locale.lua`, used as `locale('key', ...)`.
+`locales/*.json`: `en` (master), `de`, `el`, `es`, `fr`, `it`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`. Every file has the same 161 keys. Set the language with `setr rsg:locale en`. Loaded by rsg-core through `@rsg-core/shared/locale.lua`, used as `locale('key', ...)`.
 
 | Key group | Used for |
 |---|---|

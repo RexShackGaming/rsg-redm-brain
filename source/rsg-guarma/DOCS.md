@@ -114,6 +114,6 @@ Support: https://rexshack.tebex.store
 
 - Items: `boat_ticket`, `guarma_sugar`, `guarma_coffee`, `guarma_rum`, `guarma_cigars`
 - Command: `/guarmaport`
-- Locales: `de`, `el`, `en`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru` (`setr rsg:locale "en"`)
+- Locales: `de`, `el`, `en`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw` (`setr rsg:locale "en"`)
 
 <!-- END AUTO-REFERENCE -->

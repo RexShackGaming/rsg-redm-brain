@@ -53,7 +53,7 @@ end
 ```
 
 ## Languages
-`en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`
+`en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`
 
 ## Credits
 Fonts: Rye and Roboto, loaded from Google Fonts under their own licences.

@@ -1,0 +1,11 @@
+{
+    "debug_box": "（调试）方框",
+    "debug_sphere": "（调试）球体",
+    "debug_ped": "（调试）角色",
+    "debug_vehicle": "（调试）载具",
+    "debug_object": "（调试）物体",
+    "go_back": "返回",
+    "notify_title": "瞄准",
+    "highlight_on": "已启用附近目标图标",
+    "highlight_off": "已禁用附近目标图标"
+}

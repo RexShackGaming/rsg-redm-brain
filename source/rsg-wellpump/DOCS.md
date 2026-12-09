@@ -23,7 +23,7 @@ Dependencies: `rsg-core`, `rsg-inventory`, `rsg-target`, `rsg-gizmo`, `oxmysql`.
 | `server/server.lua` | Pumps, database and migration, placement, fill and pack, bucket API, exports |
 | `client/client.lua` | Pump props and targets, rsg-gizmo placement, fill animation, `PlayFill` export |
 | `install.sql` | Manual database install (only when `AutoDatabase = false`) |
-| `locales/*.json` | en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru |
+| `locales/*.json` | en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw |
 
 ## 2. How it works
 - A player uses `Config.Item` (or an item in `Config.ExtraItems`). The server checks the per-player limit and tells the client to start rsg-gizmo. After placing, the client plays a short animation and asks the server to save the pump. The server re-validates the spot (`IsPlacementValid`, spacing, limit), takes one pump item and inserts the row.

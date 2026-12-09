@@ -16,7 +16,7 @@
 - [**rsg-target**](https://github.com/Rexshack-RedM/rsg-target) 🎯 *(bars, sharing)*  
 - [**rsg-inventory**](https://github.com/Rexshack-RedM/rsg-inventory) 🎒 *(item use integration)*  
 
-**Locales:** `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`  
+**Locales:** `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`  
 **License:** GPL‑3.0  
 
 ---
@@ -143,7 +143,7 @@ coffee  = { name = 'coffee',  label = 'Cup of Coffee',      weight = 80,  type =
 ---
 
 ## 🌍 Locales
-Included: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`  
+Included: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`  
 Loaded automatically by rsg-core. Set the language with `setr rsg:locale de` in `server.cfg`.
 
 ---

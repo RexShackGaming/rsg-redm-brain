@@ -160,7 +160,7 @@ exports['rsg-crafting']:SendCraftingLog(type, title, desc, src?, fields?)
 
 ## Locales
 All player-facing, UI and Discord log text lives in `locales/*.json` (loaded by rsg-core). Included languages:
-`en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`.
+`en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`.
 
 Set the language in server.cfg, e.g. `setr rsg:locale de` (falls back to `ox:locale`, then `en`). To add another language, copy `en.json`, translate the values and keep every `%s` placeholder. Category tab names are translated through `Config.Categories` (add a `category_*` key to every locale file); a category without an entry shows its own name from `shared/config.lua`.
 

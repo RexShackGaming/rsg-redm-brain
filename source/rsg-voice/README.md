@@ -19,7 +19,7 @@ Proximity voice for **RSG Framework (RedM)**, built on RedM's native Mumble voic
 - **Radio channels** (voice only): other resources (such as `rsg-radio`) put players on a frequency with the server exports `JoinRadio` / `LeaveRadio`. Hold **O** to transmit; everyone on the channel hears you at full volume at any distance, and people next to you still hear you speak. Radio traffic shows as a green `RADIO <freq>` tag on the HUD, with a squelch burst when a transmission starts and ends and a low static hiss while someone transmits.
 - **Exports** (client and server) so other resources can read talking/range/party state and mute players, e.g. rsg-prison or rsg-hanging.
 - **State bag**: `Player(src).state.voiceRange` holds each player's current range.
-- **rsg-core** notifications, callbacks and locales in 11 languages: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru. No ox_lib needed.
+- **rsg-core** notifications, callbacks and locales in 13 languages: en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw. No ox_lib needed.
 - Leather & gold themed UI, no vignette.
 
 ---
@@ -45,7 +45,7 @@ setr voice_useNativeAudio true
 setr voice_use3dAudio true
 setr voice_useSendingRangeOnly true
 
-# Language (en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru)
+# Language (en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw)
 setr rsg:locale en
 
 ensure oxmysql
@@ -251,7 +251,7 @@ local range = Player(serverId).state.voiceRange
 
 Locale files are in `locales/*.json`. Set the server language with `setr rsg:locale <code>` (falls back to `ox:locale`, then `en`).
 
-Supported languages: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`.
+Supported languages: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`.
 
 ---
 

@@ -28,7 +28,7 @@ No ox_lib and no ox_target are needed.
 - Limited-use buckets: each use takes one charge and the last one gives back an empty bucket. The uses left show in the item description.
 - Exports for other resources: fill a bucket, use a bucket, read its uses (see [DOCS.md](DOCS.md)).
 - Imports pumps placed by the old rsg-farming and rsg-ranch pumps automatically, once.
-- Fully localised in 11 languages (en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru).
+- Fully localised in 13 languages (en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw).
 - Server-side checks on everything: distance, ownership, inventory space and action timers that stop players skipping animations. Citizenids are never sent to clients.
 
 ## Installation
@@ -102,6 +102,6 @@ See [DOCS.md](DOCS.md) for every export, including the take / commit / refund ve
 
 ## Locales
 
-`en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. Set the language with `setr rsg:locale de`.
+`en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`. Set the language with `setr rsg:locale de`.
 
 Support: https://rexshack.tebex.store

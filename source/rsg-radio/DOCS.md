@@ -55,7 +55,7 @@ Requires rsg-core 3.0.3+, rsg-inventory and **rsg-voice 3.1.3+** (3.1.3 binds th
 | `client/client.lua` | Command, NUI focus with push-to-talk whitelist, NUI callbacks that forward to the server, HUD, volume/mute and signal hand-over to rsg-voice, hogtied report, interference zones, handheld prop and animation |
 | `html/index.html` | Tuning panel and HUD (NUI): frequency tuner, search, favorites, recents, channel list, volume, compact mode, drag-to-move, staff panel |
 | `installation/shared_items.lua` | Item lines for manual install (`Config.RegisterItem = false`): `radio` and the optional `radio_battery` |
-| `locales/*.json` | en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru (identical keys) |
+| `locales/*.json` | en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw (identical keys) |
 | `CHANGELOG.md` | Version history |
 
 ## 3. Installation
@@ -361,7 +361,7 @@ Other points:
 
 ## 13. Localisation
 
-Locale files in `locales/` (`en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`), all with the same keys. Language: `setr rsg:locale en`. Loaded through rsg-core (`@rsg-core/shared/locale.lua`).
+Locale files in `locales/` (`en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`), all with the same keys. Language: `setr rsg:locale en`. Loaded through rsg-core (`@rsg-core/shared/locale.lua`).
 
 | Key | English |
 |---|---|

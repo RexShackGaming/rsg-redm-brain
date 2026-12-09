@@ -63,7 +63,7 @@ end)
 ```
 
 ## Locales
-en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru. Set with `setr rsg:locale "de"`.
+en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw. Set with `setr rsg:locale "de"`.
 
 ## Support
 Support: https://rexshack.tebex.store
