@@ -1,6 +1,26 @@
 WeaponDefinitionCatalog = WeaponDefinitionCatalog or {}
 
 WeaponDefinitionCatalog.ammunition = {
+    ammo_dynamite_volatile = {
+        id = "ammo_dynamite_volatile",
+        kind = "ammunition",
+        itemName = "ammo_dynamite_volatile",
+        label = "Dynamite - Volatile",
+        nativeAmmoName = "AMMO_DYNAMITE_VOLATILE",
+        maxTotal = 8,
+        stackable = true,
+        tags = { "throwable", "volatile" }
+    },
+    ammo_molotov_volatile = {
+        id = "ammo_molotov_volatile",
+        kind = "ammunition",
+        itemName = "ammo_molotov_volatile",
+        label = "Fire Bottle - Volatile",
+        nativeAmmoName = "AMMO_MOLOTOV_VOLATILE",
+        maxTotal = 8,
+        stackable = true,
+        tags = { "throwable", "volatile" }
+    },
     ammo_rifle_elephant = {
         id = "ammo_rifle_elephant",
         kind = "ammunition",

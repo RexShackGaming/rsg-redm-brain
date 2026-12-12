@@ -42,6 +42,15 @@ function WeaponGunStore.Build(config,definitions)
         end
         for key,definition in pairs(definitions[group]) do
             local setting=config[group][key]
+            if group=='ammunition' and (key=='ammo_dynamite_volatile' or key=='ammo_molotov_volatile') then
+                if not (WeaponNativeThrowablePolicy and WeaponNativeThrowablePolicy.VolatileEnabled
+                    and WeaponNativeThrowablePolicy.VolatileEnabled()) then
+                    setting=false
+                elseif setting==nil then
+                    local regular=config.ammunition[key:gsub('_volatile$','')]
+                    setting=type(regular)=='table' and {price=regular.price,rounds=1} or false
+                end
+            end
             if setting==nil then return Error('Missing gun store price: '..key) end
             local arrows=WeaponRegularArrowPolicy and WeaponRegularArrowPolicy.Enabled()
             local knives=WeaponNativeThrowablePolicy and WeaponNativeThrowablePolicy.KnivesEnabled and WeaponNativeThrowablePolicy.KnivesEnabled()

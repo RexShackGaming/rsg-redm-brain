@@ -1,8 +1,8 @@
 # feather-weapons
 
-Version 0.28.1. The official weapon system for Feather framework.
+Version 0.29.0. The official weapon system for Feather framework.
 
-Current version **0.28.1** uses the shared life-state contract in Medical **0.2.0**. Pair it with Inventory **0.21.0** and Shops **0.6.1**. Accepted utility commerce/defaults and all current throwable quantity types are
+Version **0.29.0** enables Volatile Dynamite and Volatile Fire Bottles by default. Pair it with Inventory **0.23.0**, Medical **0.2.0**, and Shops **0.6.1**. Catalog display names match shop definitions and the recipe seed. Ammunition
 
 Source: https://github.com/FeatherFramework/feather-weapons
 
@@ -202,7 +202,7 @@ Source: https://github.com/FeatherFramework/feather-weapons
 
 **shared/equipment/throwables/native_throwable_item.lua:** `WeaponNativeThrowableItem.Prepare(snapshot,catalog,identity,intent)`, `WeaponNativeThrowableItem.Validate(metadata,catalog)`, `WeaponNativeThrowableItem.Build(catalog,options)`, `WeaponNativeThrowableItem.Assigned(snapshot,catalog,identity,limits)`, `WeaponNativeThrowableItem.AssignedUnits(snapshot,catalog,identity,limits)`, `WeaponNativeThrowableItem.AssignedQuantity(snapshot,catalog,identity,limits,definitionId)`, `WeaponNativeThrowableItem.PrepareUnits(snapshot,catalog,identity,intent)`, `WeaponNativeThrowableItem.Recovered(before,after,receipt,catalog,identity,limits)`
 
-**shared/equipment/throwables/native_throwable_policy.lua:** `WeaponNativeThrowablePolicy.ExtendedProfiles()`, `WeaponNativeThrowablePolicy.KnivesEnabled()`, `WeaponNativeThrowablePolicy.QuantityProfile(catalog,id)`, `WeaponNativeThrowablePolicy.QuantityEnabled()`, `WeaponNativeThrowablePolicy.UnitsEnabled()`, `WeaponNativeThrowablePolicy.Enabled()`, `WeaponNativeThrowablePolicy.Resolve(catalog)`, `WeaponNativeThrowablePolicy.Preview(catalog,firearmRegistry)`, `WeaponNativeThrowablePolicy.RegistryFromLimits(catalog,limits)`
+**shared/equipment/throwables/native_throwable_policy.lua:** `WeaponNativeThrowablePolicy.VolatileEnabled()`, `WeaponNativeThrowablePolicy.ExtendedProfiles()`, `WeaponNativeThrowablePolicy.KnivesEnabled()`, `WeaponNativeThrowablePolicy.QuantityProfile(catalog,id)`, `WeaponNativeThrowablePolicy.QuantityEnabled()`, `WeaponNativeThrowablePolicy.UnitsEnabled()`, `WeaponNativeThrowablePolicy.Enabled()`, `WeaponNativeThrowablePolicy.Resolve(catalog)`, `WeaponNativeThrowablePolicy.Preview(catalog,firearmRegistry)`, `WeaponNativeThrowablePolicy.RegistryFromLimits(catalog,limits)`
 
 **shared/equipment/utility/native_advanced_camera_policy.lua:** `WeaponNativeAdvancedCameraPolicy.Resolve(def)`
 

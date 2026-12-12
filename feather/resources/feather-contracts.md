@@ -1,6 +1,6 @@
 # feather-contracts
 
-Version 0.2.0. Authoritative payable obligations for the Feather Framework
+Version 0.2.1. Authoritative payable obligations for the Feather Framework
 
 Authoritative payable obligations for the Feather Framework: invoices, bills, fines, rent, taxes, court awards and similar debts, with their lifecycle and settlement through Feather Economy.
 

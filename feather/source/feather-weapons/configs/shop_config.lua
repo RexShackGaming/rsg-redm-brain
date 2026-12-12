@@ -113,6 +113,9 @@ WeaponStoreConfig = {
         ammo_bolas_intertwined = { price = 1.00, rounds = 1 },
         ammo_dynamite = { price = 5.00, rounds = 1 },
         ammo_molotov = { price = 1.00, rounds = 1 },
+        -- Enabled by default. Explicit feather_volatile_throwables=0 hides these offers.
+        ammo_dynamite_volatile = { price = 5.00, rounds = 1 },
+        ammo_molotov_volatile = { price = 1.00, rounds = 1 },
         ammo_poisonbottle = { price = 3.00, rounds = 1 },
         ammo_tomahawk_ancient = { price = 1.00, rounds = 1 },
     },

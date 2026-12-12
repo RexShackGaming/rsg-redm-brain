@@ -1,9 +1,7 @@
 # Feather Weapons
 
-Current version **0.28.1** uses the shared life-state contract in Medical
-**0.2.0**. Pair it with Inventory **0.21.0** and Shops **0.6.1**.
-Accepted utility commerce/defaults and all current throwable quantity types are
-covered by this release. Unverified pickup conversions remain disabled.
+Version **0.29.0** enables Volatile Dynamite and Volatile Fire Bottles by
+default. Pair it with Inventory **0.23.0**, Medical **0.2.0**, and Shops **0.6.1**.
 
 Catalog display names match shop definitions and the recipe seed. Ammunition
 uses `Type - Variant` names with short descriptions. `python scripts/build_item_catalog.py --check` rejects name drift and stale generated SQL; existing Inventory startup

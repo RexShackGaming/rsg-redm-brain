@@ -347,6 +347,14 @@ local function commit(request,method)
     if unitSpend and unitSpends[request.context.actorSource]==unitSpend then unitSpends[request.context.actorSource]=nil end
     if bound then bound.providerOutcome=ok and type(result)=='table' and (result.ok==true and 'confirmed' or result.ok==false and 'refused') or 'uncertain' end
     local value,reason=runtime.Complete(request.context,ok and result or {ok=false})
+    if method=='MutateCharacterAmmunition' and not value then
+        local providerError=type(result)=='table' and result.error
+        local code=type(providerError)=='table' and providerError.code
+        local outcome=not ok and 'exception' or type(result)=='table'
+            and (result.ok==true and 'acknowledged' or 'refused') or 'invalid_response'
+        print(('[WeaponAmmoTransfer] source=%s provider=%s code=%s runtime=%s'):format(
+            tostring(request.context.actorSource),outcome,tostring(code or 'none'),tostring(reason)))
+    end
     if value and bound and loadouts[request.context.actorSource]==bound and bound.epoch==request.context.runtimeEpoch then
         if unitSpend then
             local snapshot=result.value.throwableUnitsSnapshot

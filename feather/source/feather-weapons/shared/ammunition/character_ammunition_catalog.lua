@@ -109,7 +109,10 @@ function WeaponCharacterAmmoCatalog.Build(catalog,policy)
             local id=profile.ammunitionId
             if policy[id]~=nil then
                 local accepted=WeaponNativeThrowablePolicy.QuantityProfile(catalog,profile.definitionId)
-                if not accepted or policy[id]~=profile.capacity or nativeOwners[profile.nativeAmmoName] then return nil,'unsupported_extended_throwable_policy' end
+                local ammo=catalog.ammunition[id]
+                if not accepted or not ammo or ammo.id~=id or ammo.itemName~=id
+                    or ammo.nativeAmmoName~=profile.nativeAmmoName or ammo.maxTotal~=profile.capacity
+                    or policy[id]~=profile.capacity or nativeOwners[profile.nativeAmmoName] then return nil,'unsupported_extended_throwable_policy' end
                 result.names[id]=profile.nativeAmmoName;result.limits[id]=profile.capacity;nativeOwners[profile.nativeAmmoName]=id
                 result.extendedThrowableContract=1
             end

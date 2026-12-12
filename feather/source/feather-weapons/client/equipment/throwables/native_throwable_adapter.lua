@@ -13,7 +13,7 @@ function WeaponNativeThrowableAdapter.Scoped(ped,identity,current,sealed,catalog
         local extra={}
         if registry.extendedThrowableContract==1 then
             for _,profile in ipairs(WeaponNativeThrowablePolicy.ExtendedProfiles()) do
-                if registry.limits[profile.ammunitionId] then
+                if not profile.companion and registry.limits[profile.ammunitionId] then
                     local owner;owner,why=WeaponNativeThrowableAdapter.Scoped(ped,identity,current,sealed,catalog,registry,nil,profile.definitionId)
                     if not owner then return nil,why end
                     owners[#owners+1]=owner;extra[profile.ammunitionId]=owner
@@ -155,11 +155,19 @@ function WeaponNativeThrowableAdapter.Scoped(ped,identity,current,sealed,catalog
             for id,n in pairs(a) do if b[id]~=n then return false end end
             for id,n in pairs(b) do if a[id]~=n then return false end end;return true
         end
+        local ownedTypes={[ammoId]=ammo}
+        local companion
+        local companionId=knifeMode and 'ammo_throwing_knives_poison'
+            or (ammoId=='ammo_dynamite' or ammoId=='ammo_molotov') and ammoId..'_volatile'
+        if companionId and registry.limits[companionId] then
+            local id=companionId
+            local hash=joaat(registry.names[id])
+            ownedTypes[id]=hash
+            companion={id=id,read=function() return GetPedAmmoByType(ped,hash) end}
+        end
         return WeaponThrowableQuantityOwner.New({current=function() return valid(identity) end,
             quantity=quantity,find=inventoryGuid,sealed=sealed,
-            extraQuantity=knifeMode and registry.limits.ammo_throwing_knives_poison and function()
-                return GetPedAmmoByType(ped,joaat('AMMO_THROWING_KNIVES_POISON'))
-            end or nil,
+            companion=companion,
             allow=permissions.Allow,suppress=permissions.Suppress,restorePermissions=permissions.Restore,
             materialize=function()
                 local before=native.Read(ped,true)
@@ -176,10 +184,6 @@ function WeaponNativeThrowableAdapter.Scoped(ped,identity,current,sealed,catalog
                     local removed=Citizen.InvokeNative(0x3E4E811480B3AE79,1,found.raw,1,joaat('REMOVE_REASON_CLIENT_PURGED'))
                     if not yes(removed) or inventoryGuid()~=false or present() or anyVisible() then return false end
                 elseif handle and (present() or anyVisible()) then return false end
-                local ownedTypes={[ammoId]=ammo}
-                if knifeMode and registry.limits.ammo_throwing_knives_poison then
-                    ownedTypes.ammo_throwing_knives_poison=joaat('AMMO_THROWING_KNIVES_POISON')
-                end
                 for id,hash in pairs(ownedTypes) do
                     local remaining=GetPedAmmoByType(ped,hash)
                     if type(remaining)~='number' or remaining<0 or remaining>before[id] then return false end

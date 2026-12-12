@@ -16,16 +16,19 @@ function WeaponThrowableQuantityOwner.New(api,catalog,identity,limits,definition
     local profile,why=WeaponNativeThrowablePolicy.QuantityProfile(catalog,definitionId)
     if not profile then return nil,why end
     local ammoId,capacity=profile.ammunition.id,profile.ammunition.maxTotal
+    local companion=api.companion
+    local companionId=companion and companion.id
     local phase,handle,baseline,reason='idle',nil,nil,nil
     local pickupAllowed
     local Q={}
     local function count() local n=api.quantity();return type(n)=='number' and n%1==0 and n>=0 and n<=capacity and n or nil end
     local function extra()
-        if not api.extraQuantity then return 0 end
-        local n=api.extraQuantity();return type(n)=='number' and n%1==0 and n>=0 and n<=8 and n or nil
+        if not companion then return 0 end
+        local n=companion.read()
+        return type(n)=='number' and n%1==0 and n>=0 and n<=limits[companionId] and n or nil
     end
     local function funded(value)
-        return value.pools[ammoId]+(api.extraQuantity and value.pools.ammo_throwing_knives_poison or 0)
+        return value.pools[ammoId]+(companion and value.pools[companionId] or 0)
     end
     local function fail(why) phase='retained';reason=why;return nil,why end
     local function pickupPermission(n)
@@ -89,7 +92,7 @@ function WeaponThrowableQuantityOwner.New(api,catalog,identity,limits,definition
         if phase=='released' then return true end
         local sealed=api.sealed()
         if not sealed or not api.current() or count()~=sealed.pools[ammoId]
-            or api.extraQuantity and extra()~=sealed.pools.ammo_throwing_knives_poison then return fail('quantity_seal_required') end
+            or companion and extra()~=sealed.pools[companionId] then return fail('quantity_seal_required') end
         phase='releasing'
         if not api.remove(handle) or count()~=0 or extra()~=0 or api.find()~=false or not api.restorePermissions() then
             return fail('quantity_cleanup_unconfirmed')
@@ -100,7 +103,10 @@ function WeaponThrowableQuantityOwner.New(api,catalog,identity,limits,definition
         return {phase=phase,reason=reason,ammunitionId=ammoId,quantityMode=true,guidCaptured=handle~=nil,revision=baseline and baseline.revision,
             recoveryEnabled=profile.recoveryVerified~=false,
             fundedQuantity=baseline and baseline.pools[ammoId],observedQuantity=count(),pickupAllowed=pickupAllowed,
-            poison=api.extraQuantity and {fundedQuantity=baseline and baseline.pools.ammo_throwing_knives_poison,observedQuantity=extra()} or nil}
+            companion=companion and {ammunitionId=companionId,
+                fundedQuantity=baseline and baseline.pools[companionId],observedQuantity=extra()} or nil,
+            poison=companionId=='ammo_throwing_knives_poison'
+                and {fundedQuantity=baseline and baseline.pools[companionId],observedQuantity=extra()} or nil}
     end
     return Q
 end
@@ -112,6 +118,11 @@ end,false) end
 if type(RegisterCommand)=='function' then RegisterCommand('weaponThrowableQuantityStatus',function()
     local types={};for id,owner in pairs(activeTypes) do
         local value=owner.Status()
+        if value.companion and value.companion.ammunitionId~='ammo_throwing_knives_poison' then
+            local companion=value.companion
+            types[companion.ammunitionId]={phase=value.phase,revision=value.revision,recoveryEnabled=false,
+                fundedQuantity=companion.fundedQuantity,observedQuantity=companion.observedQuantity}
+        end
         types[id]={phase=value.phase,fundedQuantity=value.fundedQuantity,observedQuantity=value.observedQuantity,
             revision=value.revision,recoveryEnabled=value.recoveryEnabled}
     end

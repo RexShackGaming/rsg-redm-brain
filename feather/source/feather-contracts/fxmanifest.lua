@@ -6,7 +6,7 @@ lua54 'yes'
 description 'Authoritative payable obligations for the Feather Framework'
 author 'Feather Framework'
 name 'feather-contracts'
-version '0.2.0'
+version '0.2.1'
 
 shared_script 'shared/results.lua'
 

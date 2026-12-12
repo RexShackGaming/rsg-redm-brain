@@ -13,9 +13,19 @@ local extended={
  {'throwable_molotov','ammo_molotov','WEAPON_THROWN_MOLOTOV','AMMO_MOLOTOV',8},
  {'throwable_poisonbottle','ammo_poisonbottle','WEAPON_THROWN_POISONBOTTLE','AMMO_POISONBOTTLE',8},
 }
+function WeaponNativeThrowablePolicy.VolatileEnabled()
+    return WeaponNativeThrowablePolicy.QuantityEnabled() and GetConvarInt('feather_volatile_throwables',1)==1
+end
 function WeaponNativeThrowablePolicy.ExtendedProfiles()
     local result={}
     for i,row in ipairs(extended) do result[i]={definitionId=row[1],ammunitionId=row[2],nativeWeaponName=row[3],nativeAmmoName=row[4],capacity=row[5]} end
+    if WeaponNativeThrowablePolicy.VolatileEnabled() then
+        for _,profile in ipairs({result[6],result[7]}) do
+            result[#result+1]={definitionId=profile.definitionId,ammunitionId=profile.ammunitionId..'_volatile',
+                nativeWeaponName=profile.nativeWeaponName,nativeAmmoName=profile.nativeAmmoName..'_VOLATILE',
+                capacity=8,companion=true}
+        end
+    end
     return result
 end
 function WeaponNativeThrowablePolicy.KnivesEnabled()

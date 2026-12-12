@@ -1,8 +1,11 @@
 Config={NativeAlphaRuntime=true,CharacterAmmunitionEnabled=true,CharacterAmmoTransportEnabled=true,
  NativeAlphaLifecycleWearEnabled=true,AmmunitionPools={enabled=false}}
 GetConvar=function(n,d) return n=='feather_throwable_quantities' and '1' or d end
-GetConvarInt=function(n,d) return (n=='feather_throwable_quantities' or n=='feather_throwing_knife_quantities'
- or arg and arg[2]=='poison-fixture' and n=='feather_poison_knives') and 1 or d end
+GetConvarInt=function(n,d)
+ if n=='feather_volatile_throwables' and (not arg or arg[2]~='volatile-fixture') then return 0 end
+ return (n=='feather_throwable_quantities' or n=='feather_throwing_knife_quantities'
+  or arg and arg[2]=='poison-fixture' and n=='feather_poison_knives') and 1 or d
+end
 for _,p in ipairs({'shared/ammunition/throwable_mode.lua','shared/constants.lua','shared/definitions/ammunition.lua','shared/definitions/weapons.lua',
  'shared/ammunition/character_ammunition.lua','shared/ammunition/character_ammunition_catalog.lua','shared/ammunition/character_ammunition_policy.lua',
  'shared/equipment/throwables/native_throwable_policy.lua','shared/equipment/throwables/native_throwable_item.lua','client/ammunition/character_ammunition_native.lua',
@@ -14,7 +17,9 @@ local native,entries,permissions={},{},{}
 for _,name in pairs(registry.names) do native[name]=0 end
 local lastModel,grants,removed,writes=42,0,0,0
 local modelIds={WEAPON_THROWN_TOMAHAWK=42,WEAPON_THROWN_THROWING_KNIVES=43}
-for i,profile in ipairs(WeaponNativeThrowablePolicy.ExtendedProfiles()) do modelIds[profile.nativeWeaponName]=43+i end
+for i,profile in ipairs(WeaponNativeThrowablePolicy.ExtendedProfiles()) do
+ if not profile.companion then modelIds[profile.nativeWeaponName]=43+i end
+end
 joaat=function(n) return modelIds[n] or n end
 PlayerPedId=function() return 7 end;DoesEntityExist=function() return true end
 HasPedGotWeapon=function(_,model) return entries[model]==true end
@@ -43,7 +48,7 @@ for id in pairs(registry.limits) do baseline.pools[id]=0 end
 baseline.pools.ammo_tomahawk_regular=3;baseline.pools.ammo_throwing_knives_regular=2
 local sealed
 local root=assert(WeaponNativeThrowableAdapter.Scoped(7,identity,function() return true end,function() return sealed end,WeaponDefinitionCatalog,registry))
-if arg and (arg[2]=='poison-fixture' or arg[2]=='extended-fixture') then
+if arg and (arg[2]=='poison-fixture' or arg[2]=='extended-fixture' or arg[2]=='volatile-fixture') then
  return {root=root,baseline=baseline,native=native,entries=entries,permissions=permissions,copy=copy,
   seal=function(v) sealed=v end,counters=function() return grants,removed,writes end}
 end

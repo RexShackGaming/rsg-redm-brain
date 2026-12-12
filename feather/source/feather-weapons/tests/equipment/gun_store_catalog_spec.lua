@@ -15,6 +15,27 @@ dofile(root..'/server/services/commerce/gun_store_catalog.lua')
 local function copy(v) if type(v)~='table' then return v end;local t={};for k,x in pairs(v) do t[k]=copy(x) end;return t end
 local baseline=copy(WeaponStoreConfig)
 local function build(c) return WeaponGunStore.Build(c or copy(baseline),WeaponDefinitionCatalog) end
+do
+    dofile(root..'/shared/equipment/throwables/native_throwable_policy.lua')
+    Config.NativeThrowableQuantityContract=1
+    local function offered(c)
+        local result=build(c)
+        assert(result.ok,result.message)
+        local offers={}
+        for _,offer in ipairs(result.value.stores[1].offers) do offers[offer.itemName]=offer end
+        return offers
+    end
+    assert(offered().ammo_dynamite_volatile.unitPrice==500)
+    assert(offered().ammo_molotov_volatile.unitPrice==100)
+    local older=copy(baseline)
+    older.ammunition.ammo_dynamite_volatile=nil
+    assert(offered(older).ammo_dynamite_volatile.unitPrice==500)
+    GetConvarInt=function(name,default) if name=='feather_volatile_throwables' then return 0 end;return default end
+    assert(not offered().ammo_dynamite_volatile and not offered().ammo_molotov_volatile)
+    GetConvarInt=function(_,default) return default end
+    Config.NativeThrowableQuantityContract=0
+    WeaponNativeThrowablePolicy=nil
+end
 local result=build();assert(result.ok,result.message)
 local shop=result.value.stores[1];assert(#shop.offers==111)
 local ids,items={},{}

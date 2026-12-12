@@ -106,6 +106,12 @@ function WeaponCharacterAmmoDispatch.New(api)
         if state.phase~=before then return err('dispatch_lifecycle_changed') end
         if api.enabled()~=true then return freeze(source,state,'dispatch_disabled') end
         if not ok or type(result)~='table' or not result.ok then
+            if method=='Transfer' then
+                local detail=type(result)=='table' and result.error
+                local code=type(detail)=='table' and detail.code
+                print(('[WeaponAmmoTransfer] source=%s dispatch=%s'):format(
+                    tostring(source),tostring(code or (ok and 'invalid_response' or 'exception'))))
+            end
             return freeze(source,state,'dispatch_'..method..'_failed')
         end
         if not same(state,result.value) or result.value.phase~=to then return freeze(source,state,'dispatch_ack_mismatch') end

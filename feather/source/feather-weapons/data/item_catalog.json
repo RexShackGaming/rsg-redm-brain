@@ -122,9 +122,33 @@
       "instance_mode": "stack"
     },
     {
+      "name": "ammo_dynamite_volatile",
+      "display_name": "Dynamite - Volatile",
+      "description": "Volatile dynamite for throwing.",
+      "max_quantity": 100,
+      "max_stack_size": 100,
+      "weight": 0.1,
+      "usable": 1,
+      "category_id": 2,
+      "type": "item_ammo",
+      "instance_mode": "stack"
+    },
+    {
       "name": "ammo_molotov",
       "display_name": "Fire Bottle - Regular",
       "description": "Incendiary bottles for throwing.",
+      "max_quantity": 100,
+      "max_stack_size": 100,
+      "weight": 0.1,
+      "usable": 1,
+      "category_id": 2,
+      "type": "item_ammo",
+      "instance_mode": "stack"
+    },
+    {
+      "name": "ammo_molotov_volatile",
+      "display_name": "Fire Bottle - Volatile",
+      "description": "Volatile fire bottles for throwing.",
       "max_quantity": 100,
       "max_stack_size": 100,
       "weight": 0.1,

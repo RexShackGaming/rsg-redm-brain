@@ -169,7 +169,10 @@ function WeaponCharacterAmmoClientBindings.Readiness(owner)
         end,
     })
     RegisterNetEvent('feather-weapons:client:character-ammo-ready',function(id,identity,ok,reason)
-        handshake.Reply(id,identity,ok,reason,source==65535)
+        local accepted, refusal = handshake.Reply(id,identity,ok,reason,source==65535)
+        if accepted and ok==false then
+            print(('[feather-weapons] native readiness refused: %s'):format(tostring(refusal or 'unknown')))
+        end
     end)
     CreateThread(function()
         while not stopped and Config.CharacterAmmunitionEnabled==true

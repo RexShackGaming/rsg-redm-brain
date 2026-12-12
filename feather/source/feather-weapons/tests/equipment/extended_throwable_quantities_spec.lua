@@ -5,8 +5,12 @@ assert(#profiles==8)
 local registry=assert(WeaponCharacterAmmoPolicy.Build(WeaponDefinitionCatalog))
 local ammunitionCount=0
 for id in pairs(WeaponDefinitionCatalog.ammunition) do
+ if id=='ammo_dynamite_volatile' or id=='ammo_molotov_volatile' then
+  assert(not registry.names[id] and not registry.limits[id],'explicit opt-out excludes volatile pools')
+ else
  assert(registry.names[id] and registry.limits[id],'current catalog ammunition has a native quantity policy: '..id)
  ammunitionCount=ammunitionCount+1
+ end
 end
 assert(ammunitionCount==43)
 local baseline=fixture.baseline
@@ -59,3 +63,27 @@ for _,profile in ipairs(profiles) do
  assert(accepted and reason=='quantity_declined' and accepted.pools[id]==0)
 end
 print('PASS remaining quantity pickup protocol: exact type binding and zero-credit acknowledgements keep every client/server pool active')
+
+arg[2]='volatile-fixture'
+local staged=dofile('tests/equipment/regular_knife_carriers_spec.lua')
+arg[2]=nil
+local funded=staged.baseline
+funded.pools.ammo_tomahawk_regular=0
+funded.pools.ammo_throwing_knives_regular=0
+funded.pools.ammo_dynamite=1
+funded.pools.ammo_dynamite_volatile=8
+funded.pools.ammo_molotov_volatile=1
+assert(staged.root.Create(funded))
+assert(staged.counters()==2,'funded companion pools must share one carrier per family')
+staged.native.AMMO_DYNAMITE=1
+staged.native.AMMO_DYNAMITE_VOLATILE=8
+staged.native.AMMO_MOLOTOV_VOLATILE=1
+assert(staged.root.Observe(funded))
+assert(staged.root.Status().additional.ammo_dynamite.companion.observedQuantity==8)
+funded.phase='sealed'
+staged.seal(funded)
+assert(staged.root.Release())
+local _,removed,writes=staged.counters()
+assert(removed==2 and writes==0 and staged.native.AMMO_DYNAMITE_VOLATILE==0
+ and staged.native.AMMO_MOLOTOV_VOLATILE==0 and staged.native.AMMO_DYNAMITE==0)
+print('PASS opt-in volatile funded shared carriers and typed sealed cleanup')
